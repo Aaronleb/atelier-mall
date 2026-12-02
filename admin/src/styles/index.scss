@@ -1,0 +1,32 @@
+@use './var.css';
+@use './FormCreate/index.scss';
+@use 'element-plus/theme-chalk/dark/css-vars.css';
+
+// 解决抽屉弹出时，body宽度变化的问题
+.el-popup-parent--hidden {
+  width: 100% !important;
+}
+
+/* nprogress 适配 element-plus 的主题色 */
+#nprogress {
+  & .bar {
+    background-color: var(--el-color-primary) !important;
+  }
+
+  & .peg {
+    box-shadow:
+      0 0 10px var(--el-color-primary),
+      0 0 5px var(--el-color-primary) !important;
+  }
+}
+
+/* ========== 品牌主题色（ATELIER 墨绿） ========== */
+:root {
+  --el-color-primary: #16312b !important;
+  --el-color-primary-light-3: #4a6b62 !important;
+  --el-color-primary-light-5: #7d968e !important;
+  --el-color-primary-light-7: #b0c2bc !important;
+  --el-color-primary-light-8: #cad6d1 !important;
+  --el-color-primary-light-9: #e3eae7 !important;
+  --el-color-primary-dark-2: #0d1f1b !important;
+}

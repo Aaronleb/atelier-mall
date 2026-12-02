@@ -1,0 +1,34 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-prod/
+unpackage/
+target/
+.m2repo/
+*.class
+*.jar
+!server/.mvn/wrapper/maven-wrapper.jar
+
+# 日志与临时文件
+logs/
+*.log
+.DS_Store
+
+# 本地环境与密钥（勿提交）
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+*.key
+server/yudao-server/src/main/resources/application-local.yaml.bak
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# 客户端商务材料（不公开）
+docs/品牌小程序商城_PRD*.docx

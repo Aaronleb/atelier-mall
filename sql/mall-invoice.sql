@@ -1,0 +1,26 @@
+-- 交易发票（PRD A17）
+CREATE TABLE IF NOT EXISTS trade_invoice (
+  id bigint NOT NULL AUTO_INCREMENT,
+  user_id bigint NOT NULL COMMENT '用户编号',
+  order_id bigint NOT NULL COMMENT '订单编号',
+  type tinyint NOT NULL DEFAULT 1 COMMENT '发票类型：1 个人 2 企业',
+  title varchar(100) NOT NULL COMMENT '发票抬头',
+  tax_no varchar(50) DEFAULT NULL COMMENT '税号（企业）',
+  content varchar(100) DEFAULT NULL COMMENT '发票内容',
+  amount int NOT NULL COMMENT '开票金额，单位分',
+  email varchar(100) DEFAULT NULL COMMENT '接收邮箱',
+  mobile varchar(20) DEFAULT NULL COMMENT '联系手机',
+  status tinyint NOT NULL DEFAULT 0 COMMENT '状态：0 待开票 1 已开票 2 已驳回',
+  file_url varchar(500) DEFAULT NULL COMMENT '发票文件地址',
+  remark varchar(255) DEFAULT NULL COMMENT '备注',
+  audit_time datetime DEFAULT NULL COMMENT '审核时间',
+  creator varchar(64) DEFAULT '' COMMENT '创建者',
+  create_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  updater varchar(64) DEFAULT '' COMMENT '更新者',
+  update_time datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  deleted bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  tenant_id bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (id),
+  KEY idx_user (user_id),
+  KEY idx_order (order_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='交易发票';
