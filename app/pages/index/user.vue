@@ -23,6 +23,14 @@
         <text class="v2-hub-sub">积分 · 礼赠 · 偏好资料 · 推荐</text>
       </view>
       <view class="v2-hub-grid">
+        <view class="v2-hub-card" @tap="go('/pages/order/list')">
+          <text class="v2-hub-name">我的订单</text>
+          <text class="v2-hub-desc">查看订单、物流与售后</text>
+        </view>
+        <view class="v2-hub-card" @tap="go('/pages/order/aftersale/list')">
+          <text class="v2-hub-name">售后记录</text>
+          <text class="v2-hub-desc">退款、退货进度查询</text>
+        </view>
         <view class="v2-hub-card" @tap="go('/pages/user/wallet/score')">
           <text class="v2-hub-name">我的积分</text>
           <text class="v2-hub-desc">余额 {{ userInfo.point || 0 }} · 100积分=10元</text>
