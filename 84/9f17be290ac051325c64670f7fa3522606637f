@@ -1,0 +1,91 @@
+app/pages/gift/claim.vue
+  s_25d584c251c232::t_d1c58536a68ee6 3-21,25-29,31,35-71,73-123,125-126,130-163,165-170,184-185,190-200,207,216-221,225-226,229,236-246,249,254-255,262-274,288,292-299,301-302,304-306,309-310,313-324,331,340-341,345-357,364,366-367,372-375,378-380,382,386,390-403,405-436,438,444-448,451-460,462-499,501-512,516-552,554-556,559-589
+tools/v2/test_lane_e_gift.py
+  s_25d584c251c232::t_08825155771975 1-208,260-264
+  s_25d584c251c232::t_822ef49aa128b6 209-259
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftOrderHandler.java
+  s_25d584c251c232::t_d1620287ec59c5 1-44
+admin/src/views/mall/trade/gift/index.vue
+  s_25d584c251c232::t_9034ea550a2123 1-331
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/gift/vo/AppTradeGiftRoleDetailRespVO.java
+  s_25d584c251c232::t_9cb09ef8ab3754 1-117
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/gift/vo/TradeGiftRespVO.java
+  s_25d584c251c232::t_67b0930c8768ed 1-108
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/gift/vo/AppTradeGiftInfoRespVO.java
+  s_25d584c251c232::t_07524ecdf02342 8,12,15-23,27,30,42-54
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/gift/vo/TradeGiftPageReqVO.java
+  s_25d584c251c232::t_07159615e2635c 1-42
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftAfterSaleRefundHandler.java
+  s_25d584c251c232::t_0d418f775cbe2a 1-38
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/gift/AppTradeGiftController.java
+  s_25d584c251c232::t_1b6f04a8425ac2 6,11,33,41,43,48,54-63
+  s_25d584c251c232::t_371d7b1a761ebe 64-65
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftPointGrantStatusEnum.java
+  s_25d584c251c232::t_94821d12be476a 1-21
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftService.java
+  s_25d584c251c232::t_eab89e46541fdd 3-6,9,11,14,19,27,29-30,32,35-42,45,51-63,69-104
+  s_25d584c251c232::t_a22ef7fd74f6f1 105
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/gift/TradeGiftRecordDO.java
+  s_25d584c251c232::t_8b0632b3b18e46 1-130
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftServiceImpl.java
+  s_25d584c251c232::t_d7f21423fccb8f 160
+  s_25d584c251c232::t_b655cd667af003 380
+  s_25d584c251c232::t_b2d88c850c6f8f 791
+  s_25d584c251c232::t_b34f2254018f2a 910-914
+  s_25d584c251c232::t_91075b501843ed 825
+  s_25d584c251c232::t_4d298f5e68ca72 3-4,7,9-17,20,22-23,26-27,30-35,38,44-45,47,49,51,54-60,67-79,82,84,90-91,95-104,108-111,113-115,117-131,142-143,145,147-159,161,163-189,194-213,220,225-231,234-243,247-329,333-343,345,347-349,351,353,355-357,359,365-379,381-790,792-807,809,811-816,821-824,826-909,915-984,995-1022
+  s_b9c2b6aabbbe89::t_571ad2040671f3 1023
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/gift/vo/AppTradeGiftShareRespVO.java
+  s_25d584c251c232::t_e771a545a228c0 6-7,15-18,24,27-40
+  s_25d584c251c232::t_34c376491bf0f7 41
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/gift/TradeGiftAdminController.java
+  s_25d584c251c232::t_4783f8bace3c27 4-7,12,15,18,20,29-35,37-38,43-55
+  s_25d584c251c232::t_c4b1684125a060 56
+admin/src/views/mall/trade/gift/const.ts
+  s_25d584c251c232::t_d66152ab7eba51 1-53
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/gift/TradeGiftRecordMapper.java
+  s_25d584c251c232::t_4d09b8e770a63c 1-64
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/gift/vo/TradeGiftManualActionReqVO.java
+  s_25d584c251c232::t_167b84bcdb7912 1-20
+app/sheep/api/trade/gift.js
+  s_25d584c251c232::t_bad4143394b48c 4,13,21,29-37
+  s_b9c2b6aabbbe89::t_bae638070109e7 38-39
+app/pages/gift/share.vue
+  s_25d584c251c232::t_116658cefa8013 3-48,51-55,57-62,64-95,97-99,106,111-126,128-130,133,137-143,147-148,151,154-167,169-179,190,200,203-223,227-228,230,233-240,243-264,266-291,295-297,299,301-305,308,310-311,314-332,335-339
+app/pages/gift/index.vue
+  s_25d584c251c232::t_d2d2374d6189de 1,3-12,14-16,21-22,32-41,50,52-53,58-61,63-124,126-158,160-161,163-166,171-183,186-192
+admin/src/api/mall/trade/gift/index.ts
+  s_25d584c251c232::t_f33cf210f04348 1-84
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftStatusEnum.java
+  s_25d584c251c232::t_de13545a195876 1-39
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/gift/TradeGiftAuditLogMapper.java
+  s_25d584c251c232::t_e64996c5ba484c 1-12
+sql/v2/v2_05_social_gift.sql
+  s_25d584c251c232::t_103110cfe4bd60 1-72
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/gift/TradeGiftAuditLogDO.java
+  s_25d584c251c232::t_4a82ba80a696d3 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "849f17be290ac051325c64670f7fa3522606637f",
+  "prompts": {},
+  "sessions": {
+    "s_25d584c251c232": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4a6c3b3d-5fed-4b64-adeb-0befb4c308c7",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    },
+    "s_b9c2b6aabbbe89": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "971515c0-abd1-4031-9776-7821cce565a8",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
