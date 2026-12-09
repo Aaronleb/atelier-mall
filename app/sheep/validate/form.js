@@ -22,7 +22,7 @@ export const mobile = {
   ],
 };
 
-// 密码
+// 设置新密码：需包含字母和数字，长度 6-12
 export const password = {
   rules: [
     {
@@ -36,6 +36,16 @@ export const password = {
         }
         return true;
       },
+    },
+  ],
+};
+
+// 登录密码：只校验必填，兼容历史账号/演示账号（如 123456）
+export const loginPassword = {
+  rules: [
+    {
+      required: true,
+      errorMessage: '请输入密码',
     },
   ],
 };
@@ -158,6 +168,7 @@ export default {
   bankName,
   realName,
   password,
+  loginPassword,
   code,
   taxNo,
   taxName,
