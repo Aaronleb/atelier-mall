@@ -127,4 +127,35 @@ public class BrokerageWithdrawDO extends BaseDO {
      */
     private String transferErrorMsg;
 
+    // ========== V2 审核与结算打款分离字段（FR-082） ==========
+
+    /**
+     * 财务结算批次号
+     */
+    private String settleBatchNo;
+    /**
+     * 第三方真实打款回执单号
+     */
+    private String settleReceiptNo;
+    /**
+     * 审核操作人
+     */
+    private String auditor;
+    /**
+     * 结算打款操作人
+     */
+    private String settler;
+    /**
+     * 结算完成时间
+     */
+    private LocalDateTime settleTime;
+    /**
+     * 结算失败原因
+     */
+    private String settleFailReason;
+    /**
+     * 结算失败后余额是否已恢复
+     */
+    private Boolean balanceRestored;
+
 }

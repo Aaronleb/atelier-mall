@@ -32,11 +32,7 @@
 
   const state = reactive({
     menuList: [
-      {
-        img: '/static/img/shop/commission/commission_icon1.png',
-        title: '我的团队',
-        path: '/pages/commission/team',
-      },
+      // V2 严格单层团长推广：隐藏多级“我的团队”入口（FR-080）
       {
         img: '/static/img/shop/commission/commission_icon2.png',
         title: '佣金明细',
@@ -44,7 +40,7 @@
       },
       {
         img: '/static/img/shop/commission/commission_icon3.png',
-        title: '分销订单',
+        title: '推广订单',
         path: '/pages/commission/order',
       },
       {
@@ -52,26 +48,10 @@
         title: '推广商品',
         path: '/pages/commission/goods',
       },
-      // {
-      //   img: '/static/img/shop/commission/commission_icon5.png',
-      //   title: '我的资料',
-      //   path: '/pages/commission/apply',
-      //   isAgentFrom: true,
-      // },
       {
         img: '/static/img/shop/commission/commission_icon7.png',
         title: '邀请海报',
         path: 'action:showShareModal',
-      },
-      {
-        img: '/static/img/shop/commission/commission_icon8.png',
-        title: '推广排行',
-        path: '/pages/commission/promoter',
-      },
-      {
-        img: '/static/img/shop/commission/commission_icon9.png',
-        title: '佣金排行',
-        path: '/pages/commission/commission-ranking',
       },
     ],
   });

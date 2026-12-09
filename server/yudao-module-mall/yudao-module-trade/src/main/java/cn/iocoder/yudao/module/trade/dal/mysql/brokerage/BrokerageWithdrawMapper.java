@@ -24,15 +24,30 @@ import java.util.Map;
 public interface BrokerageWithdrawMapper extends BaseMapperX<BrokerageWithdrawDO> {
 
     default PageResult<BrokerageWithdrawDO> selectPage(BrokerageWithdrawPageReqVO reqVO) {
-        return selectPage(reqVO, new LambdaQueryWrapperX<BrokerageWithdrawDO>()
+        return selectPage(reqVO, buildQuery(reqVO));
+    }
+
+    default List<BrokerageWithdrawDO> selectListForExport(BrokerageWithdrawPageReqVO reqVO) {
+        return selectList(buildQuery(reqVO));
+    }
+
+    default LambdaQueryWrapperX<BrokerageWithdrawDO> buildQuery(BrokerageWithdrawPageReqVO reqVO) {
+        return new LambdaQueryWrapperX<BrokerageWithdrawDO>()
                 .eqIfPresent(BrokerageWithdrawDO::getUserId, reqVO.getUserId())
                 .eqIfPresent(BrokerageWithdrawDO::getType, reqVO.getType())
                 .likeIfPresent(BrokerageWithdrawDO::getUserName, reqVO.getUserName())
                 .likeIfPresent(BrokerageWithdrawDO::getUserAccount, reqVO.getUserAccount())
                 .likeIfPresent(BrokerageWithdrawDO::getBankName, reqVO.getBankName())
                 .eqIfPresent(BrokerageWithdrawDO::getStatus, reqVO.getStatus())
+                .eqIfPresent(BrokerageWithdrawDO::getSettleBatchNo, reqVO.getSettleBatchNo())
                 .betweenIfPresent(BrokerageWithdrawDO::getCreateTime, reqVO.getCreateTime())
-                .orderByDesc(BrokerageWithdrawDO::getId));
+                .orderByDesc(BrokerageWithdrawDO::getId);
+    }
+
+    default Long selectCountByUserIdAndStatusIn(Long userId, Collection<Integer> statuses) {
+        return selectCount(new LambdaQueryWrapperX<BrokerageWithdrawDO>()
+                .eq(BrokerageWithdrawDO::getUserId, userId)
+                .in(BrokerageWithdrawDO::getStatus, statuses));
     }
 
     default int updateByIdAndStatus(Long id, Integer whereStatus, BrokerageWithdrawDO updateObj) {

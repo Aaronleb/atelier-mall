@@ -11,6 +11,7 @@ import cn.iocoder.yudao.module.trade.controller.app.brokerage.vo.record.AppBroke
 import cn.iocoder.yudao.module.trade.dal.dataobject.brokerage.BrokerageRecordDO;
 import cn.iocoder.yudao.module.trade.enums.DictTypeConstants;
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageRecordService;
+import cn.iocoder.yudao.module.trade.service.brokerage.TradeCaptainApplyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
@@ -34,12 +35,17 @@ public class AppBrokerageRecordController {
 
     @Resource
     private BrokerageRecordService brokerageRecordService;
+    @Resource
+    private TradeCaptainApplyService tradeCaptainApplyService;
 
     @GetMapping("/page")
     @Operation(summary = "获得分销记录分页")
     public CommonResult<PageResult<AppBrokerageRecordRespVO>> getBrokerageRecordPage(@Valid AppBrokerageRecordPageReqVO pageReqVO) {
+        Long userId = getLoginUserId();
+        // V2 身份隔离：仅 APPROVED 且未停用的团长可查询佣金明细
+        tradeCaptainApplyService.validateApprovedCaptain(userId);
         PageResult<BrokerageRecordDO> pageResult = brokerageRecordService.getBrokerageRecordPage(
-                BeanUtils.toBean(pageReqVO, BrokerageRecordPageReqVO.class).setUserId(getLoginUserId()));
+                BeanUtils.toBean(pageReqVO, BrokerageRecordPageReqVO.class).setUserId(userId));
         return success(BeanUtils.toBean(pageResult, AppBrokerageRecordRespVO.class, recordVO ->
                 recordVO.setStatusName(DictFrameworkUtils.parseDictDataLabel(DictTypeConstants.BROKERAGE_RECORD_STATUS, recordVO.getStatus()))));
     }

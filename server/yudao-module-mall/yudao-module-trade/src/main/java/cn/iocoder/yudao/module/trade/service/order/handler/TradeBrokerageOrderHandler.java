@@ -13,8 +13,10 @@ import cn.iocoder.yudao.module.trade.dal.dataobject.brokerage.BrokerageUserDO;
 import cn.iocoder.yudao.module.trade.dal.dataobject.order.TradeOrderDO;
 import cn.iocoder.yudao.module.trade.dal.dataobject.order.TradeOrderItemDO;
 import cn.iocoder.yudao.module.trade.enums.brokerage.BrokerageRecordBizTypeEnum;
+import cn.iocoder.yudao.module.trade.enums.order.TradeOrderItemAfterSaleStatusEnum;
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageRecordService;
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageUserService;
+import cn.iocoder.yudao.module.trade.service.brokerage.TradeCaptainApplyService;
 import cn.iocoder.yudao.module.trade.service.brokerage.bo.BrokerageAddReqBO;
 import org.springframework.stereotype.Component;
 
@@ -43,12 +45,15 @@ public class TradeBrokerageOrderHandler implements TradeOrderHandler {
     private BrokerageRecordService brokerageRecordService;
     @Resource
     private BrokerageUserService brokerageUserService;
+    @Resource
+    private TradeCaptainApplyService tradeCaptainApplyService;
 
     @Override
     public void beforeOrderCreate(TradeOrderDO order, List<TradeOrderItemDO> orderItems) {
-        // 设置订单推广人
+        // V2 双轨隔离：仅当绑定推广人为审核通过且未停用的有效 APPROVED 团长时，才归属为团长推广订单
         BrokerageUserDO brokerageUser = brokerageUserService.getBrokerageUser(order.getUserId());
-        if (brokerageUser != null && brokerageUser.getBindUserId() != null) {
+        if (brokerageUser != null && brokerageUser.getBindUserId() != null
+                && tradeCaptainApplyService.isApprovedCaptain(brokerageUser.getBindUserId())) {
             order.setBrokerageUserId(brokerageUser.getBindUserId());
         }
     }
@@ -56,6 +61,10 @@ public class TradeBrokerageOrderHandler implements TradeOrderHandler {
     @Override
     public void afterPayOrder(TradeOrderDO order, List<TradeOrderItemDO> orderItems) {
         if (order.getBrokerageUserId() == null) {
+            return;
+        }
+        // V2 严格单层团长计佣：仅有效 APPROVED 团长可获得现金佣金，普通会员推荐绝不产生现金佣金
+        if (!tradeCaptainApplyService.isApprovedCaptain(order.getBrokerageUserId())) {
             return;
         }
         addBrokerage(order.getUserId(), order.getBrokerageUserId(), orderItems);
@@ -82,6 +91,10 @@ public class TradeBrokerageOrderHandler implements TradeOrderHandler {
     @Override
     public void afterCancelOrderItem(TradeOrderDO order, TradeOrderItemDO orderItem) {
         if (order.getBrokerageUserId() == null) {
+            return;
+        }
+        // 售后退款场景统一交由 TradeCaptainAfterSaleRefundHandler 按退款比例幂等冲回，避免把部分退款错误全额取消
+        if (!TradeOrderItemAfterSaleStatusEnum.isNone(orderItem.getAfterSaleStatus())) {
             return;
         }
         brokerageRecordService.cancelBrokerage(BrokerageRecordBizTypeEnum.ORDER, String.valueOf(orderItem.getId()));

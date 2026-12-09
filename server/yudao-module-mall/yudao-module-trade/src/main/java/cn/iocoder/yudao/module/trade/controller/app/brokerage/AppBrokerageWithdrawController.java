@@ -16,6 +16,7 @@ import cn.iocoder.yudao.module.trade.enums.DictTypeConstants;
 import cn.iocoder.yudao.module.trade.enums.brokerage.BrokerageWithdrawStatusEnum;
 import cn.iocoder.yudao.module.trade.enums.brokerage.BrokerageWithdrawTypeEnum;
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageWithdrawService;
+import cn.iocoder.yudao.module.trade.service.brokerage.TradeCaptainApplyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -39,6 +40,8 @@ public class AppBrokerageWithdrawController {
 
     @Resource
     private BrokerageWithdrawService brokerageWithdrawService;
+    @Resource
+    private TradeCaptainApplyService tradeCaptainApplyService;
 
     @Resource
     private PayTransferApi payTransferApi;
@@ -46,23 +49,30 @@ public class AppBrokerageWithdrawController {
     @GetMapping("/page")
     @Operation(summary = "获得分销提现分页")
     public CommonResult<PageResult<AppBrokerageWithdrawRespVO>> getBrokerageWithdrawPage(AppBrokerageWithdrawPageReqVO pageReqVO) {
+        Long userId = getLoginUserId();
+        // V2 身份隔离：非 APPROVED 团长不可访问提现记录
+        tradeCaptainApplyService.validateApprovedCaptain(userId);
         PageResult<BrokerageWithdrawDO> pageResult = brokerageWithdrawService.getBrokerageWithdrawPage(
-                BeanUtils.toBean(pageReqVO, BrokerageWithdrawPageReqVO.class).setUserId(getLoginUserId()));
+                BeanUtils.toBean(pageReqVO, BrokerageWithdrawPageReqVO.class).setUserId(userId));
         return success(BeanUtils.toBean(pageResult, AppBrokerageWithdrawRespVO.class, withdrawVO ->
                 withdrawVO.setTypeName(DictFrameworkUtils.parseDictDataLabel(DictTypeConstants.BROKERAGE_WITHDRAW_TYPE, withdrawVO.getType()))
-                        .setStatusName(DictFrameworkUtils.parseDictDataLabel(DictTypeConstants.BROKERAGE_WITHDRAW_STATUS, withdrawVO.getStatus()))));
+                        .setStatusName(DictFrameworkUtils.parseDictDataLabel(DictTypeConstants.BROKERAGE_WITHDRAW_STATUS, withdrawVO.getStatus()))
+                        .setStatusCode(BrokerageWithdrawService.toV2StatusCode(withdrawVO.getStatus()))));
     }
 
     @GetMapping("/get")
     @Operation(summary = "获得佣金提现")
     @Parameter(name = "id", description = "编号", required = true, example = "1024")
     public CommonResult<AppBrokerageWithdrawRespVO> getBrokerageWithdraw(@RequestParam("id") Long id) {
+        Long userId = getLoginUserId();
+        tradeCaptainApplyService.validateApprovedCaptain(userId);
         BrokerageWithdrawDO withdraw = brokerageWithdrawService.getBrokerageWithdraw(id);
-        if (withdraw == null || ObjUtil.notEqual(withdraw.getUserId(), getLoginUserId())) {
+        if (withdraw == null || ObjUtil.notEqual(withdraw.getUserId(), userId)) {
             return success(null);
         }
         // 审核中（转账中），并且是微信转账，需要返回 mchId 用于确认收款
         AppBrokerageWithdrawRespVO withdrawVO = BeanUtils.toBean(withdraw, AppBrokerageWithdrawRespVO.class);
+        withdrawVO.setStatusCode(BrokerageWithdrawService.toV2StatusCode(withdraw.getStatus()));
         if (Objects.equals(withdraw.getStatus(), BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus())
                 && Objects.equals(withdraw.getType(), BrokerageWithdrawTypeEnum.WECHAT_API.getType())
                 && withdraw.getPayTransferId() != null) {

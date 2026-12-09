@@ -88,4 +88,42 @@ public interface BrokerageWithdrawService {
         return convertMap(getWithdrawSummaryListByUserId(userIds, status), BrokerageWithdrawSummaryRespBO::getUserId);
     }
 
+    /**
+     * 【财务结算】确认提现打款成功（与审核权限分离，必须提供真实打款回执单号）
+     */
+    void settleBrokerageWithdrawSuccess(Long id, String settleBatchNo, String settleReceiptNo, String settler);
+
+    /**
+     * 【财务结算】记录提现打款失败，并按规则恢复团长余额
+     */
+    void settleBrokerageWithdrawFail(Long id, String settleBatchNo, String failReason, Boolean restoreBalance, String settler);
+
+    /**
+     * 【财务对账】查询待导出的提现结算列表（支持按批次号筛选）
+     */
+    List<BrokerageWithdrawDO> getBrokerageWithdrawExportList(BrokerageWithdrawPageReqVO pageReqVO);
+
+    /**
+     * 将整型提现状态映射为 V2 规范状态码：
+     * AUDITING / APPROVED_WAIT_SETTLE / SETTLE_SUCCESS / REJECTED / SETTLE_FAILED
+     */
+    static String toV2StatusCode(Integer status) {
+        if (BrokerageWithdrawStatusEnum.AUDITING.getStatus().equals(status)) {
+            return "AUDITING";
+        }
+        if (BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus().equals(status)) {
+            return "APPROVED_WAIT_SETTLE";
+        }
+        if (BrokerageWithdrawStatusEnum.WITHDRAW_SUCCESS.getStatus().equals(status)) {
+            return "SETTLE_SUCCESS";
+        }
+        if (BrokerageWithdrawStatusEnum.AUDIT_FAIL.getStatus().equals(status)) {
+            return "REJECTED";
+        }
+        if (BrokerageWithdrawStatusEnum.WITHDRAW_FAIL.getStatus().equals(status)) {
+            return "SETTLE_FAILED";
+        }
+        return "UNKNOWN";
+    }
+
 }

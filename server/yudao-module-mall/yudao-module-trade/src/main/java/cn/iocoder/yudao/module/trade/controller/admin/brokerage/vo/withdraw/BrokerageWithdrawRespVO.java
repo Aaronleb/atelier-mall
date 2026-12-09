@@ -63,6 +63,30 @@ public class BrokerageWithdrawRespVO {
     @Schema(description = "转账错误提示", example = "余额不足")
     private String transferErrorMsg;
 
+    @Schema(description = "规范状态码：AUDITING / APPROVED_WAIT_SETTLE / SETTLE_SUCCESS / REJECTED / SETTLE_FAILED")
+    private String statusCode;
+
+    @Schema(description = "财务结算批次号")
+    private String settleBatchNo;
+
+    @Schema(description = "真实打款回执单号")
+    private String settleReceiptNo;
+
+    @Schema(description = "审核人")
+    private String auditor;
+
+    @Schema(description = "结算打款操作人")
+    private String settler;
+
+    @Schema(description = "结算完成时间")
+    private LocalDateTime settleTime;
+
+    @Schema(description = "结算失败原因")
+    private String settleFailReason;
+
+    @Schema(description = "结算失败后余额是否已恢复")
+    private Boolean balanceRestored;
+
     @Schema(description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
     private LocalDateTime createTime;
 

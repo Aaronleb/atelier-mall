@@ -106,6 +106,21 @@ const BrokerageApi = {
       params,
     });
   },
+  // 获取我的团长申请状态与佣金政策
+  getMyCaptainApply: () => {
+    return request({
+      url: '/trade/captain/apply/my',
+      method: 'GET',
+    });
+  },
+  // 提交团长申请
+  submitCaptainApply: (data) => {
+    return request({
+      url: '/trade/captain/apply/submit',
+      method: 'POST',
+      data,
+    });
+  },
 };
 
 export default BrokerageApi;
