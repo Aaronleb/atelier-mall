@@ -1,0 +1,21 @@
+sql/seed-trade.sql
+  s_5c4dd577b9a835::t_9e25e8b2650321 12
+sql/seed-pay.sql
+  s_5c4dd577b9a835::t_234b459be8b0af 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b88f69fa9320a2b0a4452fe37911ffca6bffd915",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
