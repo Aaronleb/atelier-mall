@@ -98,6 +98,7 @@ node tools/v2/multi_width_audit.js   # 需 Chrome 或 CHROME_BIN；API 48080、�
 
 - 各 lane 脚本（`tools/v2/test_lane_*.py`）默认端口 48081–48086；对同一后端回归时统一传 `--base-url`。
 - UAT/闭环脚本会真实下订单、退款、调积分，建议在可重建的本地库执行。
+- 本地 MySQL 同时承载演示数据与用户手工测试数据。禁止为清理测试数据直接 `DELETE`/`TRUNCATE` 订单、支付、会员等全表；清理前先 `mysqldump` 备份，或使用独立测试库/租户。
 
 ## V2 约定（改 V2 前必读）
 
