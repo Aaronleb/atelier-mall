@@ -7,14 +7,14 @@ import lombok.Data;
 
 import java.util.List;
 
-@Schema(description = "管理后台 - 画像题目保存 Request VO")
+@Schema(description = "管理后台 - 会员原始资料字段保存 Request VO（V2 FR-031）")
 @Data
 public class MemberProfileQuestionSaveReqVO {
 
     @Schema(description = "编号")
     private Long id;
 
-    @Schema(description = "题目", requiredMode = Schema.RequiredMode.REQUIRED, example = "消费用途")
+    @Schema(description = "字段/题目名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "口味偏好")
     @NotBlank(message = "题目不能为空")
     private String title;
 
@@ -24,6 +24,21 @@ public class MemberProfileQuestionSaveReqVO {
 
     @Schema(description = "阶段：1 核心 2 更多", example = "1")
     private Integer stage;
+
+    @Schema(description = "用途说明（前台展示给会员）", example = "用于为您推荐更贴合口味的酒款与礼遇")
+    private String purpose;
+
+    @Schema(description = "采集入口：PROFILE_PAGE / POST_REGISTER / POST_ORDER / ALL", example = "PROFILE_PAGE")
+    private String collectEntry;
+
+    @Schema(description = "是否必填（默认 false，非必要资料允许跳过）", example = "false")
+    private Boolean required;
+
+    @Schema(description = "是否允许同步第三方平台", example = "false")
+    private Boolean allowThirdPartySync;
+
+    @Schema(description = "第三方目标字段映射键", example = "taste_preference")
+    private String thirdPartyFieldKey;
 
     @Schema(description = "排序", example = "10")
     private Integer sort;
@@ -38,7 +53,7 @@ public class MemberProfileQuestionSaveReqVO {
     public static class Option {
         @Schema(description = "编号（编辑时传递）")
         private Long id;
-        @Schema(description = "选项文案", example = "自饮")
+        @Schema(description = "选项文案", example = "果香清爽")
         private String label;
         @Schema(description = "排序", example = "1")
         private Integer sort;

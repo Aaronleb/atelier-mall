@@ -50,6 +50,21 @@ public class MemberUserPageReqVO extends PageParam {
     @Schema(description = "用户分组编号", example = "1")
     private Long groupId;
 
+    @Schema(description = "首次来源编号", example = "1")
+    private Long firstSourceId;
+
+    @Schema(description = "首次来源编码", example = "tasting-1212")
+    private String firstSourceCode;
+
+    @Schema(description = "最近来源编号", example = "2")
+    private Long lastSourceId;
+
+    @Schema(description = "最近来源编码", example = "wecom-old")
+    private String lastSourceCode;
+
+    @Schema(description = "仅查询无法识别来源会员", example = "false")
+    private Boolean sourceUnknownOnly;
+
     // TODO 芋艿：注册用户类型；
 
     // TODO 芋艿：登录用户类型；

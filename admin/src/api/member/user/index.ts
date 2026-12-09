@@ -25,6 +25,14 @@ export interface UserVO {
   point?: number | null
   totalPoint?: number | null
   experience?: number | null
+  sourceId?: number | null
+  firstSourceCode?: string | null
+  firstSourceName?: string | null
+  lastSourceId?: number | null
+  lastSourceCode?: string | null
+  lastSourceName?: string | null
+  lastSourceTime?: string | null
+  sourceUnknownReason?: string | null
 }
 
 export interface UserLevelUpdateReqVO {
@@ -86,4 +94,9 @@ export const updateUserLevel = async (data: UserLevelUpdateReqVO) => {
 // 修改会员用户积分
 export const updateUserPoint = async (data: UserPointUpdateReqVO) => {
   return await request.put({ url: `/member/user/update-point`, data })
+}
+
+// 导出会员用户 Excel（按权限脱敏并记录审计日志）
+export const exportUserExcel = async (params) => {
+  return await request.download({ url: `/member/user/export-excel`, params })
 }

@@ -5,7 +5,7 @@ import lombok.Data;
 
 import java.util.List;
 
-@Schema(description = "用户 App - 画像问卷 Response VO")
+@Schema(description = "用户 App - 自愿原始资料采集问卷 Response VO（V2 FR-030）")
 @Data
 public class AppMemberProfileQuestionnaireRespVO {
 
@@ -26,6 +26,14 @@ public class AppMemberProfileQuestionnaireRespVO {
         private Integer type;
         @Schema(description = "1 核心 2 更多")
         private Integer stage;
+        @Schema(description = "用途说明")
+        private String purpose;
+        @Schema(description = "采集入口")
+        private String collectEntry;
+        @Schema(description = "是否必填（非必要资料默认 false）")
+        private Boolean required;
+        @Schema(description = "是否允许同步第三方")
+        private Boolean allowThirdPartySync;
         private List<Option> options;
     }
 

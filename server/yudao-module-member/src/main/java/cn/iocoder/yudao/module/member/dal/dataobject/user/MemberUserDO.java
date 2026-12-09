@@ -156,6 +156,26 @@ public class MemberUserDO extends TenantBaseDO {
      */
     private Long sourceId;
     /**
+     * 首次来源编码（V2 FR-021，不覆盖）
+     */
+    private String firstSourceCode;
+    /**
+     * 最近一次有效来源编号（V2 FR-021，按规则更新）
+     */
+    private Long lastSourceId;
+    /**
+     * 最近一次有效来源编码（V2 FR-021）
+     */
+    private String lastSourceCode;
+    /**
+     * 最近一次有效来源更新时间
+     */
+    private LocalDateTime lastSourceTime;
+    /**
+     * 无法识别来源原因（V2 FR-021：UNKNOWN_MISSING / UNKNOWN_INVALID / UNKNOWN_DISABLED，不伪造自然流量）
+     */
+    private String sourceUnknownReason;
+    /**
      * 来源类型：1 自动 2 自报
      */
     private Integer sourceType;

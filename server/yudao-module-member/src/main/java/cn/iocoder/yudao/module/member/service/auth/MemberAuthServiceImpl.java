@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.member.service.auth;
 
 import cn.hutool.core.lang.Assert;
+import cn.hutool.core.util.StrUtil;
 import cn.iocoder.yudao.framework.common.enums.CommonStatusEnum;
 import cn.iocoder.yudao.framework.common.enums.TerminalEnum;
 import cn.iocoder.yudao.framework.common.enums.UserTypeEnum;
@@ -9,6 +10,8 @@ import cn.iocoder.yudao.framework.common.util.servlet.ServletUtils;
 import cn.iocoder.yudao.module.member.controller.app.auth.vo.*;
 import cn.iocoder.yudao.module.member.convert.auth.AuthConvert;
 import cn.iocoder.yudao.module.member.dal.dataobject.user.MemberUserDO;
+import cn.iocoder.yudao.module.member.service.source.MemberSourceContextHolder;
+import cn.iocoder.yudao.module.member.service.source.MemberSourceService;
 import cn.iocoder.yudao.module.member.service.user.MemberUserService;
 import cn.iocoder.yudao.module.system.api.logger.LoginLogApi;
 import cn.iocoder.yudao.module.system.api.logger.dto.LoginLogCreateReqDTO;
@@ -60,6 +63,10 @@ public class MemberAuthServiceImpl implements MemberAuthService {
     private SocialClientApi socialClientApi;
     @Resource
     private OAuth2TokenCommonApi oauth2TokenApi;
+    @Resource
+    private MemberConsentService memberConsentService;
+    @Resource
+    private MemberSourceService memberSourceService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -73,9 +80,17 @@ public class MemberAuthServiceImpl implements MemberAuthService {
         String userIp = getClientIP();
         smsCodeApi.useSmsCode(AuthConvert.INSTANCE.convert(reqVO, SmsSceneEnum.MEMBER_REGISTER.getScene(), userIp));
 
-        // 创建会员并登录
-        MemberUserDO user = userService.createUserForRegister(reqVO.getMobile(), reqVO.getNickname(),
-                reqVO.getPassword(), userIp, getTerminal());
+        // 创建会员并登录（透传访客标识供 MemberRegisteredEvent 补关联来源）
+        MemberUserDO user;
+        MemberSourceContextHolder.setVisitorId(reqVO.getVisitorId());
+        try {
+            user = userService.createUserForRegister(reqVO.getMobile(), reqVO.getNickname(),
+                    reqVO.getPassword(), userIp, getTerminal());
+        } finally {
+            MemberSourceContextHolder.clear();
+        }
+        recordConsentIfProvided(user.getId(), reqVO.getAgreementVersion(), reqVO.getPrivacyVersion(),
+                reqVO.getAdultConfirmed(), "REGISTER", userIp, getTerminal());
 
         // 创建 Token 令牌，记录登录日志
         return createTokenAfterLoginSuccess(user, user.getMobile(), LoginLogTypeEnum.LOGIN_SMS, null);
@@ -93,6 +108,10 @@ public class MemberAuthServiceImpl implements MemberAuthService {
                     reqVO.getSocialType(), reqVO.getSocialCode(), reqVO.getSocialState(), null));
         }
 
+        recordConsentIfProvided(user.getId(), reqVO.getAgreementVersion(), reqVO.getPrivacyVersion(),
+                reqVO.getAdultConfirmed(), "LOGIN", getClientIP(), getTerminal());
+        bindVisitorIfProvided(user.getId(), reqVO.getVisitorId(), getClientIP());
+
         // 创建 Token 令牌，记录登录日志
         return createTokenAfterLoginSuccess(user, reqVO.getMobile(), LoginLogTypeEnum.LOGIN_MOBILE, openid);
     }
@@ -104,8 +123,14 @@ public class MemberAuthServiceImpl implements MemberAuthService {
         String userIp = getClientIP();
         smsCodeApi.useSmsCode(AuthConvert.INSTANCE.convert(reqVO, SmsSceneEnum.MEMBER_LOGIN.getScene(), userIp));
 
-        // 获得获得注册用户
-        MemberUserDO user = userService.createUserIfAbsent(reqVO.getMobile(), userIp, getTerminal());
+        // 获得注册用户
+        MemberUserDO user;
+        MemberSourceContextHolder.setVisitorId(reqVO.getVisitorId());
+        try {
+            user = userService.createUserIfAbsent(reqVO.getMobile(), userIp, getTerminal());
+        } finally {
+            MemberSourceContextHolder.clear();
+        }
         Assert.notNull(user, "获取用户失败，结果为空");
 
         // 校验是否禁用
@@ -117,6 +142,10 @@ public class MemberAuthServiceImpl implements MemberAuthService {
             openid = socialUserApi.bindSocialUser(new SocialUserBindReqDTO(user.getId(), getUserType().getValue(),
                     reqVO.getSocialType(), reqVO.getSocialCode(), reqVO.getSocialState(), null));
         }
+
+        recordConsentIfProvided(user.getId(), reqVO.getAgreementVersion(), reqVO.getPrivacyVersion(),
+                reqVO.getAdultConfirmed(), "SMS_LOGIN", userIp, getTerminal());
+        bindVisitorIfProvided(user.getId(), reqVO.getVisitorId(), userIp);
 
         // 创建 Token 令牌，记录登录日志
         return createTokenAfterLoginSuccess(user, reqVO.getMobile(), LoginLogTypeEnum.LOGIN_SMS, openid);
@@ -134,13 +163,18 @@ public class MemberAuthServiceImpl implements MemberAuthService {
 
         // 情况一：已绑定，直接读取用户信息
         MemberUserDO user;
-        if (socialUser.getUserId() != null) {
-            user = userService.getUser(socialUser.getUserId());
-        // 情况二：未绑定，注册用户 + 绑定用户
-        } else {
-            user = userService.createUser(socialUser.getNickname(), socialUser.getAvatar(), getClientIP(), getTerminal());
-            socialUserApi.bindSocialUser(new SocialUserBindReqDTO(user.getId(), getUserType().getValue(),
-                    reqVO.getType(), reqVO.getCode(), reqVO.getState(), reqVO.getRedirectUri()));
+        MemberSourceContextHolder.setVisitorId(reqVO.getVisitorId());
+        try {
+            if (socialUser.getUserId() != null) {
+                user = userService.getUser(socialUser.getUserId());
+            // 情况二：未绑定，注册用户 + 绑定用户（手机号非强制必填）
+            } else {
+                user = userService.createUser(socialUser.getNickname(), socialUser.getAvatar(), getClientIP(), getTerminal());
+                socialUserApi.bindSocialUser(new SocialUserBindReqDTO(user.getId(), getUserType().getValue(),
+                        reqVO.getType(), reqVO.getCode(), reqVO.getState(), reqVO.getRedirectUri()));
+            }
+        } finally {
+            MemberSourceContextHolder.clear();
         }
         if (user == null) {
             throw exception(USER_NOT_EXISTS);
@@ -148,6 +182,10 @@ public class MemberAuthServiceImpl implements MemberAuthService {
 
         // 校验是否禁用
         validateUserStatus(user, user.getMobile(), LoginLogTypeEnum.LOGIN_SOCIAL);
+
+        recordConsentIfProvided(user.getId(), reqVO.getAgreementVersion(), reqVO.getPrivacyVersion(),
+                reqVO.getAdultConfirmed(), "SOCIAL_LOGIN", getClientIP(), getTerminal());
+        bindVisitorIfProvided(user.getId(), reqVO.getVisitorId(), getClientIP());
 
         // 创建 Token 令牌，记录登录日志
         return createTokenAfterLoginSuccess(user, user.getMobile(), LoginLogTypeEnum.LOGIN_SOCIAL, socialUser.getOpenid());
@@ -160,15 +198,25 @@ public class MemberAuthServiceImpl implements MemberAuthService {
                 UserTypeEnum.MEMBER.getValue(), reqVO.getPhoneCode());
         Assert.notNull(phoneNumberInfo, "获得手机信息失败，结果为空");
 
-        // 获得获得注册用户
-        MemberUserDO user = userService.createUserIfAbsent(phoneNumberInfo.getPurePhoneNumber(),
-                getClientIP(), TerminalEnum.WECHAT_MINI_PROGRAM.getTerminal());
+        // 获得注册用户
+        MemberUserDO user;
+        MemberSourceContextHolder.setVisitorId(reqVO.getVisitorId());
+        try {
+            user = userService.createUserIfAbsent(phoneNumberInfo.getPurePhoneNumber(),
+                    getClientIP(), TerminalEnum.WECHAT_MINI_PROGRAM.getTerminal());
+        } finally {
+            MemberSourceContextHolder.clear();
+        }
         Assert.notNull(user, "获取用户失败，结果为空");
         validateUserStatus(user, user.getMobile(), LoginLogTypeEnum.LOGIN_SOCIAL);
 
         // 绑定社交用户
         String openid = socialUserApi.bindSocialUser(new SocialUserBindReqDTO(user.getId(), getUserType().getValue(),
                 SocialTypeEnum.WECHAT_MINI_PROGRAM.getType(), reqVO.getLoginCode(), reqVO.getState(), null));
+
+        recordConsentIfProvided(user.getId(), reqVO.getAgreementVersion(), reqVO.getPrivacyVersion(),
+                reqVO.getAdultConfirmed(), "MINI_APP", getClientIP(), TerminalEnum.WECHAT_MINI_PROGRAM.getTerminal());
+        bindVisitorIfProvided(user.getId(), reqVO.getVisitorId(), getClientIP());
 
         // 创建 Token 令牌，记录登录日志
         return createTokenAfterLoginSuccess(user, user.getMobile(), LoginLogTypeEnum.LOGIN_SOCIAL, openid);
@@ -290,7 +338,39 @@ public class MemberAuthServiceImpl implements MemberAuthService {
     public AppAuthLoginRespVO refreshToken(String refreshToken) {
         OAuth2AccessTokenRespDTO accessTokenDO = oauth2TokenApi.refreshAccessToken(refreshToken,
                 OAuth2ClientConstants.CLIENT_ID_DEFAULT);
+        // FR-020: 防止被禁用账号通过刷新令牌绕过限制
+        if (accessTokenDO != null && accessTokenDO.getUserId() != null) {
+            MemberUserDO user = userService.getUser(accessTokenDO.getUserId());
+            if (user != null && CommonStatusEnum.isDisable(user.getStatus())) {
+                oauth2TokenApi.removeAccessToken(accessTokenDO.getAccessToken());
+                throw exception(AUTH_LOGIN_USER_DISABLED);
+            }
+        }
         return AuthConvert.INSTANCE.convert(accessTokenDO, null);
+    }
+
+    private void recordConsentIfProvided(Long userId, String agreementVersion, String privacyVersion,
+                                         Boolean adultConfirmed, String scene, String ip, Integer terminal) {
+        if (StrUtil.isBlank(agreementVersion) && StrUtil.isBlank(privacyVersion) && !Boolean.TRUE.equals(adultConfirmed)) {
+            return;
+        }
+        try {
+            memberConsentService.recordConsent(userId, agreementVersion, privacyVersion,
+                    adultConfirmed, scene, ip, terminal);
+        } catch (Exception ex) {
+            log.warn("[recordConsentIfProvided] 协议留痕失败 userId={}", userId, ex);
+        }
+    }
+
+    private void bindVisitorIfProvided(Long userId, String visitorId, String ip) {
+        if (StrUtil.isBlank(visitorId)) {
+            return;
+        }
+        try {
+            memberSourceService.bindPreRegisterVisits(userId, visitorId, ip);
+        } catch (Exception ex) {
+            log.warn("[bindVisitorIfProvided] 登录补关联来源失败 userId={}, visitorId={}", userId, visitorId, ex);
+        }
     }
 
     private void createLogoutLog(Long userId) {
