@@ -83,6 +83,19 @@
     }
     if (props.requireAdultConfirm && !adultConfirmed.value) {
       guardTip.value = '含酒类商品须确认已年满18周岁并同意相关协议';
+      // 结算页较长时，把合规确认区域滚动到可视区域，避免用户以为页面无法滚动/无法提交
+      // #ifdef H5
+      document
+        .querySelector('.v2-checkout-guard')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // #endif
+      // #ifndef H5
+      uni.pageScrollTo({
+        selector: '.v2-checkout-guard',
+        duration: 300,
+        fail: () => {},
+      });
+      // #endif
       return { ok: false, message: guardTip.value };
     }
     guardTip.value = '';
