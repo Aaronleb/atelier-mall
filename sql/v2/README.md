@@ -30,6 +30,7 @@
 | 4 | `v2_04_points_budget_reversal.sql` | Lane D（05-06 积分规则/预算/冲正） | `5400–5499` | `member_point_record.idempotent_key`、`member_point_reward_rule`、`member_point_budget`、`member_point_manual_adjust_log`、`member_point_deficit_log` |
 | 5 | `v2_05_social_gift.sql` | Lane E（07 社交送礼） | `5500–5599` | `trade_gift_record`（付款人/收礼人隔离 + 乐观锁 `version` + 礼赠积分状态）、`trade_gift_audit_log` |
 | 6 | `v2_06_referral_captain.sql` | Lane F（08 普通推荐 + 09 团长双轨隔离） | `5600–5699` | `trade_member_referral`、`trade_member_referral_audit`、`trade_captain_apply`、`trade_captain_apply_log`、`trade_brokerage_withdraw` 审核/结算分离字段 |
+| 7 | `v2_07_freeze_safe_baseline.sql` | 评估 P0-2 安全基线 | — | 已部署库中未经甲方确认的 OQ 规则（oq005/008/009/010/012/015）回退为 `frozen=0`；幂等 |
 
 ### 一键按序导入命令
 
@@ -43,7 +44,8 @@ for f in \
   sql/v2/v2_03_member_source_crm_entry.sql \
   sql/v2/v2_04_points_budget_reversal.sql \
   sql/v2/v2_05_social_gift.sql \
-  sql/v2/v2_06_referral_captain.sql; do
+  sql/v2/v2_06_referral_captain.sql \
+  sql/v2/v2_07_freeze_safe_baseline.sql; do
   echo ">>> Executing $f"
   mysql -u"${DB_USER}" -p --default-character-set=utf8mb4 "${DB_NAME}" < "$f"
 done

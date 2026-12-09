@@ -230,6 +230,17 @@ public class TradeMemberReferralServiceImpl implements TradeMemberReferralServic
             return;
         }
 
+        // 安全拦截：oq012 未经甲方冻结确认时不发放推荐积分，保持 BOUND_WAIT_FIRST_ORDER，
+        // 待规则冻结后，被推荐人的下一笔达标首购订单仍可触发发奖（每位被推荐人仍最多发奖一次）
+        if (!mallRuleConfigService.isFrozen(RULE_KEY)) {
+            referralMapper.updateById(new TradeMemberReferralDO()
+                    .setId(referral.getId())
+                    .setRemark(StrUtil.format("订单({})已支付，oq012 推荐规则未冻结确认，积分待确认暂不发放",
+                            order.getId())));
+            log.warn("[handleFirstOrderPaid][oq012 未冻结，推荐积分待确认 order({})]", order.getId());
+            return;
+        }
+
         Map<String, Object> policy = getPolicyMap();
         int minFirstOrderCent = getIntPolicy(policy, "minFirstOrderCent", DEFAULT_MIN_FIRST_ORDER_CENT);
         int rewardPoint = getIntPolicy(policy, "rewardPoint", DEFAULT_REWARD_POINT);

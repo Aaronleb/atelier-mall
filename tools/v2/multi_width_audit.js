@@ -21,7 +21,8 @@ const CHROME_BIN =
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const API_HOST = '127.0.0.1';
 const API_PORT = Number(process.env.API_PORT || 48080);
-const WEB_PORT = Number(process.env.WEB_PORT || 48188);
+// 默认 3000：种子商品/Banner 图片地址为 http://127.0.0.1:3000/static/demo/*（评估 P1-1 根因），与 H5 预览同源才能加载素材
+const WEB_PORT = Number(process.env.WEB_PORT || 3000);
 const CDP_PORT = Number(process.env.CDP_PORT || 9348);
 
 const WIDTHS = [320, 375, 390, 414, 430];

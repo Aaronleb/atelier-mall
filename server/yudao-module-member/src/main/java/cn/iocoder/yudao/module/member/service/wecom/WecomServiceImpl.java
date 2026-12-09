@@ -129,12 +129,13 @@ public class WecomServiceImpl implements WecomService {
             detail = "未配置企业微信凭据（corpid/secret），已完成待同步记录，配置后可重试";
             contact.setStatus(CONTACT_STATUS_FAILED);
         } else {
-            // TODO 真实环境中调用企业微信 externalcontact/mark_tag 接口
-            status = LOG_STATUS_SUCCESS;
-            detail = "模拟同步标签：" + StrUtil.join(",", reqVO.getTagIds() == null
+            // 严禁伪造成功：真实企业微信 externalcontact/mark_tag 适配器尚未接入前，
+            // 即使凭据已配置，也只记录 EXTERNAL_NOT_CONFIGURED 待联调状态，绝不写入“同步成功”。
+            status = LOG_STATUS_FAIL;
+            detail = "EXTERNAL_NOT_CONFIGURED：企业微信标签适配器未接入真实接口，标签未同步（待联调），请求标签："
+                    + StrUtil.join(",", reqVO.getTagIds() == null
                     ? java.util.Collections.emptyList() : reqVO.getTagIds());
-            contact.setStatus(CONTACT_STATUS_LINKED);
-            contact.setLastSyncTime(LocalDateTime.now());
+            contact.setStatus(CONTACT_STATUS_FAILED);
         }
         wecomContactMapper.updateById(contact);
         wecomSyncLogMapper.insert(WecomSyncLogDO.builder().type(LOG_TYPE_TAG).userId(reqVO.getUserId())

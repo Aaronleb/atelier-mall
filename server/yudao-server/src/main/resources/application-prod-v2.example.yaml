@@ -29,20 +29,18 @@ wx:
 yudao:
   pay:
     order-notify-url: https://${MALL_PROD_DOMAIN:api.example.com}/app-api/trade/order/update-paid
-    refund-notify-url: https://${MALL_PROD_DOMAIN:api.example.com}/app-api/trade/after-sale/update-refunded
+    refund-notify-url: https://${MALL_PROD_DOMAIN:api.example.com}/admin-api/trade/after-sale/update-refunded   # 注意：退款回调为 admin-api 且 @PermitAll（评估 P0 修正）
     disable-mock-channel: true
 
-  # 3. 第三方标签/私域平台真实对接配置（模块 04 · FR-032）
-  #    enabled=false 或 endpoint 为空时，ThirdPartyCrmSyncClient 明确返回 EXTERNAL_NOT_CONFIGURED
-  member:
-    crm-sync:
-      enabled: ${THIRD_PARTY_CRM_ENABLED:false}
-      endpoint: ${THIRD_PARTY_CRM_ENDPOINT:}
-      app-key: ${THIRD_PARTY_CRM_APP_KEY:}
-      app-secret: ${THIRD_PARTY_CRM_APP_SECRET:}
-      connect-timeout-ms: 3000
-      read-timeout-ms: 5000
-      max-retry-count: 3
+# 3. 第三方标签/私域平台真实对接配置（模块 04 · FR-032）
+#    与 DefaultThirdPartyCrmSyncClient 的读取键保持一致：mall.crm.third-party.*
+#    webhook-url 为空时，客户端明确返回 EXTERNAL_NOT_CONFIGURED（可重试待联调），严禁伪造成功。
+mall:
+  crm:
+    third-party:
+      webhook-url: ${THIRD_PARTY_CRM_WEBHOOK_URL:}
+      api-token: ${THIRD_PARTY_CRM_API_TOKEN:}
+      timeout-ms: ${THIRD_PARTY_CRM_TIMEOUT_MS:5000}
 
   # 4. 社交礼赠默认超时兜底（当 mall_v2_rule_config 未配置 expireHours 时生效）
   trade:

@@ -13,6 +13,7 @@ import sys
 import time
 from pathlib import Path
 from common import TestClient, parse_args
+from test_v2_closure import drive_after_sale_refund, ensure_pay_notify_sandbox
 
 ROOT = Path(__file__).resolve().parent
 
@@ -25,6 +26,7 @@ def run_lane_scripts(base_url: str, tenant_id: int, client: TestClient):
         ('Lane D (Points/Budget/Reversal, UAT-009..011)', 'test_lane_d_points.py'),
         ('Lane E (Social Gift, UAT-012..013)', 'test_lane_e_gift.py'),
         ('Lane F (Referral/Captain, UAT-014..016)', 'test_lane_f_growth.py'),
+        ('V2 业务闭环正向验收（P0-2 安全基线 + P0-3 正向闭环）', 'test_v2_closure.py'),
     ]
     for label, fname in lanes:
         script = ROOT / fname
@@ -92,7 +94,8 @@ def run_cross_module_reconciliation(client: TestClient):
                  create_res.get('code') == 0 and bool(order_id),
                  f'orderId={order_id}, payOrderId={pay_order_id}')
 
-    # 4. 完成沙箱支付并执行重复回调幂等验证
+    # 4. 完成沙箱支付并执行重复回调幂等验证（前置缺失即失败，不再静默跳过）
+    client.check('[Cross-5a] 下单返回支付单编号（前置条件）', bool(pay_order_id), f'payOrderId={pay_order_id}')
     if pay_order_id:
         submit_res = client.call('POST', '/app-api/pay/order/submit', token=member_token, body={
             'id': pay_order_id,
@@ -119,6 +122,8 @@ def run_cross_module_reconciliation(client: TestClient):
     item_pay_price = items[0].get('payPrice', 0) if items else 0
     partial_refund = max(100, item_pay_price // 2) if item_pay_price > 100 else item_pay_price
 
+    client.check('[Cross-6a] 订单商品项与可退金额存在（前置条件）', bool(item_id) and partial_refund > 0,
+                 f'itemId={item_id}, partialRefund={partial_refund}')
     if item_id and partial_refund > 0:
         as_res = client.call('POST', '/app-api/trade/after-sale/create', token=member_token, body={
             'orderItemId': item_id,
@@ -130,6 +135,11 @@ def run_cross_module_reconciliation(client: TestClient):
         client.check('[Cross-7] 已支付订单部分退款售后单创建成功',
                      as_res.get('code') == 0 and bool(as_res.get('data')),
                      f'afterSaleId={as_res.get("data")}, refundPrice={partial_refund}')
+        # 管理端同意并确认退款，驱动退款成功回调（不再只停留在“创建售后单”）
+        if as_res.get('data'):
+            status, err = drive_after_sale_refund(client, admin_token, as_res.get('data'))
+            client.check('[Cross-7b] 部分退款经管理端确认后退款成功（售后单完成）',
+                         status == 50, f'afterSaleStatus={status}, err={err}')
 
     # 6. 全平台会员积分对账（余额 == 流水汇总，差异账户数为 0）
     reconcile_after = client.call('GET', '/admin-api/member/point/reconcile', token=admin_token)
@@ -153,6 +163,7 @@ def run_cross_module_reconciliation(client: TestClient):
 def main():
     args = parse_args(default_base='http://127.0.0.1:48080')
     client = TestClient(base_url=args.base_url, tenant_id=args.tenant_id)
+    client.check('[Pre] 沙箱支付应用回调地址指向交易模块（退款回写前置）', ensure_pay_notify_sandbox(args.base_url))
     run_cross_module_reconciliation(client)
     run_lane_scripts(args.base_url, args.tenant_id, client)
     client.summary_and_exit('Wave 2 V2 Full Integration & Reconciliation UAT Suite')

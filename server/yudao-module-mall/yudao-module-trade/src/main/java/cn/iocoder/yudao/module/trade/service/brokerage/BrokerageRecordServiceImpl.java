@@ -86,6 +86,12 @@ public class BrokerageRecordServiceImpl implements BrokerageRecordService {
         if (!tradeCaptainApplyService.isApprovedCaptain(brokerageUserId)) {
             return;
         }
+        // 安全拦截：oq015 团长佣金政策未经甲方冻结确认时不计佣（不产生可提现资金）
+        if (!mallRuleConfigService.isFrozen(TradeCaptainApplyServiceImpl.CAPTAIN_POLICY_KEY)) {
+            log.warn("[addBrokerage][oq015 未冻结，团长佣金待确认暂不计佣 bizType({}) bizId({})]",
+                    bizType, list == null ? null : list.stream().map(BrokerageAddReqBO::getBizId).toList());
+            return;
+        }
         TradeConfigDO memberConfig = tradeConfigService.getTradeConfig();
         Map<String, Object> captainPolicy = Collections.emptyMap();
         try {

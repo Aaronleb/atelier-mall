@@ -68,7 +68,13 @@ public class TradePointUsePriceCalculator implements TradePriceCalculator {
         if (!BooleanUtil.isTrue(param.getPointStatus())) {
             return;
         }
-        // 1.2 读取 V2 规则配置 oq008.point.deduct_rate（兼容旧 MemberConfig）
+        // 1.2 安全拦截：oq008 规则行存在但未经甲方冻结确认时，不提供积分抵扣（不改变订单应付金额）
+        if (mallRuleConfigService != null && mallRuleConfigService.getByKey(RULE_KEY_DEDUCT_RATE) != null
+                && !mallRuleConfigService.isFrozen(RULE_KEY_DEDUCT_RATE)) {
+            log.info("[calculate][oq008 未冻结，积分抵扣待确认暂不生效 userId={}]", param.getUserId());
+            return;
+        }
+        // 1.3 读取 V2 规则配置 oq008.point.deduct_rate（兼容旧 MemberConfig）
         Map<String, Object> ruleMap = mallRuleConfigService != null
                 ? mallRuleConfigService.getRuleMap(RULE_KEY_DEDUCT_RATE)
                 : Collections.emptyMap();

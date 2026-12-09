@@ -24,25 +24,28 @@ CREATE TABLE IF NOT EXISTS `mall_v2_rule_config` (
   UNIQUE KEY `uk_rule_key_tenant` (`rule_key`, `tenant_id`, `deleted`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='V2 OQ 规则配置中心';
 
--- 幂等写入 Wave 0 默认规则种子（已明确规则 frozen=1，待甲方确认规则默认 frozen=0 或带 UAT 开关）
+-- 幂等写入 Wave 0 默认规则种子。
+-- 安全基线（评估 P0-2）：未经甲方书面确认的 OQ 规则一律 frozen=0；
+-- 发放类规则（oq008 积分抵扣 / oq012 推荐积分 / oq015 团长佣金）在 frozen=0 时运行时拦截，不发放、不计佣、不抵扣。
+-- 测试/演示环境需通过 PUT /admin-api/member/rule-config/freeze 显式冻结（仅沙箱，留痕）。
 INSERT IGNORE INTO `mall_v2_rule_config`
   (`rule_key`, `oq_code`, `module_name`, `rule_name`, `rule_value_json`, `frozen`, `public_visible`, `version`, `remark`, `tenant_id`)
 VALUES
   ('oq005.source.attribution', 'OQ-005', 'source', '会员来源首次/最近与归因优先级',
    '{"firstSourceImmutable":true,"attributionWindowDays":30,"priority":["captain","referral","product_entry","general_source"],"unknownLabel":"无法识别"}',
-   b'1', b'0', 1, 'PRD FR-021 首次来源不覆盖，最近来源更新，无法识别单独标注', 1),
+   b'0', b'0', 1, 'PRD FR-021 首次来源不覆盖，最近来源更新，无法识别单独标注', 1),
 
   ('oq008.point.deduct_rate', 'OQ-008', 'point', '积分抵扣兑换比例与门槛',
    '{"pointToCent":10,"minUsePoint":10,"maxDeductPercent":50,"defaultChecked":false,"roundingMode":"FLOOR"}',
-   b'1', b'1', 1, 'PRD FR-041：1积分=0.1元(10分)，100积分=10元，默认不强制勾选', 1),
+   b'0', b'1', 1, 'PRD FR-041：1积分=0.1元(10分)，100积分=10元，默认不强制勾选', 1),
 
   ('oq009.point.refund_policy', 'OQ-009', 'point', '取消与部分退款积分冲正口径',
    '{"partialRefundMode":"PROPORTIONAL_BY_REFUND_PRICE","insufficientBalancePolicy":"RECORD_DEFICIT","deductOrderGiveOnRefund":true,"returnOrderUseOnRefund":true}',
-   b'1', b'0', 1, 'PRD FR-052：区分使用积分退回与奖励积分扣回，余额不足记录差额', 1),
+   b'0', b'0', 1, 'PRD FR-052：区分使用积分退回与奖励积分扣回，余额不足记录差额', 1),
 
   ('oq010.point.budget_policy', 'OQ-010', 'point', '积分预算预警与超预算策略',
    '{"onExceed":"WARN_AND_RECORD","warnThresholdPercent":80,"manualAdjustRequireReason":true,"manualAdjustDoubleConfirm":true}',
-   b'1', b'0', 1, 'PRD OQ-010 备选预案：未确认硬阻断前仅预警留痕，不阻断正常交易', 1),
+   b'0', b'0', 1, 'PRD OQ-010 备选预案：未确认硬阻断前仅预警留痕，不阻断正常交易', 1),
 
   ('oq011.gift.policy', 'OQ-011', 'gift', '社交送礼有效期、价格展示与积分归属',
    '{"expireHours":72,"autoRefundOnExpire":true,"showPriceToReceiver":false,"pointOwner":"PENDING_CONFIRM","requireAdultTip":true}',
@@ -50,11 +53,11 @@ VALUES
 
   ('oq012.referral.policy', 'OQ-012', 'referral', '普通会员单层推荐有效首购与积分规则',
    '{"singleLayerOnly":true,"minFirstOrderCent":100,"triggerStage":"PAID","rewardPoint":50,"deductOnFullRefund":true,"recheckOnPartialRefund":true}',
-   b'1', b'1', 1, 'PRD FR-070..072：单层积分推荐，无现金佣金，支持退款扣回', 1),
+   b'0', b'1', 1, 'PRD FR-070..072：单层积分推荐，无现金佣金，支持退款扣回', 1),
 
   ('oq015.captain.commission_policy', 'OQ-015', 'captain', '团长单层推广佣金与提现规则',
    '{"singleLayerOnly":true,"commissionRatePercent":10,"calcBase":"PAY_PRICE","settleStage":"PAID","minWithdrawCent":100,"maxWithdrawCent":500000,"requireRealTransferForSuccess":true}',
-   b'1', b'1', 1, 'PRD FR-080..082：团长单层佣金，真实转账前不冒充已到账', 1),
+   b'0', b'1', 1, 'PRD FR-080..082：团长单层佣金，真实转账前不冒充已到账', 1),
 
   ('oq001.compliance.policy', 'OQ-001', 'compliance', '品牌合规与酒类成年确认配置',
    '{"brandName":"杯间酒里","adultConfirmRequired":true,"adultConfirmText":"我已年满18周岁，已阅读并同意《用户协议》与《隐私政策》","agreementVersion":"V2.0","privacyVersion":"V2.0"}',
