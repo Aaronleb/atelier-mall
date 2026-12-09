@@ -1,0 +1,28 @@
+docs/v2/wave3-external-cutover-and-uat-runbook.md
+  s_5c4dd577b9a835::t_ddb5181f8c6efc 38,44
+  s_5c4dd577b9a835::t_383ea374f15185 90
+docs/v2/delivery-api-db-rbac.md
+  s_5c4dd577b9a835::t_383ea374f15185 3
+app/pages/referral/index.vue
+  s_5c4dd577b9a835::t_b6cb4d76c15ce5 162,166-167,178-179,192,205,219,228-229,235,255-256,261-262,281,287,305,310,315,332,338,366,372
+app/pages/commission/apply.vue
+  s_5c4dd577b9a835::t_b6cb4d76c15ce5 163,167-168,176,183,190,218,225,236,244-245,249,267,275-276,284,292-293,303-305
+docs/v2/杯间酒里品牌直营微信小程序商城_V2开发进度评估.md
+  s_5c4dd577b9a835::t_b03b3ec013c9d4 1-252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9b7b3a7294ff23acfb1aad3d8019fe1f6878b89a",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
