@@ -54,7 +54,7 @@
       </view>
 
       <!-- 工具 -->
-      <view class="modal-footer ss-flex ss-row-center ss-col-center ss-m-t-80 ss-m-b-40">
+      <view class="modal-footer ss-flex-col ss-row-center ss-col-center ss-m-t-80 ss-m-b-40">
         <button v-if="state.payStatus === 0" class="ss-reset-button past-due-btn">
           检测支付环境中
         </button>
@@ -65,11 +65,14 @@
           v-else
           class="ss-reset-button save-btn"
           @tap="onPay"
-          :disabled="state.payStatus !== 1"
-          :class="{ 'disabled-btn': state.payStatus !== 1 }"
+          :disabled="state.payStatus !== 1 || state.submitting"
+          :class="{ 'disabled-btn': state.payStatus !== 1 || state.submitting }"
         >
-          立即支付
+          {{ state.submitting ? '支付发起中，请勿重复点击...' : '立即支付' }}
         </button>
+        <view v-if="state.cancelTip" class="ss-m-t-20 ss-font-24" style="color: #8c6a5d">
+          {{ state.cancelTip }}
+        </view>
       </view>
     </view>
   </s-layout>
@@ -92,9 +95,33 @@
     payStatus: 0, // 0=检测支付环境, -2=未查询到支付单信息， -1=支付已过期， 1=待支付，2=订单已支付
     payMethods: [], // 可选的支付方式
     payment: '', // 选中的支付方式
+    submitting: false, // V2：防止重复点击付款锁
+    cancelTip: '', // V2：取消支付恢复提示
   });
 
+  const executePay = async () => {
+    if (state.submitting) {
+      return;
+    }
+    state.submitting = true;
+    state.cancelTip = '';
+    try {
+      await sheep.$platform.pay(state.payment, state.orderType, state.orderInfo.id);
+    } catch (e) {
+      state.cancelTip = '未完成支付，订单仍为待支付状态，您可重新发起支付或稍后在订单页继续支付';
+    } finally {
+      // 延迟释放点击锁，防止用户快速连点重复唤起收银台
+      setTimeout(() => {
+        state.submitting = false;
+      }, 1500);
+    }
+  };
+
   const onPay = () => {
+    if (state.submitting) {
+      sheep.$helper.toast('支付发起中，请勿重复点击');
+      return;
+    }
     if (state.payment === '') {
       sheep.$helper.toast('请选择支付方式');
       return;
@@ -105,12 +132,14 @@
         content: '确定要支付吗?',
         success: function (res) {
           if (res.confirm) {
-            sheep.$platform.pay(state.payment, state.orderType, state.orderInfo.id);
+            executePay();
+          } else {
+            state.cancelTip = '已取消本次支付，您可随时重新支付';
           }
         },
       });
     } else {
-      sheep.$platform.pay(state.payment, state.orderType, state.orderInfo.id);
+      executePay();
     }
   };
 

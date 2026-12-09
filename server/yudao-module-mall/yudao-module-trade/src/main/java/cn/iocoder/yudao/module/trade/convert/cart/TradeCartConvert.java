@@ -36,12 +36,24 @@ public interface TradeCartConvert {
             ProductSkuRespDTO sku = skuMap.get(cart.getSkuId());
             cartVO.setSpu(BeanUtils.toBean(spu, AppProductSpuBaseRespVO.class))
                     .setSku(BeanUtils.toBean(sku, AppProductSkuBaseRespVO.class));
-            // 如果 SPU 不存在，或者下架，或者库存不足，说明是无效的
-            if (spu == null
-                || !ProductSpuStatusEnum.isEnable(spu.getStatus())
-                || spu.getStock() <= 0) {
+            // 如果 SPU 不存在、下架、SKU 失效或无库存，归入 invalidList 并明确标识失效原因（不阻塞有效商品结算）
+            if (spu == null) {
+                cartVO.setStockEnough(false).setInvalidReason("商品不存在或已删除");
                 invalidList.add(cartVO);
+            } else if (!ProductSpuStatusEnum.isEnable(spu.getStatus())) {
+                cartVO.setStockEnough(false).setInvalidReason("商品已下架");
+                invalidList.add(cartVO);
+            } else if (sku == null) {
+                cartVO.setStockEnough(false).setInvalidReason("所选规格已失效，请重新选择");
+                invalidList.add(cartVO);
+            } else if (spu.getStock() == null || spu.getStock() <= 0 || sku.getStock() == null || sku.getStock() <= 0) {
+                cartVO.setStockEnough(false).setInvalidReason("商品已售罄");
+                invalidList.add(cartVO);
+            } else if (cart.getCount() != null && cart.getCount() > sku.getStock()) {
+                cartVO.setStockEnough(false).setInvalidReason("库存不足，当前最多可购 " + sku.getStock() + " 件");
+                validList.add(cartVO);
             } else {
+                cartVO.setStockEnough(true).setInvalidReason(null);
                 validList.add(cartVO);
             }
         });

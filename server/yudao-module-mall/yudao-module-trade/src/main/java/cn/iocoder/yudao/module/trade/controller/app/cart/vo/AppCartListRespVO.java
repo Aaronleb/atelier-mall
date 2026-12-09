@@ -34,6 +34,12 @@ public class AppCartListRespVO {
         @Schema(description = "是否选中", requiredMode = Schema.RequiredMode.REQUIRED, example = "true")
         private Boolean selected;
 
+        @Schema(description = "库存是否满足当前加购数量", example = "true")
+        private Boolean stockEnough;
+
+        @Schema(description = "失效或异常原因提示（下架/售罄/库存不足等）", example = "商品已下架")
+        private String invalidReason;
+
         /**
          * 商品 SPU
          */

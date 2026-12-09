@@ -109,6 +109,15 @@ public interface AfterSaleService {
     void refundAfterSale(Long userId, String userIp, Long id);
 
     /**
+     * 【管理员】手工重试发起退款（V2：退款失败或待退款状态重新发起支付退款单）
+     *
+     * @param userId 管理员用户编号
+     * @param userIp 管理员用户 IP
+     * @param id     售后编号
+     */
+    void retryRefundAfterSale(Long userId, String userIp, Long id);
+
+    /**
      * 更新售后订单为已退款
      *
      * @param id          售后编号

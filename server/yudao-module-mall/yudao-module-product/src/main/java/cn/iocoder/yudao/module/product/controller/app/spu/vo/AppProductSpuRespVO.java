@@ -41,6 +41,9 @@ public class AppProductSpuRespVO {
     @Schema(description = "库存", requiredMode = Schema.RequiredMode.REQUIRED, example = "666")
     private Integer stock;
 
+    @Schema(description = "是否已售罄（库存 <= 0）", example = "false")
+    private Boolean soldOut;
+
     // ========== 营销相关字段 =========
 
     // ========== 统计相关字段 =========

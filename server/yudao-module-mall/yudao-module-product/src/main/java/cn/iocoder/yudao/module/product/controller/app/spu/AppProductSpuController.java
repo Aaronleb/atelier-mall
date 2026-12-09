@@ -1,6 +1,7 @@
 package cn.iocoder.yudao.module.product.controller.app.spu;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
@@ -25,9 +26,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
@@ -40,6 +40,10 @@ import static cn.iocoder.yudao.module.product.enums.ErrorCodeConstants.SPU_NOT_E
 @RequestMapping("/product/spu")
 @Validated
 public class AppProductSpuController {
+
+    private static final Set<String> WINE_ATTR_LABELS = Set.of(
+            "风味", "口感", "香型", "产区", "产地", "年份", "酒精度", "度数", "容量", "净含量", "配料", "原料", "饮用建议", "类型"
+    );
 
     @Resource
     private ProductSpuService productSpuService;
@@ -57,10 +61,18 @@ public class AppProductSpuController {
         if (CollUtil.isEmpty(list)) {
             return success(Collections.emptyList());
         }
+        // V2：过滤已下架或不存在商品，防止入口泄漏
+        list = list.stream()
+                .filter(spu -> spu != null && ProductSpuStatusEnum.isEnable(spu.getStatus()))
+                .collect(Collectors.toList());
+        if (CollUtil.isEmpty(list)) {
+            return success(Collections.emptyList());
+        }
 
-        // 拼接返回
+        // 拼接返回，填充真实库存与售罄标志
         list.forEach(spu -> spu.setSalesCount(spu.getSalesCount() + spu.getVirtualSalesCount()));
         List<AppProductSpuRespVO> voList = BeanUtils.toBean(list, AppProductSpuRespVO.class);
+        voList.forEach(vo -> vo.setSoldOut(vo.getStock() == null || vo.getStock() <= 0));
         return success(voList);
     }
 
@@ -73,9 +85,10 @@ public class AppProductSpuController {
             return success(PageResult.empty(pageResult.getTotal()));
         }
 
-        // 拼接返回
+        // 拼接返回，填充真实售罄标志
         pageResult.getList().forEach(spu -> spu.setSalesCount(spu.getSalesCount() + spu.getVirtualSalesCount()));
         PageResult<AppProductSpuRespVO> voPageResult = BeanUtils.toBean(pageResult, AppProductSpuRespVO.class);
+        voPageResult.getList().forEach(vo -> vo.setSoldOut(vo.getStock() == null || vo.getStock() <= 0));
         return success(voPageResult);
     }
 
@@ -97,14 +110,53 @@ public class AppProductSpuController {
 
         // 增加浏览量
         productSpuService.updateBrowseCount(id, 1);
-        // 保存浏览记录
-        productBrowseHistoryService.createBrowseHistory(getLoginUserId(), id);
+        // 保存浏览记录（访客不强制登录，未登录时 getLoginUserId 为 null 由 service 内部忽略）
+        Long loginUserId = getLoginUserId();
+        if (loginUserId != null) {
+            productBrowseHistoryService.createBrowseHistory(loginUserId, id);
+        }
 
         // 拼接返回
         spu.setSalesCount(spu.getSalesCount() + spu.getVirtualSalesCount());
+        List<AppProductSpuDetailRespVO.Sku> skuVOList = BeanUtils.toBean(skus, AppProductSpuDetailRespVO.Sku.class);
         AppProductSpuDetailRespVO spuVO = BeanUtils.toBean(spu, AppProductSpuDetailRespVO.class)
-                .setSkus(BeanUtils.toBean(skus, AppProductSpuDetailRespVO.Sku.class));
+                .setSoldOut(spu.getStock() == null || spu.getStock() <= 0)
+                .setSkus(skuVOList)
+                .setWineAttributes(extractRealWineAttributes(skuVOList));
         return success(spuVO);
+    }
+
+    /**
+     * 仅从真实 SKU 属性提取酒类规格/风味/产区信息，无真实数据时返回空列表，绝不虚构评分或年份。
+     */
+    private List<AppProductSpuDetailRespVO.WineAttribute> extractRealWineAttributes(List<AppProductSpuDetailRespVO.Sku> skus) {
+        if (CollUtil.isEmpty(skus)) {
+            return Collections.emptyList();
+        }
+        Map<String, LinkedHashSet<String>> attrMap = new LinkedHashMap<>();
+        for (AppProductSpuDetailRespVO.Sku sku : skus) {
+            if (CollUtil.isEmpty(sku.getProperties())) {
+                continue;
+            }
+            sku.getProperties().forEach(prop -> {
+                if (prop == null || StrUtil.isBlank(prop.getPropertyName()) || StrUtil.isBlank(prop.getValueName())) {
+                    return;
+                }
+                String name = prop.getPropertyName().trim();
+                String val = prop.getValueName().trim();
+                if (WINE_ATTR_LABELS.stream().anyMatch(name::contains)) {
+                    attrMap.computeIfAbsent(name, k -> new LinkedHashSet<>()).add(val);
+                }
+            });
+        }
+        if (attrMap.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<AppProductSpuDetailRespVO.WineAttribute> result = new ArrayList<>(attrMap.size());
+        attrMap.forEach((k, values) -> result.add(new AppProductSpuDetailRespVO.WineAttribute()
+                .setLabel(k)
+                .setValue(String.join(" / ", values))));
+        return result;
     }
 
 }

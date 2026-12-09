@@ -44,7 +44,22 @@
         <dict-tag :type="DICT_TYPE.TRADE_AFTER_SALE_WAY" :value="formData.way!" />
       </el-descriptions-item>
       <el-descriptions-item label="退款金额: ">
-        {{ fenToYuan(formData.refundPrice!) }}
+        <span>{{ fenToYuan(formData.refundPrice!) }} 元</span>
+        <el-tag
+          v-if="formData.orderItem && (formData.refundPrice || 0) < (formData.orderItem.payPrice || 0)"
+          class="ml-8px"
+          size="small"
+          type="warning"
+        >
+          部分退款（商品实付 {{ fenToYuan(formData.orderItem.payPrice!) }} 元）
+        </el-tag>
+        <el-tag v-else class="ml-8px" size="small" type="info">全额退款</el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item v-if="(formData as any).refundFailReason" label="退款失败原因: ">
+        <el-tag type="danger">{{ (formData as any).refundFailReason }}</el-tag>
+        <span v-if="(formData as any).refundRetryCount" class="ml-8px text-12px text-gray-500">
+          （已重试 {{ (formData as any).refundRetryCount }} 次）
+        </span>
       </el-descriptions-item>
       <el-descriptions-item label="退款原因: ">{{ formData.applyReason }}</el-descriptions-item>
       <el-descriptions-item label="补充描述: ">
@@ -77,6 +92,13 @@
         </el-button>
         <el-button v-if="formData.status === 30" type="primary" @click="refuse">拒绝收货</el-button>
         <el-button v-if="formData.status === 40" type="primary" @click="refund">确认退款</el-button>
+        <el-button
+          v-if="formData.status === 40 && (formData.payRefundId || (formData as any).refundFailReason)"
+          type="warning"
+          @click="retryRefund"
+        >
+          重试发起退款
+        </el-button>
       </el-descriptions-item>
       <el-descriptions-item>
         <template #label><span style="color: red">提醒: </span></template>
@@ -152,6 +174,7 @@
 import { parseId } from '@/utils/id'
 
 import * as AfterSaleApi from '@/api/mall/trade/afterSale/index'
+import request from '@/config/axios'
 import { fenToYuan } from '@/utils'
 import { DICT_TYPE, getDictLabel, getDictObj } from '@/utils/dict'
 import { formatDate } from '@/utils/formatTime'
@@ -249,6 +272,16 @@ const refund = async () => {
     await AfterSaleApi.refund(formData.value.id)
     // 提示成功
     message.success(t('common.success'))
+    await getDetail()
+  } catch {}
+}
+
+/** V2：退款失败手工重试发起退款 */
+const retryRefund = async () => {
+  try {
+    await message.confirm('确认重新向支付渠道发起退款？请核实上次失败原因已排除。')
+    await request.put({ url: `/trade/after-sale/retry-refund?id=${formData.value.id}` })
+    message.success('已重新发起退款请求')
     await getDetail()
   } catch {}
 }

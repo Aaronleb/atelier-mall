@@ -149,6 +149,25 @@
             />
           </view>
 
+          <!-- V2 酒类属性真实条件渲染：仅当后端返回真实属性时展示，无数据绝不展示占位或虚构评分/年份 -->
+          <view
+            v-if="state.goodsInfo.wineAttributes && state.goodsInfo.wineAttributes.length > 0"
+            class="detail-card ss-p-x-24 ss-p-y-24 ss-m-b-16"
+          >
+            <view class="ss-font-28 ss-m-b-16" style="font-weight: 600; color: #2b2623">
+              酒款信息
+            </view>
+            <view
+              v-for="attr in state.goodsInfo.wineAttributes"
+              :key="attr.label"
+              class="ss-flex ss-row-between ss-p-y-10"
+              style="border-bottom: 1rpx solid #f3f0eb; font-size: 26rpx"
+            >
+              <text style="color: #8c857e">{{ attr.label }}</text>
+              <text style="color: #2b2623">{{ attr.value }}</text>
+            </view>
+          </view>
+
           <!-- 规格与数量弹框 -->
           <s-select-sku
             :goodsInfo="state.goodsInfo"
@@ -265,10 +284,32 @@
     state.settlementSku = e;
   }
 
+  // V2：规格库存联动与最小/最大购买量校验
+  function validateSkuPurchase(e) {
+    if (!e || !e.id) {
+      sheep.$helper.toast('请选择商品规格');
+      return false;
+    }
+    const stock = Number(e.stock ?? 0);
+    const num = Number(e.goods_num ?? 0);
+    if (stock <= 0 || state.goodsInfo.soldOut) {
+      sheep.$helper.toast('该规格已售罄，请选择其他规格');
+      return false;
+    }
+    if (num < 1) {
+      sheep.$helper.toast('购买数量不能少于 1 件');
+      return false;
+    }
+    if (num > stock) {
+      sheep.$helper.toast(`库存不足，当前规格最多可购 ${stock} 件`);
+      return false;
+    }
+    return true;
+  }
+
   // 添加购物车
   function onAddCart(e) {
-    if (!e.id) {
-      sheep.$helper.toast('请选择商品规格');
+    if (!validateSkuPurchase(e)) {
       return;
     }
     sheep.$store('cart').add(e);
@@ -276,8 +317,7 @@
 
   // 立即购买
   function onBuy(e) {
-    if (!e.id) {
-      sheep.$helper.toast('请选择商品规格');
+    if (!validateSkuPurchase(e)) {
       return;
     }
     sheep.$router.go('/pages/order/confirm', {

@@ -169,6 +169,14 @@ public class AfterSaleDO extends BaseDO {
      * 退款时间
      */
     private LocalDateTime refundTime;
+    /**
+     * 退款失败原因（V2：退款失败时保留原因供后台核查与手工重试）
+     */
+    private String refundFailReason;
+    /**
+     * 退款重试次数（V2：手工重试发起退款次数）
+     */
+    private Integer refundRetryCount;
 
     // ========== 退货相关 ==========
     /**

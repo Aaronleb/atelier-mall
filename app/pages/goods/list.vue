@@ -23,6 +23,38 @@
           <text v-else class="sicon-goods-card" />
         </view>
       </view>
+      <!-- V2 酒类风味/产区快捷筛选栏 -->
+      <view class="v2-filter-bar ss-flex ss-col-center ss-p-x-20 ss-p-b-16">
+        <scroll-view scroll-x class="v2-filter-scroll">
+          <view class="ss-flex ss-col-center">
+            <view
+              v-for="flavor in FLAVOR_OPTIONS"
+              :key="flavor"
+              class="v2-filter-chip"
+              :class="{ 'v2-filter-chip--active': state.flavor === flavor }"
+              @tap="onSelectFlavor(flavor)"
+            >
+              {{ flavor }}
+            </view>
+            <view
+              v-for="origin in ORIGIN_OPTIONS"
+              :key="origin"
+              class="v2-filter-chip"
+              :class="{ 'v2-filter-chip--active': state.origin === origin }"
+              @tap="onSelectOrigin(origin)"
+            >
+              {{ origin }}
+            </view>
+            <view
+              v-if="state.flavor || state.origin || state.keyword"
+              class="v2-filter-chip v2-filter-chip--clear"
+              @tap="onResetFilters"
+            >
+              清空筛选
+            </view>
+          </view>
+        </scroll-view>
+      </view>
     </su-sticky>
 
     <!-- 弹窗 -->
@@ -105,15 +137,25 @@
         </view>
       </view>
     </view>
+    <!-- V2：加载失败时保留已加载商品并支持重试 -->
+    <view v-if="state.loadError" class="v2-load-error ss-flex ss-row-center ss-col-center ss-p-y-24">
+      <text class="v2-load-error-text">本页加载失败，已保留已加载商品</text>
+      <button class="ss-reset-button v2-retry-btn ss-m-l-16" @tap="onRetryLoad">重试</button>
+    </view>
     <uni-load-more
-      v-if="state.pagination.total > 0"
+      v-else-if="state.pagination.total > 0"
       :status="state.loadStatus"
       :content-text="{
         contentdown: '上拉加载更多',
+        contentnomore: '没有更多商品了',
       }"
       @tap="loadMore"
     />
-    <s-empty v-if="state.pagination.total === 0" icon="/static/soldout-empty.png" text="暂无商品" />
+    <s-empty
+      v-if="!state.loadError && !state.isLoading && state.pagination.total === 0"
+      icon="/static/soldout-empty.png"
+      text="暂无符合条件的商品"
+    />
   </s-layout>
 </template>
 
@@ -129,6 +171,9 @@
 
   const sys_navBar = sheep.$platform.navbar;
   const emits = defineEmits(['close', 'change']);
+  const FLAVOR_OPTIONS = ['果香', '花香', '木质', '清爽', '干型'];
+  const ORIGIN_OPTIONS = ['波尔多', '勃艮第', '宁夏', '苏格兰'];
+  const loadedIdSet = new Set();
 
   const state = reactive({
     pagination: {
@@ -142,9 +187,13 @@
     currentTab: 0, // 当前选中的 tab
     curFilter: 0, // 当前选中的 list 筛选项
     showFilter: false,
-    iconStatus: false, // true - 单列布局；false - 双列布局
+    iconStatus: false, // 默认两列 V2 卡片：true - 单列布局；false - 双列布局
     keyword: '',
     categoryId: 0,
+    flavor: '',
+    origin: '',
+    isLoading: false,
+    loadError: false,
     tabList: [
       {
         name: '综合推荐',
@@ -207,11 +256,38 @@
   // 清空列表
   function emptyList() {
     resetPagination(state.pagination);
+    loadedIdSet.clear();
     state.leftGoodsList = [];
     state.rightGoodsList = [];
+    state.loadError = false;
     count = 0;
     leftHeight = 0;
     rightHeight = 0;
+  }
+
+  function onSelectFlavor(flavor) {
+    state.flavor = state.flavor === flavor ? '' : flavor;
+    emptyList();
+    getList();
+  }
+
+  function onSelectOrigin(origin) {
+    state.origin = state.origin === origin ? '' : origin;
+    emptyList();
+    getList();
+  }
+
+  function onResetFilters() {
+    state.flavor = '';
+    state.origin = '';
+    state.keyword = '';
+    emptyList();
+    getList();
+  }
+
+  function onRetryLoad() {
+    state.loadError = false;
+    getList();
   }
 
   // 搜索
@@ -267,38 +343,69 @@
   };
 
   async function getList() {
-    state.loadStatus = 'loading';
-    const { code, data } = await SpuApi.getSpuPage({
-      pageNo: state.pagination.pageNo,
-      pageSize: state.pagination.pageSize,
-      sortField: state.currentSort,
-      sortAsc: state.currentOrder,
-      categoryId: state.categoryId,
-      keyword: state.keyword,
-    });
-    if (code !== 0) {
+    if (state.isLoading) {
       return;
     }
-    // 拼接结算信息（营销）
-    await OrderApi.getSettlementProduct(data.list.map((item) => item.id).join(',')).then((res) => {
-      if (res.code !== 0) {
+    state.isLoading = true;
+    state.loadError = false;
+    state.loadStatus = 'loading';
+    try {
+      const params = {
+        pageNo: state.pagination.pageNo,
+        pageSize: state.pagination.pageSize,
+        sortField: state.currentSort,
+        sortAsc: state.currentOrder,
+        categoryId: state.categoryId || undefined,
+        keyword: state.keyword || undefined,
+        flavor: state.flavor || undefined,
+        origin: state.origin || undefined,
+      };
+      const { code, data } = await SpuApi.getSpuPage(params);
+      if (code !== 0 || !data) {
+        state.loadError = true;
+        state.loadStatus = 'more';
         return;
       }
-      appendSettlementProduct(data.list, res.data);
-    });
-    state.pagination.list = concat(state.pagination.list, data.list);
-    state.pagination.total = data.total;
-    state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
-    mountMasonry();
+      const rawList = Array.isArray(data.list) ? data.list : [];
+      // 分页防重复：按商品 id 去重
+      const freshList = rawList.filter((item) => {
+        if (!item || loadedIdSet.has(item.id)) {
+          return false;
+        }
+        loadedIdSet.add(item.id);
+        return true;
+      });
+      // 拼接结算信息（营销）
+      if (freshList.length > 0) {
+        await OrderApi.getSettlementProduct(freshList.map((item) => item.id).join(',')).then((res) => {
+          if (res.code !== 0) {
+            return;
+          }
+          appendSettlementProduct(freshList, res.data);
+        });
+      }
+      state.pagination.list = concat(state.pagination.list, freshList);
+      state.pagination.total = data.total || 0;
+      state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
+      mountMasonry();
+    } catch (err) {
+      // 加载失败时保留已加载商品并允许用户点击重试
+      state.loadError = true;
+      state.loadStatus = 'more';
+    } finally {
+      state.isLoading = false;
+    }
   }
 
   // 加载更多
   function loadMore() {
-    if (state.loadStatus === 'noMore') {
+    if (state.isLoading || state.loadStatus === 'noMore') {
       return;
     }
-    state.pagination.pageNo++;
-    getList(state.currentSort, state.currentOrder);
+    if (!state.loadError) {
+      state.pagination.pageNo++;
+    }
+    getList();
   }
 
   onLoad((options) => {
@@ -357,6 +464,51 @@
 
   .list-filter-tabs {
     background-color: #fff;
+  }
+
+  .v2-filter-bar {
+    background-color: #fff;
+    border-top: 1rpx solid #f3f1ed;
+  }
+
+  .v2-filter-scroll {
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .v2-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8rpx 22rpx;
+    margin-right: 12rpx;
+    border-radius: 999rpx;
+    font-size: 24rpx;
+    color: #5a534c;
+    background-color: #f6f3ee;
+
+    &--active {
+      background-color: #6b2d3c;
+      color: #fff;
+    }
+
+    &--clear {
+      border: 1rpx solid #d9d0c7;
+      background-color: #fff;
+      color: #6b2d3c;
+    }
+  }
+
+  .v2-load-error {
+    color: #8c6a5d;
+    font-size: 26rpx;
+  }
+
+  .v2-retry-btn {
+    padding: 8rpx 26rpx;
+    border-radius: 999rpx;
+    background-color: #6b2d3c;
+    color: #fff;
+    font-size: 24rpx;
   }
 
   .filter-list-box {

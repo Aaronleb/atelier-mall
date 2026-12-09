@@ -3,7 +3,7 @@
   <s-layout :bgStyle="{ color: '#FFF' }" title="支付结果">
     <view class="pay-result-box ss-flex-col ss-row-center ss-col-center">
       <!-- 信息展示 -->
-      <view class="pay-waiting ss-m-b-30" v-if="payResult === 'waiting'" />
+      <view class="pay-waiting ss-m-b-30" v-if="['waiting', 'pending_confirm'].includes(payResult)" />
       <image
         class="pay-img ss-m-b-30"
         v-if="payResult === 'success'"
@@ -11,13 +11,22 @@
       />
       <image
         class="pay-img ss-m-b-30"
-        v-if="['failed', 'closed'].includes(payResult)"
+        v-if="['failed', 'closed', 'amount_mismatch'].includes(payResult)"
         :src="sheep.$url.static('/static/img/shop/order/order_paty_fail.gif')"
       />
-      <view class="tip-text ss-m-b-30" v-if="payResult === 'success'">支付成功</view>
-      <view class="tip-text ss-m-b-30" v-if="payResult === 'failed'">支付失败</view>
-      <view class="tip-text ss-m-b-30" v-if="payResult === 'closed'">该订单已关闭</view>
-      <view class="tip-text ss-m-b-30" v-if="payResult === 'waiting'">正在查询支付结果...</view>
+      <view class="tip-text ss-m-b-20" v-if="payResult === 'success'">支付成功</view>
+      <view class="tip-text ss-m-b-20" v-if="payResult === 'failed'">支付未完成</view>
+      <view class="tip-text ss-m-b-20" v-if="payResult === 'closed'">该订单已关闭</view>
+      <view class="tip-text ss-m-b-20" v-if="payResult === 'waiting'">正在查询支付结果...</view>
+      <view class="tip-text ss-m-b-20" v-if="payResult === 'pending_confirm'">支付结果确认中</view>
+      <view class="tip-text ss-m-b-20" v-if="payResult === 'amount_mismatch'">支付金额核查中</view>
+      <view
+        v-if="state.statusHint"
+        class="ss-font-24 ss-p-x-40 ss-m-b-24"
+        style="color: #7c7269; text-align: center; line-height: 36rpx"
+      >
+        {{ state.statusHint }}
+      </view>
       <view class="pay-total-num ss-flex" v-if="payResult === 'success'">
         <view>￥{{ fen2yuan(state.orderInfo.price) }}</view>
       </view>
@@ -29,6 +38,13 @@
         </button>
         <button
           class="check-btn ss-reset-button"
+          v-if="payResult === 'pending_confirm'"
+          @tap="onManualRefreshPoll"
+        >
+          刷新结果
+        </button>
+        <button
+          class="check-btn ss-reset-button"
           v-if="payResult === 'failed'"
           @tap="
             sheep.$router.redirect('/pages/pay/index', { id: state.id, orderType: state.orderType })
@@ -36,7 +52,11 @@
         >
           重新支付
         </button>
-        <button class="check-btn ss-reset-button" v-if="payResult === 'success'" @tap="onOrder">
+        <button
+          class="check-btn ss-reset-button"
+          v-if="['success', 'failed', 'amount_mismatch'].includes(payResult)"
+          @tap="onOrder"
+        >
           查看订单
         </button>
         <button
@@ -70,12 +90,14 @@
   import PayOrderApi from '@/sheep/api/pay/order';
   import { fen2yuan } from '@/sheep/hooks/useGoods';
   import OrderApi from '@/sheep/api/trade/order';
+  import request from '@/sheep/request';
   import { WxaSubscribeTemplate } from '@/sheep/helper/const';
 
   const state = reactive({
     id: 0, // 支付单号
     orderType: 'goods', // 订单类型
-    result: 'unpaid', // 支付状态
+    result: 'unpaid', // 支付状态：unpaid / pending_confirm / paid / failed / closed / amount_mismatch
+    statusHint: '', // V2 状态补充说明
     orderInfo: {}, // 支付订单信息
     tradeOrder: {}, // 商品订单信息，只有在 orderType 为 goods 才会请求。目的：【我的拼团】按钮的展示
     counter: 0, // 获取结果次数
@@ -86,6 +108,9 @@
     if (state.result === 'unpaid') {
       return 'waiting';
     }
+    if (state.result === 'pending_confirm') {
+      return 'pending_confirm';
+    }
     if (state.result === 'paid') {
       return 'success';
     }
@@ -95,7 +120,36 @@
     if (state.result === 'closed') {
       return 'closed';
     }
+    if (state.result === 'amount_mismatch') {
+      return 'amount_mismatch';
+    }
+    return 'waiting';
   });
+
+  function onManualRefreshPoll() {
+    state.counter = 0;
+    state.result = 'unpaid';
+    state.statusHint = '正在重新同步支付平台状态，请勿重复支付...';
+    getOrderInfo(state.id);
+  }
+
+  // V2：优先使用后端 pay-status-poll 状态轮询接口，防止未达终态时引导重复支付
+  async function pollTradeOrderStatus(payOrderId) {
+    if (state.orderType !== 'goods' || !payOrderId) {
+      return null;
+    }
+    try {
+      const res = await request({
+        url: '/trade/order/pay-status-poll',
+        method: 'GET',
+        params: { payOrderId },
+        custom: { showError: false, showLoading: false },
+      });
+      return res && res.code === 0 ? res.data : null;
+    } catch (e) {
+      return null;
+    }
+  }
 
   function showRepayModal() {
     if (state.result !== 'failed') return;
@@ -118,7 +172,54 @@
   // 获得订单信息
   async function getOrderInfo(id) {
     state.counter++;
-    // 1. 加载订单信息
+    // 1. V2 商品订单优先轮询 /trade/order/pay-status-poll
+    const pollData = await pollTradeOrderStatus(id);
+    if (pollData) {
+      state.orderInfo = {
+        ...state.orderInfo,
+        id: pollData.payOrderId || id,
+        price: pollData.payPrice ?? state.orderInfo.price,
+        merchantOrderId: pollData.orderId || state.orderInfo.merchantOrderId,
+      };
+      if (pollData.pollStatus === 'AMOUNT_MISMATCH') {
+        state.result = 'amount_mismatch';
+        state.statusHint = pollData.message || '支付金额与订单实付金额不一致，已暂停自动履约并转入人工核查';
+        return;
+      }
+      if (pollData.pollStatus === 'CLOSED') {
+        state.result = 'closed';
+        state.statusHint = pollData.message || '该订单已关闭';
+        return;
+      }
+      if (pollData.pollStatus === 'PAID') {
+        state.result = 'paid';
+        state.statusHint = '';
+        const { data: detailData, code: detailCode } = await OrderApi.getOrderDetail(
+          pollData.orderId,
+          true,
+        );
+        if (detailCode === 0) {
+          state.tradeOrder = detailData;
+        }
+        return;
+      }
+      if (pollData.pollStatus === 'PENDING_CONFIRM') {
+        state.statusHint = pollData.message || '支付结果确认中，请稍候，请勿重复发起支付';
+        if (state.counter < 5) {
+          state.result = 'pending_confirm';
+          setTimeout(() => {
+            getOrderInfo(id);
+          }, 2000);
+          return;
+        }
+        // 超过轮询次数仍处于确认中：保持 pending_confirm，不引导重复付款
+        state.result = 'pending_confirm';
+        state.statusHint = '支付结果仍在确认中，请勿重复支付，可点击“刷新结果”或稍后在订单页查看';
+        return;
+      }
+    }
+
+    // 2. 兜底查询支付单信息
     const { data, code } = await PayOrderApi.getOrder(id, true);
     if (code === 0) {
       state.orderInfo = data;
@@ -218,9 +319,10 @@
       state.orderType = options.orderType;
     }
 
-    // 支付结果传值过来是失败，则直接显示失败界面
+    // 支付结果传值过来是失败/取消，明确提示未支付且提供恢复入口
     if (options.payState === 'fail') {
       state.result = 'failed';
+      state.statusHint = '您已取消或未完成支付，订单仍为您保留，可点击“重新支付”或前往订单页查看';
     } else {
       // 轮询五次检测订单支付结果
       await getOrderInfo(state.id);

@@ -53,6 +53,7 @@ import org.springframework.validation.annotation.Validated;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.util.json.JsonUtils.toJsonString;
@@ -137,20 +138,33 @@ public class AfterSaleServiceImpl implements AfterSaleService {
         if (orderItem == null) {
             throw exception(ORDER_ITEM_NOT_FOUND);
         }
-        // 已申请售后，不允许再发起售后申请
-        if (!TradeOrderItemAfterSaleStatusEnum.isNone(orderItem.getAfterSaleStatus())) {
-            throw exception(AFTER_SALE_CREATE_FAIL_ORDER_ITEM_APPLIED);
-        }
-        // 申请的退款金额，不能超过商品的价格
-        if (createReqVO.getRefundPrice() > orderItem.getPayPrice()) {
-            throw exception(AFTER_SALE_CREATE_FAIL_REFUND_PRICE_ERROR);
-        }
-
         // 校验订单存在
         TradeOrderDO order = tradeOrderQueryService.getOrder(userId, orderItem.getOrderId());
         if (order == null) {
             throw exception(ORDER_NOT_FOUND);
         }
+        // 校验申请退款金额必须大于 0
+        if (createReqVO.getRefundPrice() == null || createReqVO.getRefundPrice() <= 0) {
+            throw exception(AFTER_SALE_CREATE_FAIL_REFUND_PRICE_ERROR);
+        }
+        // V2：校验同一订单项是否存在进行中售后，阻止重复申请
+        List<AfterSaleDO> itemAfterSales = tradeAfterSaleMapper.selectListByOrderItemId(orderItem.getId());
+        boolean hasApplying = itemAfterSales.stream()
+                .anyMatch(item -> AfterSaleStatusEnum.APPLYING_STATUSES.contains(item.getStatus()));
+        if (hasApplying || Objects.equals(orderItem.getAfterSaleStatus(), TradeOrderItemAfterSaleStatusEnum.APPLY.getStatus())) {
+            throw exception(AFTER_SALE_CREATE_FAIL_ORDER_ITEM_APPLIED);
+        }
+        // V2：支持整单退款与部分退款 —— 校验同订单项与同订单累计【已退款 + 退款中】不超过实付可退上限
+        int itemUsedRefund = sumActiveRefundPrice(itemAfterSales);
+        List<AfterSaleDO> orderAfterSales = tradeAfterSaleMapper.selectListByOrderId(order.getId());
+        int orderUsedRefund = sumActiveRefundPrice(orderAfterSales);
+        int itemRemaining = Math.max((orderItem.getPayPrice() != null ? orderItem.getPayPrice() : 0) - itemUsedRefund, 0);
+        int orderRemaining = Math.max((order.getPayPrice() != null ? order.getPayPrice() : 0) - orderUsedRefund, 0);
+        int availableRefundPrice = Math.min(itemRemaining, orderRemaining);
+        if (createReqVO.getRefundPrice() > availableRefundPrice) {
+            throw exception(AFTER_SALE_REFUND_EXCEED_AVAILABLE, availableRefundPrice);
+        }
+
         // TODO 芋艿：超过一定时间，不允许售后
         // 已取消，无法发起售后
         if (TradeOrderStatusEnum.isCanceled(order.getStatus())) {
@@ -174,6 +188,26 @@ public class AfterSaleServiceImpl implements AfterSaleService {
             }
         }
         return orderItem;
+    }
+
+    /**
+     * 统计已退款成功(COMPLETE) + 进行中(APPLYING_STATUSES)的累计退款金额，防止并发或多次申请造成超额退款
+     */
+    private int sumActiveRefundPrice(List<AfterSaleDO> afterSales) {
+        if (afterSales == null || afterSales.isEmpty()) {
+            return 0;
+        }
+        int total = 0;
+        for (AfterSaleDO item : afterSales) {
+            if (item == null || item.getRefundPrice() == null) {
+                continue;
+            }
+            if (Objects.equals(item.getStatus(), AfterSaleStatusEnum.COMPLETE.getStatus())
+                    || AfterSaleStatusEnum.APPLYING_STATUSES.contains(item.getStatus())) {
+                total += item.getRefundPrice();
+            }
+        }
+        return total;
     }
 
     private AfterSaleDO createAfterSale(AppAfterSaleCreateReqVO createReqVO,
@@ -378,14 +412,45 @@ public class AfterSaleServiceImpl implements AfterSaleService {
     }
 
     private void createPayRefund(String userIp, AfterSaleDO afterSale) {
+        createPayRefund(userIp, afterSale, String.valueOf(afterSale.getId()), 0);
+    }
+
+    private void createPayRefund(String userIp, AfterSaleDO afterSale, String merchantRefundId, int retryCount) {
         // 创建退款单
         PayRefundCreateReqDTO createReqDTO = AfterSaleConvert.INSTANCE.convert(userIp, afterSale, tradeOrderProperties)
+                .setMerchantRefundId(merchantRefundId)
                 .setUserId(afterSale.getUserId()).setUserType(UserTypeEnum.MEMBER.getValue())
                 .setReason(StrUtil.format("退款【{}】", afterSale.getSpuName()));
         Long payRefundId = payRefundApi.createRefund(createReqDTO);
 
-        // 更新售后单的退款单号
-        tradeAfterSaleMapper.updateById(new AfterSaleDO().setId(afterSale.getId()).setPayRefundId(payRefundId));
+        // 更新售后单的退款单号，清空上次失败原因并记录重试次数
+        tradeAfterSaleMapper.updateById(new AfterSaleDO().setId(afterSale.getId())
+                .setPayRefundId(payRefundId)
+                .setRefundFailReason("")
+                .setRefundRetryCount(retryCount));
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    @AfterSaleLog(operateType = AfterSaleOperateTypeEnum.ADMIN_REFUND)
+    public void retryRefundAfterSale(Long userId, String userIp, Long id) {
+        AfterSaleDO afterSale = tradeAfterSaleMapper.selectById(id);
+        if (afterSale == null) {
+            throw exception(AFTER_SALE_NOT_FOUND);
+        }
+        // 仅允许【待退款(WAIT_REFUND)】状态进行手工重试，已完成的绝不允许重复退款
+        if (ObjectUtil.notEqual(afterSale.getStatus(), AfterSaleStatusEnum.WAIT_REFUND.getStatus())) {
+            throw exception(AFTER_SALE_RETRY_REFUND_NOT_ALLOWED);
+        }
+        int nextRetryCount = (afterSale.getRefundRetryCount() != null ? afterSale.getRefundRetryCount() : 0) + 1;
+        String retryMerchantRefundId = afterSale.getId() + "-retry-" + nextRetryCount;
+        createPayRefund(userIp, afterSale, retryMerchantRefundId, nextRetryCount);
+
+        AfterSaleLogUtils.setAfterSaleInfo(afterSale.getId(), afterSale.getStatus(), afterSale.getStatus(),
+                MapUtil.<String, Object>builder()
+                        .put("retryCount", nextRetryCount)
+                        .put("operatorUserId", userId != null ? userId : 0L)
+                        .build());
     }
 
     @Override
@@ -396,6 +461,12 @@ public class AfterSaleServiceImpl implements AfterSaleService {
         AfterSaleDO afterSale = tradeAfterSaleMapper.selectById(id);
         if (afterSale == null) {
             throw exception(AFTER_SALE_NOT_FOUND);
+        }
+        // V2 幂等保护：重复收到同一退款单的成功回调时直接幂等返回，不重复冲正积分/佣金
+        if (ObjectUtil.equals(afterSale.getStatus(), AfterSaleStatusEnum.COMPLETE.getStatus())
+                && ObjectUtil.equals(afterSale.getPayRefundId(), payRefundId)) {
+            log.info("[updateAfterSaleRefunded][afterSale({}) 已退款完成且退款单号一致({})，幂等返回]", id, payRefundId);
+            return;
         }
         if (ObjectUtil.notEqual(afterSale.getStatus(), AfterSaleStatusEnum.WAIT_REFUND.getStatus())) {
             throw exception(AFTER_SALE_REFUND_FAIL_STATUS_NOT_WAIT_REFUND);
@@ -414,7 +485,8 @@ public class AfterSaleServiceImpl implements AfterSaleService {
         if (PayRefundStatusEnum.isSuccess(payRefund.getStatus())) {
             // 【情况一：退款成功】
             updateAfterSaleStatus(afterSale.getId(), AfterSaleStatusEnum.WAIT_REFUND.getStatus(), new AfterSaleDO()
-                .setStatus(AfterSaleStatusEnum.COMPLETE.getStatus()).setRefundTime(LocalDateTime.now()));
+                .setStatus(AfterSaleStatusEnum.COMPLETE.getStatus()).setRefundTime(LocalDateTime.now())
+                .setRefundFailReason(""));
 
             // 记录售后日志
             AfterSaleLogUtils.setAfterSaleInfo(afterSale.getId(), afterSale.getStatus(), AfterSaleStatusEnum.COMPLETE.getStatus());
@@ -426,9 +498,17 @@ public class AfterSaleServiceImpl implements AfterSaleService {
             dispatchAfterSaleRefundHandlers(afterSale, payRefundId);
             // 【情况二：退款失败】
         } else if (PayRefundStatusEnum.isFailure(payRefund.getStatus())) {
+            // V2：退款失败绝不置为完成，保留 WAIT_REFUND 状态与具体失败原因，供后台核查与手工重试
+            String failReason = StrUtil.isNotBlank(payRefund.getChannelErrorMsg())
+                    ? payRefund.getChannelErrorMsg()
+                    : StrUtil.blankToDefault(payRefund.getChannelErrorCode(), "支付渠道返回退款失败");
+            tradeAfterSaleMapper.updateById(new AfterSaleDO()
+                    .setId(afterSale.getId())
+                    .setRefundFailReason(failReason));
             // 记录售后日志
             AfterSaleLogUtils.setAfterSaleOperateType(AfterSaleOperateTypeEnum.SYSTEM_REFUND_FAIL);
-            AfterSaleLogUtils.setAfterSaleInfo(afterSale.getId(), afterSale.getStatus(), afterSale.getStatus());
+            AfterSaleLogUtils.setAfterSaleInfo(afterSale.getId(), afterSale.getStatus(), afterSale.getStatus(),
+                    MapUtil.<String, Object>builder().put("reason", failReason).build());
         }
     }
 
@@ -485,8 +565,12 @@ public class AfterSaleServiceImpl implements AfterSaleService {
                     afterSale.getId(), payRefundId, toJsonString(afterSale), toJsonString(payRefund));
             throw exception(AFTER_SALE_REFUND_FAIL_REFUND_PRICE_NOT_MATCH);
         }
-        // 2.3 校验退款订单匹配（二次）
-        if (ObjectUtil.notEqual(payRefund.getMerchantRefundId(), afterSale.getId().toString())) {
+        // 2.3 校验退款订单匹配（二次，兼容手工重试生成的 "{id}-retry-{n}" 商户退款单号）
+        String expectedId = afterSale.getId().toString();
+        String actualMerchantRefundId = payRefund.getMerchantRefundId();
+        boolean matched = ObjectUtil.equal(actualMerchantRefundId, expectedId)
+                || StrUtil.startWith(actualMerchantRefundId, expectedId + "-retry-");
+        if (!matched) {
             log.error("[validatePayRefund][afterSale({}) 退款单不匹配({})，请进行处理！payRefund 数据是：{}]",
                     afterSale.getId(), payRefundId, toJsonString(payRefund));
             throw exception(AFTER_SALE_REFUND_FAIL_REFUND_ORDER_ID_ERROR);

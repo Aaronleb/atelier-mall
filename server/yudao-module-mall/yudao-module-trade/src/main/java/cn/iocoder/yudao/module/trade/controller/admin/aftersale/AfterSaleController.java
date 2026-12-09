@@ -135,17 +135,31 @@ public class AfterSaleController {
         return success(true);
     }
 
+    @PutMapping("/retry-refund")
+    @Operation(summary = "手工重试发起退款（用于退款失败后重试）")
+    @Parameter(name = "id", description = "售后编号", required = true, example = "1")
+    @PreAuthorize("@ss.hasPermission('trade:after-sale:refund')")
+    public CommonResult<Boolean> retryRefundAfterSale(@RequestParam("id") Long id) {
+        afterSaleService.retryRefundAfterSale(getLoginUserId(), getClientIP(), id);
+        return success(true);
+    }
+
     @PostMapping("/update-refunded")
     @Operation(summary = "更新售后订单为已退款") // 由 pay-module 支付服务，进行回调，可见 PayNotifyJob
     @PermitAll // 无需登录，安全由 AfterSaleService 内部校验实现
     public CommonResult<Boolean> updateAfterSaleRefunded(@RequestBody PayRefundNotifyReqDTO notifyReqDTO) {
         log.info("[updateAfterRefund][notifyReqDTO({})]", notifyReqDTO);
-        if (StrUtil.startWithAny(notifyReqDTO.getMerchantRefundId(), "order-")) {
-            Long orderId = Long.parseLong(StrUtil.subAfter(notifyReqDTO.getMerchantRefundId(), "order-", true));
+        String merchantRefundId = notifyReqDTO.getMerchantRefundId();
+        if (StrUtil.startWithAny(merchantRefundId, "order-")) {
+            Long orderId = Long.parseLong(StrUtil.subAfter(merchantRefundId, "order-", true));
             tradeOrderUpdateService.updatePaidOrderRefunded(orderId, notifyReqDTO.getPayRefundId());
         } else {
+            // 兼容手工重试退款时生成的 "{afterSaleId}-retry-{n}" 商户退款单号
+            String afterSaleIdStr = StrUtil.contains(merchantRefundId, "-retry-")
+                    ? StrUtil.subBefore(merchantRefundId, "-retry-", false)
+                    : merchantRefundId;
             afterSaleService.updateAfterSaleRefunded(
-                    Long.parseLong(notifyReqDTO.getMerchantRefundId()),
+                    Long.parseLong(afterSaleIdStr),
                     Long.parseLong(notifyReqDTO.getMerchantOrderId()),
                     notifyReqDTO.getPayRefundId());
         }

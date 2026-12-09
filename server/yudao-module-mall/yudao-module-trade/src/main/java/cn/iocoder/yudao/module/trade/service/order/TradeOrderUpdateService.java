@@ -5,6 +5,7 @@ import cn.iocoder.yudao.module.trade.controller.admin.order.vo.TradeOrderRemarkR
 import cn.iocoder.yudao.module.trade.controller.admin.order.vo.TradeOrderUpdateAddressReqVO;
 import cn.iocoder.yudao.module.trade.controller.admin.order.vo.TradeOrderUpdatePriceReqVO;
 import cn.iocoder.yudao.module.trade.controller.app.order.vo.AppTradeOrderCreateReqVO;
+import cn.iocoder.yudao.module.trade.controller.app.order.vo.AppTradeOrderPayStatusPollRespVO;
 import cn.iocoder.yudao.module.trade.controller.app.order.vo.AppTradeOrderSettlementReqVO;
 import cn.iocoder.yudao.module.trade.controller.app.order.vo.AppTradeOrderSettlementRespVO;
 import cn.iocoder.yudao.module.trade.controller.app.order.vo.item.AppTradeOrderItemCommentCreateReqVO;
@@ -59,6 +60,16 @@ public interface TradeOrderUpdateService {
      * @param payOrderId 支付订单编号
      */
     void syncOrderPayStatusQuietly(Long id, Long payOrderId);
+
+    /**
+     * 【会员】轮询查询订单支付结果状态（支付未达终态时返回 PENDING_CONFIRM，防止重复发起支付）
+     *
+     * @param userId     登录会员编号
+     * @param orderId    交易订单编号（与 payOrderId 至少传一个）
+     * @param payOrderId 支付订单编号（可选）
+     * @return 轮询状态响应
+     */
+    AppTradeOrderPayStatusPollRespVO pollOrderPayStatus(Long userId, Long orderId, Long payOrderId);
 
     /**
      * 【管理员】发货交易订单

@@ -4,6 +4,9 @@
       v-if="state.list.length === 0"
       icon="/static/cart-empty.png"
       text="购物车空空如也,快去逛逛吧~"
+      showAction
+      actionText="去逛逛"
+      actionUrl="/pages/goods/list"
     />
 
     <!-- 头部 -->
@@ -35,11 +38,8 @@
                 @tap.stop="onSelectSingle(item.id)"
               />
             </label>
-            <view v-if="item.spu?.status !== 1 && !state.editMode" class="down-box">
-              该商品已下架
-            </view>
-            <view v-else-if="item.spu?.stock <= 0 && !state.editMode" class="down-box">
-              该商品无库存
+            <view v-if="isItemInvalid(item) && !state.editMode" class="down-box">
+              {{ getItemInvalidText(item) }}
             </view>
             <s-goods-item
               :img="item.spu.picUrl || item.goods.image"
@@ -134,8 +134,29 @@
     totalPriceSelected: computed(() => cart.totalPriceSelected),
   });
 
+  // V2：失效/下架/库存不足独立判定，不阻塞其他有效商品结算
+  function isItemInvalid(item) {
+    if (!item || !item.spu || !item.sku) return true;
+    return item.spu.status !== 1 || Number(item.spu.stock || 0) <= 0 || Number(item.sku.stock || 0) <= 0;
+  }
+
+  function getItemInvalidText(item) {
+    if (item?.invalidReason) return item.invalidReason;
+    if (!item?.spu || item.spu.status !== 1) return '该商品已下架';
+    if (!item?.sku || Number(item.sku.stock || 0) <= 0 || Number(item.spu.stock || 0) <= 0) return '该商品已售罄';
+    if (item.stockEnough === false || item.count > item.sku.stock) {
+      return `库存不足，最多可购 ${item.sku.stock} 件`;
+    }
+    return '';
+  }
+
   // 单选选中
   function onSelectSingle(id) {
+    const target = state.list.find((item) => item.id === id);
+    if (!state.editMode && isItemInvalid(target)) {
+      sheep.$helper.toast(getItemInvalidText(target) || '该商品暂不可结算');
+      return;
+    }
     cart.selectSingle(id);
   }
 
@@ -149,12 +170,18 @@
     cart.selectAll(!state.isAllSelected);
   }
 
-  // 结算
+  // 结算（自动过滤失效项，避免失效商品阻塞有效商品结算）
   async function onConfirm() {
     const items = [];
-    state.selectedList = state.list.filter((item) => state.selectedIds.includes(item.id));
+    const selectedRaw = state.list.filter((item) => state.selectedIds.includes(item.id));
+    const validSelected = selectedRaw.filter((item) => !isItemInvalid(item));
+    const stockExceeded = validSelected.find((item) => item.count > Number(item.sku?.stock || 0));
+    if (stockExceeded) {
+      sheep.$helper.toast(`【${stockExceeded.spu?.name || '商品'}】库存不足，最多可购 ${stockExceeded.sku?.stock || 0} 件`);
+      return;
+    }
+    state.selectedList = validSelected;
     state.selectedList.map((item) => {
-      // 此处前端做出修改
       items.push({
         skuId: item.sku.id,
         count: item.count,
@@ -163,7 +190,7 @@
       });
     });
     if (isEmpty(items)) {
-      sheep.$helper.toast('请先选择商品');
+      sheep.$helper.toast('请先选择有效商品');
       return;
     }
     await validateDeliveryType(state.selectedList.map((item) => item.spu).map((spu) => spu.id));

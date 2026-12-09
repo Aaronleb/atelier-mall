@@ -50,4 +50,12 @@ public interface AfterSaleMapper extends BaseMapperX<AfterSaleDO> {
                 .in(AfterSaleDO::getStatus, statuses));
     }
 
+    default java.util.List<AfterSaleDO> selectListByOrderItemId(Long orderItemId) {
+        return selectList(AfterSaleDO::getOrderItemId, orderItemId);
+    }
+
+    default java.util.List<AfterSaleDO> selectListByOrderId(Long orderId) {
+        return selectList(AfterSaleDO::getOrderId, orderId);
+    }
+
 }

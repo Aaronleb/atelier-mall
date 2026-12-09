@@ -83,4 +83,13 @@ public interface CartService {
      */
     List<CartDO> getCartList(Long userId, Set<Long> ids);
 
+    /**
+     * 登录前后合并购物车（同 SKU 数量合并去重，超库存截断并给出提示，不静默超额）
+     *
+     * @param userId 用户编号
+     * @param mergeReqVO 待合并的本地购物项
+     * @return 合并结果与调整提示
+     */
+    AppCartMergeRespVO mergeCart(Long userId, @Valid AppCartMergeReqVO mergeReqVO);
+
 }
