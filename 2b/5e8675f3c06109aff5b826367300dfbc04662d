@@ -1,0 +1,21 @@
+tools/v2/test_v2_closure.py
+  s_00ba3f1501f2d4::t_d8fd2ac9615cf1 384-389
+tools/v2/uat_suite.py
+  s_00ba3f1501f2d4::t_93796247df6cc9 82-86,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2b5e8675f3c06109aff5b826367300dfbc04662d",
+  "prompts": {},
+  "sessions": {
+    "s_00ba3f1501f2d4": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "37b3ac4f-8938-4fe7-9bfa-f660543b3cf5",
+        "model": "unknown"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
