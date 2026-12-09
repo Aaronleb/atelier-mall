@@ -1,0 +1,55 @@
+app/pages/index/user.vue
+  s_5c4dd577b9a835::t_6ba3274dff5cb5 1,18-62,67,70,78-122,125-126,130-131,140-219
+tools/v2/test_lane_e_gift.py
+  s_5c4dd577b9a835::t_b49938fc0c3665 40-42,47-52
+  s_5c4dd577b9a835::t_d2b265691be566 99
+  s_5c4dd577b9a835::t_430920f930006c 184
+  s_5c4dd577b9a835::t_5436549f727f39 230
+app/pages/order/confirm.vue
+  s_5c4dd577b9a835::t_8636da8e726aee 216,222,229,244,251-252
+  s_5c4dd577b9a835::t_24e6c8781da465 62,64,72,78,85-93
+  s_5c4dd577b9a835::t_69deff8332b319 336-340,362-363,365-367,369-370,373-374,376-397,399-420
+  s_5c4dd577b9a835::t_ff13454f1b4054 277,284
+  s_5c4dd577b9a835::t_2a29550901c794 94-95
+  s_5c4dd577b9a835::t_1b471f439eb180 285
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftOrderHandler.java
+  s_5c4dd577b9a835::t_356940681a553d 7,22
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/order/TradeOrderUpdateServiceImpl.java
+  s_5c4dd577b9a835::t_ea4677ce6c8dd4 301-310
+  s_5c4dd577b9a835::t_7cb7cd4fc92b14 417-420
+sql/v2/v2_01_ui_ops_audit.sql
+  s_5c4dd577b9a835::t_448d200b8d0c44 188
+  s_5c4dd577b9a835::t_d85921fcd935df 183-187
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/gift/TradeGiftServiceImpl.java
+  s_5c4dd577b9a835::t_a872cc6c11b62c 39
+  s_5c4dd577b9a835::t_54447fd548cb64 89
+tools/v2/test_lane_a_ops.py
+  s_5c4dd577b9a835::t_a9fa615baf8574 138-140,143
+  s_5c4dd577b9a835::t_91c8f42e1b48ee 198
+  s_5c4dd577b9a835::t_6c3104b39457c0 100-103,106-107
+  s_5c4dd577b9a835::t_a6eebabb6a3751 37-38
+  s_5c4dd577b9a835::t_55c9082d3d08b8 36
+tools/v2/uat_suite.py
+  s_5c4dd577b9a835::t_9f0de1756475d6 1-46,48,51-57,59-162
+  s_5c4dd577b9a835::t_f68a0ccca5465c 47,49-50,58
+sql/v2/README.md
+  s_5c4dd577b9a835::t_6739db24bab02d 1-59
+docs/v2/delivery-api-db-rbac.md
+  s_5c4dd577b9a835::t_9fa72043e7febc 1-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f9c5fb541f9b9468b9341395df73618ec9754788",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
