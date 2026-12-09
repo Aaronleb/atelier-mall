@@ -56,4 +56,24 @@ public interface ErrorCodeConstants {
     ErrorCode GROUP_NOT_EXISTS = new ErrorCode(1_004_012_000, "用户分组不存在");
     ErrorCode GROUP_HAS_USER = new ErrorCode(1_004_012_001, "用户分组下存在用户，无法删除");
 
+    // ========== V2 扩展错误码号段（Wave 0 冻结） ==========
+    // Wave 0 规则配置中心: 1_004_020_000 - 1_004_020_099
+    ErrorCode RULE_CONFIG_NOT_EXISTS = new ErrorCode(1_004_020_001, "规则配置项不存在");
+    ErrorCode RULE_CONFIG_KEY_DUPLICATE = new ErrorCode(1_004_020_002, "规则配置键已存在");
+
+    // Lane C (会员来源/资料/第三方同步/商品专属入口): 1_004_021_000 - 1_004_021_099
+    ErrorCode PROFILE_FIELD_IN_USE_CANNOT_DELETE = new ErrorCode(1_004_021_001, "该资料字段已有会员答案，不可物理删除或改变含义，请使用停用");
+    ErrorCode THIRD_PARTY_SYNC_TASK_NOT_EXISTS = new ErrorCode(1_004_021_002, "第三方同步记录不存在");
+    ErrorCode THIRD_PARTY_SYNC_NOT_RETRYABLE = new ErrorCode(1_004_021_003, "该同步失败记录为不可重试类型，请修正映射或权限后补同步");
+    ErrorCode PRODUCT_ENTRY_NOT_EXISTS = new ErrorCode(1_004_021_010, "商品专属入口不存在");
+    ErrorCode PRODUCT_ENTRY_DISABLED = new ErrorCode(1_004_021_011, "该推广入口已停用或失效");
+    ErrorCode PRODUCT_ENTRY_CODE_DUPLICATE = new ErrorCode(1_004_021_012, "渠道入口编码已存在");
+
+    // Lane D (积分预算/人工调整/冲正): 1_004_022_000 - 1_004_022_099
+    ErrorCode POINT_BUDGET_NOT_EXISTS = new ErrorCode(1_004_022_001, "积分预算配置不存在");
+    ErrorCode POINT_BUDGET_EXCEEDED = new ErrorCode(1_004_022_002, "当前周期积分预算已超限，已按规则拦截发放");
+    ErrorCode POINT_MANUAL_ADJUST_REASON_REQUIRED = new ErrorCode(1_004_022_003, "人工调整积分必须填写明确原因");
+    ErrorCode POINT_MANUAL_DEDUCT_INSUFFICIENT = new ErrorCode(1_004_022_004, "人工扣减数量超过会员当前可用积分余额");
+    ErrorCode POINT_REWARD_RULE_NOT_EXISTS = new ErrorCode(1_004_022_005, "积分奖励规则不存在");
+
 }

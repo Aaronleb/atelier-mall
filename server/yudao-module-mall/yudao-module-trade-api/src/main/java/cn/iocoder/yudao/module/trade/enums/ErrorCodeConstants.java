@@ -115,4 +115,37 @@ public interface ErrorCodeConstants {
     ErrorCode BROKERAGE_WITHDRAW_UPDATE_STATUS_FAIL_PAY_MERCHANT_EXISTS = new ErrorCode(1_011_008_008, "提现单更新转账状态失败，转账单的商户订单不匹配");
     ErrorCode BROKERAGE_WITHDRAW_UPDATE_STATUS_FAIL_PAY_CHANNEL_NOT_MATCH = new ErrorCode(1_011_008_009, "提现单更新转账状态失败，转账渠道不匹配");
 
+    // ========== V2 扩展错误码号段（Wave 0 冻结，严禁跨泳道占用） ==========
+    // Lane A (UI/页面配置/通用权限审计): 1_011_020_000 - 1_011_020_099
+    ErrorCode DIY_PUBLISH_TARGET_INVALID = new ErrorCode(1_011_020_001, "页面发布失败，存在失效或下架的目标链接：{}");
+    ErrorCode DIY_PUBLISH_NO_PERMISSION = new ErrorCode(1_011_020_002, "当前账号无发布权限，仅支持保存草稿");
+
+    // Lane B (商品交易/支付/部分退款): 1_011_021_000 - 1_011_021_099
+    ErrorCode ORDER_ADULT_CONFIRM_REQUIRED = new ErrorCode(1_011_021_001, "含酒类商品须确认已年满18周岁并同意相关协议");
+    ErrorCode ORDER_PAY_RESULT_PENDING = new ErrorCode(1_011_021_002, "支付结果确认中，请勿重复发起支付");
+    ErrorCode ORDER_PAY_AMOUNT_MISMATCH = new ErrorCode(1_011_021_003, "支付金额与订单实付金额不一致，已转入异常核查");
+    ErrorCode AFTER_SALE_REFUND_EXCEED_AVAILABLE = new ErrorCode(1_011_021_004, "累计申请退款金额超过可退上限，最大可退 {} 分");
+    ErrorCode ORDER_DELIVERY_CONFLICT = new ErrorCode(1_011_021_005, "订单状态已变更，无法执行发货，请刷新后重试");
+
+    // Lane D (积分抵扣与退款冲正): 1_011_023_000 - 1_011_023_099
+    ErrorCode POINT_USE_BELOW_MIN_LIMIT = new ErrorCode(1_011_023_001, "未达到本单最低积分使用门槛");
+    ErrorCode POINT_USE_EXCEED_MAX_LIMIT = new ErrorCode(1_011_023_002, "使用积分超过本单最大可抵扣上限");
+    ErrorCode POINT_RULE_NOT_FROZEN = new ErrorCode(1_011_023_003, "积分规则尚未冻结，暂不执行发放或抵扣");
+
+    // Lane E (社交送礼): 1_011_024_000 - 1_011_024_099
+    ErrorCode GIFT_ORDER_NOT_PAID = new ErrorCode(1_011_024_001, "礼物尚未支付成功，暂不可领取");
+    ErrorCode GIFT_ALREADY_CLAIMED = new ErrorCode(1_011_024_002, "礼物已被领取，请勿重复操作");
+    ErrorCode GIFT_EXPIRED_OR_CANCELED = new ErrorCode(1_011_024_003, "礼物已超时失效或已取消，无法领取");
+    ErrorCode GIFT_NO_VIEW_PERMISSION = new ErrorCode(1_011_024_004, "无权查看该礼物订单详情");
+    ErrorCode GIFT_CONCURRENT_CONFLICT = new ErrorCode(1_011_024_005, "礼物状态已更新，请刷新后查看最新结果");
+
+    // Lane F (普通会员推荐 & 团长推广): 1_011_025_000 - 1_011_025_099
+    ErrorCode REFERRAL_SELF_NOT_ALLOWED = new ErrorCode(1_011_025_001, "不能使用自己的推荐入口建立推荐关系");
+    ErrorCode REFERRAL_TARGET_NOT_NEW_USER = new ErrorCode(1_011_025_002, "该用户不符合新客户定义，无法建立首购推荐关系");
+    ErrorCode REFERRAL_ALREADY_BOUND = new ErrorCode(1_011_025_003, "该会员已存在有效推荐关系");
+    ErrorCode CAPTAIN_APPLY_DUPLICATE = new ErrorCode(1_011_025_010, "已有待审核或已通过的团长申请，请勿重复提交");
+    ErrorCode CAPTAIN_NOT_APPROVED = new ErrorCode(1_011_025_011, "当前账号尚未通过团长审核，无权访问团长专属功能");
+    ErrorCode CAPTAIN_AUDIT_CONFLICT = new ErrorCode(1_011_025_012, "该团长申请已被其他人员处理，请刷新查看");
+    ErrorCode CAPTAIN_WITHDRAW_DUPLICATE = new ErrorCode(1_011_025_013, "存在处理中的提现申请，请勿重复提交");
+
 }

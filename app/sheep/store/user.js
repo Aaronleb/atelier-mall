@@ -44,9 +44,62 @@ const user = defineStore('user', {
     isLogin: !!uni.getStorageSync('token'), // 登录状态
     numData: cloneDeep(defaultNumData), // 用户其他数据
     lastUpdateTime: 0, // 上次更新时间
+    // Wave 0 冻结上下文恢复契约（FR-020/021/061/070）
+    redirectContext: null, // { path, query, taskType } 登录后返回原任务
+    sourceContext: null, // { code, entryType, spuId, referrerId, visitTime } 注册前来源与推荐上下文
+    giftContext: null, // { giftToken, orderId } 收礼人登录后回到原礼物页
   }),
 
   actions: {
+    /**
+     * 记录登录前的任务上下文，保证登录后准确返回原页面而不跳首页
+     */
+    setRedirectContext(ctx) {
+      this.redirectContext = ctx || null;
+      if (ctx) {
+        uni.setStorageSync('v2RedirectContext', ctx);
+      } else {
+        uni.removeStorageSync('v2RedirectContext');
+      }
+    },
+
+    consumeRedirectContext() {
+      const ctx = this.redirectContext || uni.getStorageSync('v2RedirectContext') || null;
+      this.redirectContext = null;
+      uni.removeStorageSync('v2RedirectContext');
+      return ctx;
+    },
+
+    /**
+     * 记录注册前/访问来源上下文（含专属入口与普通推荐参数）
+     */
+    setSourceContext(ctx) {
+      this.sourceContext = ctx ? { ...ctx, visitTime: ctx.visitTime || Date.now() } : null;
+      if (this.sourceContext) {
+        uni.setStorageSync('v2SourceContext', this.sourceContext);
+      } else {
+        uni.removeStorageSync('v2SourceContext');
+      }
+    },
+
+    /**
+     * 记录收礼人登录前的礼物上下文
+     */
+    setGiftContext(ctx) {
+      this.giftContext = ctx || null;
+      if (ctx) {
+        uni.setStorageSync('v2GiftContext', ctx);
+      } else {
+        uni.removeStorageSync('v2GiftContext');
+      }
+    },
+
+    consumeGiftContext() {
+      const ctx = this.giftContext || uni.getStorageSync('v2GiftContext') || null;
+      this.giftContext = null;
+      uni.removeStorageSync('v2GiftContext');
+      return ctx;
+    },
     // 获取用户信息
     async getInfo() {
       const { code, data } = await UserApi.getUserInfo();
@@ -144,14 +197,27 @@ const user = defineStore('user', {
       // 绑定推广员
       $share.bindBrokerageUser();
 
-      // 补录来源（PRD B01）：扫码/分享进入后先缓存 code，登录成功后写入首次来源
-      const pendingSourceCode = uni.getStorageSync('pendingSourceCode');
+      // 补录来源（PRD B01 / V2 FR-021）：扫码/分享进入后先缓存 code，登录成功后写入首次/最近来源
+      const pendingSourceCode =
+        uni.getStorageSync('pendingSourceCode') || (this.sourceContext && this.sourceContext.code);
       if (pendingSourceCode) {
         SourceApi.report(pendingSourceCode).then((res) => {
           if (res.code === 0) {
             uni.removeStorageSync('pendingSourceCode');
           }
         });
+      }
+
+      // 优先恢复收礼上下文，其次恢复登录前原任务上下文
+      const giftCtx = this.consumeGiftContext();
+      if (giftCtx && giftCtx.giftToken) {
+        uni.redirectTo({ url: `/pages/gift/claim?token=${encodeURIComponent(giftCtx.giftToken)}` });
+        return;
+      }
+      const redirectCtx = this.consumeRedirectContext();
+      if (redirectCtx && redirectCtx.path) {
+        const qs = redirectCtx.query ? `?${redirectCtx.query}` : '';
+        uni.redirectTo({ url: `${redirectCtx.path}${qs}` });
       }
     },
 

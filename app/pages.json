@@ -417,6 +417,17 @@
 			"root": "pages/commission",
 			"pages": [
 				{
+					"path": "apply",
+					"style": {
+						"navigationBarTitleText": "申请成为团长"
+					},
+					"meta": {
+						"auth": true,
+						"title": "团长申请",
+						"group": "团长推广"
+					}
+				},
+				{
 					"path": "index",
 					"style": {
 						"navigationBarTitleText": "分销"
@@ -534,6 +545,39 @@
 		{
 			"root": "pages/public",
 			"pages": [
+				{
+					"path": "privacy",
+					"style": {
+						"navigationBarTitleText": "隐私政策"
+					},
+					"meta": {
+						"auth": false,
+						"title": "隐私政策",
+						"group": "通用"
+					}
+				},
+				{
+					"path": "agreement",
+					"style": {
+						"navigationBarTitleText": "用户协议"
+					},
+					"meta": {
+						"auth": false,
+						"title": "用户协议",
+						"group": "通用"
+					}
+				},
+				{
+					"path": "entry-invalid",
+					"style": {
+						"navigationBarTitleText": "入口提示"
+					},
+					"meta": {
+						"auth": false,
+						"title": "入口失效",
+						"group": "通用"
+					}
+				},
 				{
 					"path": "setting",
 					"style": {
@@ -758,6 +802,22 @@
 						"sync": true,
 						"title": "积分商城",
 						"group": "营销活动"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/referral",
+			"pages": [
+				{
+					"path": "index",
+					"style": {
+						"navigationBarTitleText": "会员推荐"
+					},
+					"meta": {
+						"auth": true,
+						"title": "普通会员推荐",
+						"group": "会员推荐"
 					}
 				}
 			]

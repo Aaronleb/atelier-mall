@@ -1,0 +1,100 @@
+// ============================================================================
+// 杯间酒里（ATELIER）V2 Brand Design Tokens（Wave 0 冻结契约 · FR-001）
+// 视觉方向：米白主底 + 橄榄绿品牌辅助 + 深棕灰正文 + 低饱和留白体系
+// 对比度基线：正文/背景 >= 4.5:1，大字号/关键图形 >= 3:1，主触控热区 >= 44px(88rpx)
+// ============================================================================
+
+:root,
+page {
+  // 品牌色板（米白 / 橄榄绿 / 深棕灰）
+  --v2-bg-page: #f9f7f5;
+  --v2-bg-card: #ffffff;
+  --v2-bg-subtle: #f1ede8;
+  --v2-bg-olive-tint: #eef0ec;
+
+  --v2-brand-olive: #70776b;
+  --v2-brand-olive-dark: #545a50;
+  --v2-brand-olive-light: #8d9488;
+  --v2-brand-sand: #d8cfc4;
+
+  // 文本层级（深棕灰系，确保在 #F9F7F5 与 #FFFFFF 上对比度 >= 4.5:1）
+  --v2-text-primary: #332f2c;
+  --v2-text-body: #4d4844;
+  --v2-text-secondary: #6e6761;
+  --v2-text-muted: #8a827b;
+  --v2-text-inverse: #f9f7f5;
+
+  // 语义状态色（低饱和克制风）
+  --v2-status-success: #4f6d52;
+  --v2-status-warning: #9a6b32;
+  --v2-status-danger: #a63d3d;
+  --v2-status-info: #5a6c7d;
+
+  // 边框与分割线
+  --v2-border-subtle: #e7e1d8;
+  --v2-border-strong: #cfc6ba;
+
+  // 字体回退栈（衬线标题气质 + 清晰无衬线正文，不依赖未授权商用字体）
+  --v2-font-serif: 'Songti SC', 'Noto Serif SC', 'STSong', Georgia, serif;
+  --v2-font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  // 圆角与间距
+  --v2-radius-sm: 8rpx;
+  --v2-radius-md: 16rpx;
+  --v2-radius-lg: 24rpx;
+  --v2-radius-pill: 999rpx;
+
+  --v2-space-xs: 12rpx;
+  --v2-space-sm: 20rpx;
+  --v2-space-md: 28rpx;
+  --v2-space-lg: 40rpx;
+
+  // 最小可触控尺寸（44x44 逻辑像素）
+  --v2-touch-min: 88rpx;
+}
+
+.v2-page {
+  min-height: 100vh;
+  background-color: var(--v2-bg-page);
+  color: var(--v2-text-body);
+  font-family: var(--v2-font-sans);
+  box-sizing: border-box;
+}
+
+.v2-heading {
+  font-family: var(--v2-font-serif);
+  color: var(--v2-text-primary);
+  letter-spacing: 1rpx;
+}
+
+.v2-btn-primary {
+  min-height: var(--v2-touch-min);
+  padding: 0 36rpx;
+  border-radius: var(--v2-radius-pill);
+  background-color: var(--v2-brand-olive);
+  color: var(--v2-text-inverse);
+  font-size: 28rpx;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v2-btn-primary[disabled],
+.v2-btn-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.v2-btn-secondary {
+  min-height: var(--v2-touch-min);
+  padding: 0 32rpx;
+  border-radius: var(--v2-radius-pill);
+  background-color: transparent;
+  border: 2rpx solid var(--v2-brand-olive);
+  color: var(--v2-brand-olive-dark);
+  font-size: 28rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

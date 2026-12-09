@@ -37,17 +37,22 @@ import cn.iocoder.yudao.module.trade.enums.order.TradeOrderTypeEnum;
 import cn.iocoder.yudao.module.trade.framework.aftersale.core.annotations.AfterSaleLog;
 import cn.iocoder.yudao.module.trade.framework.aftersale.core.utils.AfterSaleLogUtils;
 import cn.iocoder.yudao.module.trade.framework.order.config.TradeOrderProperties;
+import cn.iocoder.yudao.module.trade.service.aftersale.handler.AfterSaleRefundContext;
+import cn.iocoder.yudao.module.trade.service.aftersale.handler.TradeAfterSaleRefundHandler;
 import cn.iocoder.yudao.module.trade.service.delivery.DeliveryExpressService;
 import cn.iocoder.yudao.module.trade.service.order.TradeOrderQueryService;
 import cn.iocoder.yudao.module.trade.service.order.TradeOrderUpdateService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.List;
 
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.util.json.JsonUtils.toJsonString;
@@ -83,6 +88,9 @@ public class AfterSaleServiceImpl implements AfterSaleService {
 
     @Resource
     private TradeOrderProperties tradeOrderProperties;
+
+    @Autowired(required = false)
+    private List<TradeAfterSaleRefundHandler> afterSaleRefundHandlers = Collections.emptyList();
 
     @Override
     public PageResult<AfterSaleDO> getAfterSalePage(AfterSalePageReqVO pageReqVO) {
@@ -413,11 +421,40 @@ public class AfterSaleServiceImpl implements AfterSaleService {
 
             // 更新交易订单项的售后状态为【已完成】
             tradeOrderUpdateService.updateOrderItemWhenAfterSaleSuccess(afterSale.getOrderItemId(), afterSale.getRefundPrice());
+
+            // Wave 0 统一退款联动扩展点：按幂等键通知积分、礼赠、普通推荐与团长佣金处理器
+            dispatchAfterSaleRefundHandlers(afterSale, payRefundId);
             // 【情况二：退款失败】
         } else if (PayRefundStatusEnum.isFailure(payRefund.getStatus())) {
             // 记录售后日志
             AfterSaleLogUtils.setAfterSaleOperateType(AfterSaleOperateTypeEnum.SYSTEM_REFUND_FAIL);
             AfterSaleLogUtils.setAfterSaleInfo(afterSale.getId(), afterSale.getStatus(), afterSale.getStatus());
+        }
+    }
+
+    /**
+     * 触发所有已注册的售后退款联动处理器
+     * 为什么在退款成功事务内同步派发：保证积分冲正、佣金冲回与订单退款原子一致，避免数据撕裂。
+     */
+    private void dispatchAfterSaleRefundHandlers(AfterSaleDO afterSale, Long payRefundId) {
+        if (afterSaleRefundHandlers == null || afterSaleRefundHandlers.isEmpty()) {
+            return;
+        }
+        TradeOrderDO order = tradeOrderQueryService.getOrder(afterSale.getOrderId());
+        TradeOrderItemDO orderItem = tradeOrderQueryService.getOrderItem(afterSale.getUserId(), afterSale.getOrderItemId());
+        boolean fullRefund = order != null && order.getPayPrice() != null && order.getRefundPrice() != null
+                && order.getRefundPrice() >= order.getPayPrice();
+        AfterSaleRefundContext context = AfterSaleRefundContext.builder()
+                .order(order)
+                .orderItem(orderItem)
+                .afterSale(afterSale)
+                .payRefundId(payRefundId)
+                .refundPrice(afterSale.getRefundPrice())
+                .fullRefund(fullRefund)
+                .idempotentKey("afterSale:" + afterSale.getId() + ":refund:" + payRefundId)
+                .build();
+        for (TradeAfterSaleRefundHandler handler : afterSaleRefundHandlers) {
+            handler.onAfterSaleRefundSuccess(context);
         }
     }
 
