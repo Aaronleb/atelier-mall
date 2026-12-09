@@ -1,0 +1,20 @@
+app/sheep/components/s-auth-modal/s-auth-modal.vue
+  s_5c4dd577b9a835::t_171d5acb66d94b 172
+  s_5c4dd577b9a835::t_8972bd6ee46a1d 224,229,236,265,270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7f06f2fd77c00cfa08d99899b5b2bad954307c83",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
