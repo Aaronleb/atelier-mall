@@ -66,4 +66,9 @@ public class MemberPointRecordDO extends BaseDO {
      */
     private Integer totalPoint;
 
+    /**
+     * 幂等键（同一业务事件只发/扣一次积分，如 u:{userId}:t:{bizType}:b:{bizId}）
+     */
+    private String idempotentKey;
+
 }

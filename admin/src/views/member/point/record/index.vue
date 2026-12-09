@@ -52,6 +52,17 @@
           <Icon icon="ep:refresh" class="mr-5px" />
           重置
         </el-button>
+        <el-button
+          type="warning"
+          plain
+          v-hasPermi="['member:point:manual-adjust']"
+          @click="manualAdjustRef?.open()"
+        >
+          人工调整积分
+        </el-button>
+        <el-button type="success" plain @click="reconcileRef?.open()">
+          对账核查
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -97,14 +108,21 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <RecordForm ref="formRef" @success="getList" />
+  <ManualAdjustDialog ref="manualAdjustRef" @success="getList" />
+  <ReconcileDialog ref="reconcileRef" />
 </template>
 
 <script lang="ts" setup>
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
 import * as RecordApi from '@/api/member/point/record'
+import ManualAdjustDialog from '../components/ManualAdjustDialog.vue'
+import ReconcileDialog from '../components/ReconcileDialog.vue'
 
 defineOptions({ name: 'PointRecord' })
+
+const manualAdjustRef = ref<InstanceType<typeof ManualAdjustDialog>>()
+const reconcileRef = ref<InstanceType<typeof ReconcileDialog>>()
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
