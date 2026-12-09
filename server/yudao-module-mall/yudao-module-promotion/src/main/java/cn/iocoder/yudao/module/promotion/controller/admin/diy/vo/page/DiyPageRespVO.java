@@ -19,4 +19,16 @@ public class DiyPageRespVO extends DiyPageBaseVO {
     @Schema(description = "创建时间", requiredMode = Schema.RequiredMode.REQUIRED)
     private LocalDateTime createTime;
 
+    @Schema(description = "已发布版本号", example = "1")
+    private Integer publishedVersion;
+
+    @Schema(description = "最近发布时间")
+    private LocalDateTime lastPublishTime;
+
+    @Schema(description = "最近发布操作人", example = "admin")
+    private String lastPublisher;
+
+    @Schema(description = "是否存在未发布草稿", example = "true")
+    private Boolean hasUnpublishedDraft;
+
 }

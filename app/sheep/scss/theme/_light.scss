@@ -1,39 +1,45 @@
-// 核心主题样式文件
+// 核心主题样式文件（对接杯间酒里 V2 Brand Design Tokens · FR-001）
 @mixin theme-light {
-  // 背景色
-  --ui-BG: #ffffff;
-  --ui-BG-1: #f6f6f6;
-  --ui-BG-2: #f1f1f1;
-  --ui-BG-3: #e8e8e8;
-  --ui-BG-4: #e0e0e0;
+  // 背景色（米白主底 + 卡片白 + 柔沙次级面）
+  --ui-BG: var(--v2-bg-card, #ffffff);
+  --ui-BG-1: var(--v2-bg-page, #f9f7f5);
+  --ui-BG-2: var(--v2-bg-subtle, #f1ede8);
+  --ui-BG-3: var(--v2-border-subtle, #e7e1d8);
+  --ui-BG-4: var(--v2-border-strong, #cfc6ba);
 
-  // 文本色
-  --ui-TC: #303030;
-  --ui-TC-1: #525252;
-  --ui-TC-2: #777777;
-  --ui-TC-3: #9e9e9e;
-  --ui-TC-4: #c6c6c6;
+  // 品牌主色默认映射至橄榄绿（去除旧版墨绿/刺眼金色）
+  --ui-BG-Main: var(--v2-brand-olive, #70776b);
+  --ui-BG-Main-gradient: var(--v2-brand-olive-light, #8d9488);
+  --ui-BG-Main-light: var(--v2-bg-olive-tint, #eef0ec);
+  --ui-BG-Main-TC: var(--v2-text-inverse, #f9f7f5);
+
+  // 文本色（深棕灰系，确保在 #F9F7F5 与 #FFFFFF 上对比度 >= 4.5:1）
+  --ui-TC: var(--v2-text-primary, #332f2c);
+  --ui-TC-1: var(--v2-text-body, #4d4844);
+  --ui-TC-2: var(--v2-text-secondary, #6e6761);
+  --ui-TC-3: var(--v2-text-muted, #8a827b);
+  --ui-TC-4: var(--v2-border-strong, #cfc6ba);
 
   // 模糊
-  --ui-Blur: rgba(255, 255, 255, 0.98);
-  --ui-Blur-1: rgba(255, 255, 255, 0.75);
-  --ui-Blur-2: rgba(255, 255, 255, 0.25);
-  --ui-Blur-3: rgba(255, 255, 255, 0.05);
+  --ui-Blur: rgba(249, 247, 245, 0.96);
+  --ui-Blur-1: rgba(249, 247, 245, 0.78);
+  --ui-Blur-2: rgba(249, 247, 245, 0.35);
+  --ui-Blur-3: rgba(249, 247, 245, 0.08);
 
   // 边框
-  --ui-Border: rgba(119, 119, 119, 0.25);
-  --ui-Outline: rgba(0, 0, 0, 0.1);
-  --ui-Line: rgba(119, 119, 119, 0.25);
+  --ui-Border: var(--v2-border-subtle, #e7e1d8);
+  --ui-Outline: rgba(77, 72, 68, 0.12);
+  --ui-Line: var(--v2-border-subtle, #e7e1d8);
 
-  // 透明与阴影
-  --ui-Shadow: 0 0.5em 1em rgba(0, 0, 0, 0.15);
-  --ui-Shadow-sm: 0 0.125em 0.25em rgba(0, 0, 0, 0.075);
-  --ui-Shadow-lg: 0 1em 3em rgba(0, 0, 0, 0.175);
-  --ui-Shadow-inset: inset 0 0.1em 0.2em rgba(0, 0, 0, 0.075);
+  // 透明与阴影（克制低饱和阴影）
+  --ui-Shadow: 0 0.5em 1.2em rgba(51, 47, 44, 0.08);
+  --ui-Shadow-sm: 0 0.125em 0.35em rgba(51, 47, 44, 0.05);
+  --ui-Shadow-lg: 0 1em 2.5em rgba(51, 47, 44, 0.12);
+  --ui-Shadow-inset: inset 0 0.1em 0.2em rgba(51, 47, 44, 0.05);
 
-  --ui-Shadow-opacity: 0.45;
-  --ui-Shadow-opacity-sm: 0.075;
-  --ui-Shadow-opacity-lg: 0.65;
+  --ui-Shadow-opacity: 0.25;
+  --ui-Shadow-opacity-sm: 0.05;
+  --ui-Shadow-opacity-lg: 0.35;
 
-  --ui-BG-opacity: 0.1;
+  --ui-BG-opacity: 0.08;
 }

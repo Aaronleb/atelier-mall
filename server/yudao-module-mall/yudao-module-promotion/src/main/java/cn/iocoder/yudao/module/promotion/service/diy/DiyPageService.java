@@ -4,8 +4,12 @@ import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPageCreateReqVO;
 import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPagePageReqVO;
 import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPagePropertyUpdateRequestVO;
+import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPagePublishReqVO;
+import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPagePublishRespVO;
 import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPageUpdateReqVO;
+import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPublishLogPageReqVO;
 import cn.iocoder.yudao.module.promotion.dal.dataobject.diy.DiyPageDO;
+import cn.iocoder.yudao.module.promotion.dal.dataobject.diy.DiyPublishLogDO;
 
 import jakarta.validation.Valid;
 import java.util.Collection;
@@ -78,5 +82,21 @@ public interface DiyPageService {
      * @return 装修页面列表
      */
     List<DiyPageDO> getDiyPageByTemplateId(Long templateId);
+
+    /**
+     * 发布装修页面草稿至线上（含目标校验、失败保护与审计留痕 · FR-004）
+     *
+     * @param reqVO 发布请求
+     * @return 发布结果
+     */
+    DiyPagePublishRespVO publishDiyPage(@Valid DiyPagePublishReqVO reqVO);
+
+    /**
+     * 分页查询装修页面草稿/发布审计日志
+     *
+     * @param pageReqVO 分页查询参数
+     * @return 审计日志分页
+     */
+    PageResult<DiyPublishLogDO> getDiyPublishLogPage(DiyPublishLogPageReqVO pageReqVO);
 
 }

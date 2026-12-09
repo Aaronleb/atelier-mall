@@ -4,7 +4,7 @@
     <view class="member-card" @tap="sheep.$router.go('/pages/index/user')">
       <view class="member-top">
         <view>
-          <view class="member-title">ATELIER 黑金会员</view>
+          <view class="member-title">杯间酒里会员</view>
           <view class="member-sub">积分抵现 · 生日礼遇 · 专属客服</view>
         </view>
         <view class="member-btn">查看权益</view>
@@ -31,8 +31,8 @@
   .member-card {
     border-radius: 20rpx;
     padding: 28rpx 32rpx 24rpx;
-    background: linear-gradient(135deg, #1d3a33 0%, #12251f 100%);
-    box-shadow: 0 12rpx 30rpx rgba(22, 49, 43, 0.18);
+    background: linear-gradient(135deg, var(--v2-brand-olive, #70776b) 0%, var(--v2-brand-olive-dark, #545a50) 100%);
+    box-shadow: 0 10rpx 24rpx rgba(84, 90, 80, 0.16);
   }
   .member-top {
     display: flex;
@@ -41,18 +41,19 @@
   }
   .member-title {
     font-size: 30rpx;
-    color: #f3ecdd;
+    color: var(--v2-text-inverse, #f9f7f5);
     letter-spacing: 2rpx;
+    font-family: var(--v2-font-serif);
   }
   .member-sub {
     margin-top: 8rpx;
     font-size: 20rpx;
-    color: rgba(243, 236, 221, 0.6);
+    color: rgba(249, 247, 245, 0.72);
   }
   .member-btn {
     font-size: 22rpx;
-    color: #c9a227;
-    border: 1rpx solid rgba(201, 162, 39, 0.5);
+    color: var(--v2-text-inverse, #f9f7f5);
+    border: 1rpx solid rgba(249, 247, 245, 0.45);
     border-radius: 24rpx;
     padding: 8rpx 20rpx;
   }
@@ -60,7 +61,7 @@
     display: flex;
     margin-top: 28rpx;
     padding-top: 20rpx;
-    border-top: 1rpx solid rgba(243, 236, 221, 0.12);
+    border-top: 1rpx solid rgba(249, 247, 245, 0.16);
   }
   .stat {
     flex: 1;
@@ -68,6 +69,6 @@
     flex-direction: column;
     align-items: center;
   }
-  .stat-num { font-size: 34rpx; color: #f3ecdd; font-weight: 600; }
-  .stat-label { margin-top: 4rpx; font-size: 20rpx; color: rgba(243, 236, 221, 0.55); }
+  .stat-num { font-size: 34rpx; color: var(--v2-text-inverse, #f9f7f5); font-weight: 600; }
+  .stat-label { margin-top: 4rpx; font-size: 20rpx; color: rgba(249, 247, 245, 0.68); }
 </style>

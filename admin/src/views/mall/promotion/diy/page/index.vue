@@ -48,8 +48,8 @@
   <!-- 列表 -->
   <ContentWrap>
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="编号" align="center" prop="id" />
-      <el-table-column label="预览图" align="center" prop="previewPicUrls">
+      <el-table-column label="编号" align="center" prop="id" width="80px" />
+      <el-table-column label="预览图" align="center" prop="previewPicUrls" width="120px">
         <template #default="scope">
           <el-image
             class="h-40px max-w-40px"
@@ -63,15 +63,29 @@
         </template>
       </el-table-column>
       <el-table-column label="页面名称" align="center" prop="name" />
+      <el-table-column label="发布状态" align="center" width="150px">
+        <template #default="scope">
+          <el-tag type="success" class="mr-6px">v{{ scope.row.publishedVersion ?? 0 }}</el-tag>
+          <el-tag v-if="scope.row.hasUnpublishedDraft" type="warning">有未发布草稿</el-tag>
+          <el-tag v-else type="info">已同步</el-tag>
+        </template>
+      </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" />
+      <el-table-column
+        label="最近发布时间"
+        align="center"
+        prop="lastPublishTime"
+        :formatter="dateFormatter"
+        width="170px"
+      />
       <el-table-column
         label="创建时间"
         align="center"
         prop="createTime"
         :formatter="dateFormatter"
-        width="180px"
+        width="170px"
       />
-      <el-table-column label="操作" align="center">
+      <el-table-column label="操作" align="center" width="260px">
         <template #default="scope">
           <el-button
             link
@@ -80,6 +94,22 @@
             v-hasPermi="['promotion:diy-page:update']"
           >
             装修
+          </el-button>
+          <el-button
+            link
+            type="success"
+            @click="handlePublish(scope.row)"
+            v-hasPermi="['promotion:diy-page:publish']"
+          >
+            发布
+          </el-button>
+          <el-button
+            link
+            type="info"
+            @click="openPublishLog(scope.row)"
+            v-hasPermi="['promotion:diy-page:query']"
+          >
+            发布记录
           </el-button>
           <el-button
             link
@@ -111,12 +141,15 @@
 
   <!-- 表单弹窗：添加/修改 -->
   <DiyPageForm ref="formRef" @success="getList" />
+  <!-- 发布审计记录弹窗（FR-004） -->
+  <DiyPublishLogDialog ref="publishLogRef" />
 </template>
 
 <script setup lang="ts">
 import { dateFormatter } from '@/utils/formatTime'
 import * as DiyPageApi from '@/api/mall/promotion/diy/page'
 import DiyPageForm from './DiyPageForm.vue'
+import DiyPublishLogDialog from './DiyPublishLogDialog.vue'
 
 /** 装修页面 */
 defineOptions({ name: 'DiyPage' })
@@ -126,7 +159,7 @@ const { t } = useI18n() // 国际化
 
 const loading = ref(true) // 列表的加载中
 const total = ref(0) // 列表的总页数
-const list = ref([]) // 列表的数据
+const list = ref<DiyPageApi.DiyPageVO[]>([]) // 列表的数据
 const queryParams = reactive({
   pageNo: 1,
   pageSize: 10,
@@ -165,15 +198,34 @@ const openForm = (type: string, id?: number) => {
   formRef.value.open(type, id)
 }
 
+/** 发布草稿上线（FR-004：独立权限 + 二次确认 + 失败保护） */
+const handlePublish = async (row: DiyPageApi.DiyPageVO) => {
+  if (!row.id) return
+  try {
+    await message.confirm(
+      `确认发布页面「${row.name}」的当前草稿至线上？发布前将自动校验引用的商品与页面路径；若校验失败将保留线上原版本。`
+    )
+    const res = await DiyPageApi.publishDiyPage({ id: row.id })
+    message.success(`发布成功，当前线上版本 v${res?.publishedVersion ?? ''}`)
+    await getList()
+  } catch {
+    // 取消确认或接口校验失败由全局拦截器提示具体原因
+  }
+}
+
+/** 查看发布审计记录 */
+const publishLogRef = ref()
+const openPublishLog = (row: DiyPageApi.DiyPageVO) => {
+  if (!row.id) return
+  publishLogRef.value.open(row.id, row.name)
+}
+
 /** 删除按钮操作 */
 const handleDelete = async (id: number) => {
   try {
-    // 删除的二次确认
     await message.delConfirm()
-    // 发起删除
     await DiyPageApi.deleteDiyPage(id)
     message.success(t('common.delSuccess'))
-    // 刷新列表
     await getList()
   } catch {}
 }
