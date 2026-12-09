@@ -1,0 +1,61 @@
+app/pages/activity/seckill/list.vue
+  s_5c4dd577b9a835::t_ac2e91de7972cf 275-276
+  s_5c4dd577b9a835::t_8e90784b670fd5 28
+  s_5c4dd577b9a835::t_3bc5e6846952a0 79-85,88
+  s_5c4dd577b9a835::t_b9ac496dd00617 60
+  s_5c4dd577b9a835::t_a82d2c57a3efff 190,194,198-202,204
+  s_5c4dd577b9a835::t_67c31296598239 217-218
+  s_5c4dd577b9a835::t_3db1146167cd55 268-269
+  s_5c4dd577b9a835::t_2e484f77c8f396 348,358,404,471
+app/pages/activity/groupon/list.vue
+  s_5c4dd577b9a835::t_362ce473e2a7dc 83
+  s_5c4dd577b9a835::t_d85ae3d92fec87 89
+  s_5c4dd577b9a835::t_fc129ef2ba31b1 43-48
+  s_5c4dd577b9a835::t_cce4344b552d4c 99-100,103-104
+  s_5c4dd577b9a835::t_92cf1ebb28ae33 158
+admin/src/styles/atelier-theme.scss
+  s_5c4dd577b9a835::t_ccf8abdcafa121 3-117,125-127,130-131,134-135,138,179-206,209,249,282,325,352,356-365,368-375,377,399-406,409-415,417-453,461,463-464,466
+  s_5c4dd577b9a835::t_b0fb28dae8fa4d 1-2,118-124,128-129,132-133,136-137,139-178,207-208,210-248,250-281,283-324,326-351,353-355,366-367,376,378-398,407-408,416,454-460,462,465,467-504
+sql/v2/v2_09_fix_mojibake.sql
+  s_5c4dd577b9a835::t_b4b623f214ee03 3-106
+  s_5c4dd577b9a835::t_4ee54d5c760c1b 1-2
+admin/src/components/ContentWrap/src/ContentWrap.vue
+  s_5c4dd577b9a835::t_8616ef68dae864 19-20
+app/pages/public/richtext.vue
+  s_5c4dd577b9a835::t_e4c89f7de65c58 21,26-27,30
+  s_5c4dd577b9a835::t_23a0f4c271850b 4-9
+admin/src/styles/index.scss
+  s_5c4dd577b9a835::t_e6a11beb6f8a35 4
+sql/v2/v2_08_brand_cleanup.sql
+  s_5c4dd577b9a835::t_802e6cee40e008 9-22,26-27,30,32,34-35
+  s_5c4dd577b9a835::t_3a60117d83173f 1-8
+  s_5c4dd577b9a835::t_4a85976ddad072 36-38
+  s_5c4dd577b9a835::t_d3737632aa2933 23-25,28-29,31,33
+admin/src/styles/var.css
+  s_5c4dd577b9a835::t_eea635533a5119 52
+  s_5c4dd577b9a835::t_8d794601b932cb 62
+admin/src/hooks/web/useI18n.ts
+  s_5c4dd577b9a835::t_788be96ff9970a 29-30,34-37,40,45
+app/pages/index/search.vue
+  s_5c4dd577b9a835::t_06247d4cfea97a 274-275
+  s_5c4dd577b9a835::t_343cf34673ce67 281
+  s_5c4dd577b9a835::t_3672d24d02b5cf 209-247
+admin/src/plugins/vueI18n/index.ts
+  s_5c4dd577b9a835::t_d29031e19bfb4d 22-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6b02754c49391afddd78dd9c2bed67e1107dfec5",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
