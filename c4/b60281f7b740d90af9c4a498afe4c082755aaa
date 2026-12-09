@@ -1,0 +1,84 @@
+sql/v2/v2_00_base_contracts.sql
+  s_5c4dd577b9a835::t_13394a24d3f328 1-61
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/event/MemberRegisteredEvent.java
+  s_5c4dd577b9a835::t_29f00e3c9691db 1-28
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/ruleconfig/MallRuleConfigController.java
+  s_5c4dd577b9a835::t_5f7d4e74484a50 1-61
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/ruleconfig/AppMallRuleConfigController.java
+  s_5c4dd577b9a835::t_d196ab2b7c9b43 1-36
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/api/point/MemberPointApi.java
+  s_5c4dd577b9a835::t_d456c8a1216c3f 36-67
+app/sheep/store/user.js
+  s_5c4dd577b9a835::t_2eb40313adf4a6 200-202,210-221
+  s_5c4dd577b9a835::t_a7ecbc8305d164 47-50,54-102
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/enums/ErrorCodeConstants.java
+  s_5c4dd577b9a835::t_6bfc9a545feeb6 59-78
+app/pages/referral/index.vue
+  s_5c4dd577b9a835::t_dc6028665c7e75 1-8
+server/yudao-module-mall/yudao-module-trade-api/src/main/java/cn/iocoder/yudao/module/trade/enums/ErrorCodeConstants.java
+  s_5c4dd577b9a835::t_5cfb9f27fc12d7 118-150
+app/sheep/scss/index.scss
+  s_5c4dd577b9a835::t_5e7328161ee373 3
+app/pages/commission/apply.vue
+  s_5c4dd577b9a835::t_0ea310b72ee5d4 1-8
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/ruleconfig/MallRuleConfigDO.java
+  s_5c4dd577b9a835::t_45e1ef15532b04 1-72
+app/pages/public/privacy.vue
+  s_5c4dd577b9a835::t_5912da7371c2fc 1-14
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/ruleconfig/MallRuleConfigService.java
+  s_5c4dd577b9a835::t_cbeef605cc36fe 1-50
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/ruleconfig/MallRuleConfigServiceImpl.java
+  s_5c4dd577b9a835::t_c3f09e0c81c945 1-118
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/enums/point/MemberPointBizTypeEnum.java
+  s_5c4dd577b9a835::t_d104ae76b8f30f 25,29-38
+app/pages/public/agreement.vue
+  s_5c4dd577b9a835::t_688af4a006301b 2-7,9,11,13-15
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/ruleconfig/MallRuleConfigMapper.java
+  s_5c4dd577b9a835::t_25beb0ecbd5cee 1-32
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/aftersale/handler/TradeAfterSaleRefundHandler.java
+  s_5c4dd577b9a835::t_950e7739a5bd18 1-19
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/aftersale/AfterSaleServiceImpl.java
+  s_5c4dd577b9a835::t_27fccb316e9579 436-460
+  s_5c4dd577b9a835::t_cb5d01babc1d61 92-94
+  s_5c4dd577b9a835::t_1d11b524acfa96 424-426
+  s_5c4dd577b9a835::t_4534e5cd90f3f0 40-41,47,54-55
+  s_5c4dd577b9a835::t_f694b5f7ddf1fa 435
+app/sheep/scss/theme/_v2-tokens.scss
+  s_5c4dd577b9a835::t_5f67c3c507fc1c 1-100
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/user/MemberUserServiceImpl.java
+  s_5c4dd577b9a835::t_8d240a4fdcc7fa 121-123
+  s_5c4dd577b9a835::t_ef88e0d7868583 19,28
+  s_5c4dd577b9a835::t_1fa348a5d51159 71-73
+app/pages/public/entry-invalid.vue
+  s_5c4dd577b9a835::t_28fcf8a814aeec 1-21
+tools/v2/common.py
+  s_5c4dd577b9a835::t_434c92380912ab 1-99
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/aftersale/handler/AfterSaleRefundContext.java
+  s_5c4dd577b9a835::t_ba55ff75c95ecb 1-55
+app/pages.json
+  s_5c4dd577b9a835::t_901dd27624a50f 549-580
+  s_5c4dd577b9a835::t_fba0518726f0c9 420-429
+  s_5c4dd577b9a835::t_d08f7379c1ae6f 419,548,808-823
+app/sheep/components/s-state-view/s-state-view.vue
+  s_5c4dd577b9a835::t_b4ba10823a841a 1-143
+docs/v2/dev-contracts.md
+  s_5c4dd577b9a835::t_b2110ff4864fe9 1-104
+docs/v2/杯间酒里品牌直营微信小程序商城_PRD_V2.md
+  s_5c4dd577b9a835::t_1b46154e8074e8 1-2114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c4b60281f7b740d90af9c4a498afe4c082755aaa",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
