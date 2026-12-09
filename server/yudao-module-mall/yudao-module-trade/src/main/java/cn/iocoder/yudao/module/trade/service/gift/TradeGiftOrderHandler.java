@@ -4,6 +4,7 @@ import cn.iocoder.yudao.module.trade.dal.dataobject.order.TradeOrderDO;
 import cn.iocoder.yudao.module.trade.dal.dataobject.order.TradeOrderItemDO;
 import cn.iocoder.yudao.module.trade.service.order.handler.TradeOrderHandler;
 import jakarta.annotation.Resource;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.List;
 public class TradeGiftOrderHandler implements TradeOrderHandler {
 
     @Resource
+    @Lazy
     private TradeGiftService tradeGiftService;
 
     @Override

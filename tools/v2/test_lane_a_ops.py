@@ -33,9 +33,9 @@ def main():
 
     # 2. 登录超管与各岗位演示账号
     admin_token = client.login_admin('admin', 'admin123')
-    editor_token = client.login_admin('v2_ops_editor', 'admin123')
-    order_token = client.login_admin('v2_order_aftersale', 'admin123')
-    ops_token = client.login_admin('v2_mall_ops', 'admin123')
+    editor_token = client.login_admin('v2opseditor', 'admin123')
+    order_token = client.login_admin('v2orderaftersale', 'admin123')
+    ops_token = client.login_admin('v2mallops', 'admin123')
 
     # 3. 创建测试用 DIY 装修页面
     page_name = f'V2验收首页_{int(time.time())}'
@@ -97,10 +97,14 @@ def main():
         f'res={ops_pub}'
     )
     app_after_v1 = client.call('GET', '/app-api/promotion/diy-page/get', params={'id': page_id})
+    v1_expected = json.loads(valid_v1_prop)
+    v1_actual = (app_after_v1.get('data') or {}).get('property')
+    if isinstance(v1_actual, str):
+        v1_actual = json.loads(v1_actual)
     client.check(
         '发布成功后前台获取到最新有效快照',
-        (app_after_v1.get('data') or {}).get('property') == valid_v1_prop,
-        'matched=True' if (app_after_v1.get('data') or {}).get('property') == valid_v1_prop else f'got={app_after_v1}'
+        v1_actual == v1_expected,
+        'matched=True' if v1_actual == v1_expected else f'got={app_after_v1}'
     )
 
     # 7. 保存含无效商品 ID 与非法路径的草稿 -> 发布校验失败（DIY_PUBLISH_TARGET_INVALID）且不覆盖线上
@@ -131,9 +135,12 @@ def main():
     )
 
     app_after_invalid = client.call('GET', '/app-api/promotion/diy-page/get', params={'id': page_id})
+    after_invalid_actual = (app_after_invalid.get('data') or {}).get('property')
+    if isinstance(after_invalid_actual, str):
+        after_invalid_actual = json.loads(after_invalid_actual)
     client.check(
         '发布校验失败后线上快照保持 V1 不被覆盖',
-        (app_after_invalid.get('data') or {}).get('property') == valid_v1_prop,
+        after_invalid_actual == v1_expected,
         'preserved=True'
     )
 
@@ -188,7 +195,7 @@ def main():
     )
     audit_list = (audit_res.get('data') or {}).get('list') or []
     matched_order_deny = any(
-        item.get('username') == 'v2_order_aftersale'
+        item.get('username') == 'v2orderaftersale'
         and '/promotion/diy-page/publish' in (item.get('requestUrl') or '')
         and item.get('resultStatus') == 'DENIED'
         for item in audit_list

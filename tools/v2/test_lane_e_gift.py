@@ -37,13 +37,19 @@ def create_gift_order(client, member_token, sku_id, adult_confirmed=True, gift_m
     return res, data.get('id'), data.get('payOrderId')
 
 
-def pay_order_mock(client, member_token, pay_order_id):
-    """通过 mock 支付渠道完成支付"""
-    return client.call('POST', '/app-api/pay/order/submit', token=member_token, body={
+def pay_order_mock(client, member_token, pay_order_id, order_id=None):
+    """通过 mock 支付渠道完成支付，并触发交易订单支付通知"""
+    res = client.call('POST', '/app-api/pay/order/submit', token=member_token, body={
         'id': pay_order_id,
         'channelCode': 'mock',
         'channelExtras': {},
     })
+    if res.get('code') == 0 and order_id is not None:
+        client.call('POST', '/app-api/trade/order/update-paid', body={
+            'merchantOrderId': str(order_id),
+            'payOrderId': pay_order_id,
+        })
+    return res
 
 
 def pick_sku_id(client, admin_token):
@@ -90,7 +96,7 @@ def main():
                  f'data={share_unpaid_data}')
 
     # 支付该礼赠订单
-    pay_res = pay_order_mock(client, payer_token, pay_order_id_1)
+    pay_res = pay_order_mock(client, payer_token, pay_order_id_1, order_id_1)
     client.check('UAT-012.3 完成礼赠订单支付', pay_res.get('code') == 0, f'pay_res={pay_res}')
 
     share_paid = client.call('GET', '/app-api/trade/gift/share', token=payer_token,
@@ -175,7 +181,7 @@ def main():
 
     # 2. 创建第二笔已支付礼赠订单，进行「收礼领取 vs 手工超时」并发竞争压测
     _, order_id_2, pay_order_id_2 = create_gift_order(client, payer_token, sku_id, gift_message='并发终态唯一测试')
-    pay_order_mock(client, payer_token, pay_order_id_2)
+    pay_order_mock(client, payer_token, pay_order_id_2, order_id_2)
     share_2 = client.call('GET', '/app-api/trade/gift/share', token=payer_token, params={'orderId': order_id_2})
     token_2 = (share_2.get('data') or {}).get('token')
 
@@ -221,7 +227,7 @@ def main():
             'remark': 'UAT-013 临时冻结验证发分与冲正',
         })
         _, order_id_3, pay_order_id_3 = create_gift_order(client, payer_token, sku_id, gift_message='冻结发分与退款冲正测试')
-        pay_order_mock(client, payer_token, pay_order_id_3)
+        pay_order_mock(client, payer_token, pay_order_id_3, order_id_3)
 
         granted_page = client.call('GET', '/admin-api/trade/gift/page', token=admin_token,
                                    params={'pageNo': 1, 'pageSize': 10, 'orderId': order_id_3})

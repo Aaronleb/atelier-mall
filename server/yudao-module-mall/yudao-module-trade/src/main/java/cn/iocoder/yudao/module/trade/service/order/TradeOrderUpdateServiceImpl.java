@@ -298,10 +298,16 @@ public class TradeOrderUpdateServiceImpl implements TradeOrderUpdateService {
         // 物流信息
         order.setDeliveryType(createReqVO.getDeliveryType());
         if (Objects.equals(createReqVO.getDeliveryType(), DeliveryTypeEnum.EXPRESS.getType())) {
-            MemberAddressRespDTO address = addressApi.getAddress(createReqVO.getAddressId(), userId);
-            Assert.notNull(address, "地址({}) 不能为空", createReqVO.getAddressId()); // 价格计算时，已经计算
-            order.setReceiverName(address.getName()).setReceiverMobile(address.getMobile())
-                    .setReceiverAreaId(address.getAreaId()).setReceiverDetailAddress(address.getDetailAddress());
+            if (Boolean.TRUE.equals(createReqVO.getGiftFlag()) && createReqVO.getAddressId() == null) {
+                // V2 礼赠订单下单阶段允许不填收货地址，待收礼人领取时补齐（FR-060/FR-061）
+                order.setReceiverName("待收礼人填写").setReceiverMobile("")
+                        .setReceiverAreaId(0).setReceiverDetailAddress("待收礼人领取时填写");
+            } else {
+                MemberAddressRespDTO address = addressApi.getAddress(createReqVO.getAddressId(), userId);
+                Assert.notNull(address, "地址({}) 不能为空", createReqVO.getAddressId()); // 价格计算时，已经计算
+                order.setReceiverName(address.getName()).setReceiverMobile(address.getMobile())
+                        .setReceiverAreaId(address.getAreaId()).setReceiverDetailAddress(address.getDetailAddress());
+            }
         } else if (Objects.equals(createReqVO.getDeliveryType(), DeliveryTypeEnum.PICK_UP.getType())) {
             order.setReceiverName(createReqVO.getReceiverName()).setReceiverMobile(createReqVO.getReceiverMobile());
             order.setPickUpVerifyCode(RandomUtil.randomNumbers(8)); // 随机一个核销码，长度为 8 位
@@ -408,8 +414,10 @@ public class TradeOrderUpdateServiceImpl implements TradeOrderUpdateService {
                 new TradeOrderDO().setStatus(TradeOrderStatusEnum.UNDELIVERED.getStatus()).setPayStatus(true)
                         .setPayTime(LocalDateTime.now()).setPayChannelCode(payOrder.getChannelCode()));
         if (updateCount == 0) {
-            // 并发重复回调兜底：重新读取订单，若已被同一 payOrderId 置为已支付则幂等返回，绝不重复触发 handler
-            TradeOrderDO latest = tradeOrderMapper.selectById(id);
+            // 并发重复回调兜底：使用当前读（FOR UPDATE）绕过 MySQL REPEATABLE READ MVCC 快照读，读取最新已提交状态
+            TradeOrderDO latest = tradeOrderMapper.selectOne(
+                    new cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX<TradeOrderDO>()
+                            .eq(TradeOrderDO::getId, id).last("FOR UPDATE"));
             if (latest != null && Boolean.TRUE.equals(latest.getPayStatus())
                     && ObjectUtil.equals(latest.getPayOrderId(), payOrderId)) {
                 log.info("[updateOrderPaid][并发回调命中幂等 order({}) payOrderId({})，直接返回]", id, payOrderId);

@@ -36,6 +36,7 @@ import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -85,6 +86,7 @@ public class TradeGiftServiceImpl implements TradeGiftService {
     private Integer claimTimeoutDays;
 
     @Resource
+    @Lazy // 避免与 TradeOrderUpdateService -> TradeGiftOrderHandler -> TradeGiftService 形成循环依赖
     private TradeOrderUpdateService tradeOrderUpdateService;
     @Resource
     private TradeOrderQueryService tradeOrderQueryService;

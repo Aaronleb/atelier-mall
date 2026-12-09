@@ -59,9 +59,9 @@
           class="order-item ss-flex ss-col-center ss-row-between"
           v-if="state.orderInfo.type === 0 || state.orderPayload.pointActivityId"
         >
-          <view class="item-title">积分抵扣</view>
+          <view class="item-title">积分抵扣（100积分=10元）</view>
           <view class="ss-flex ss-col-center">
-            {{ state.pointStatus || state.orderPayload.pointActivityId ? '剩余积分' : '当前积分' }}
+            {{ state.pointStatus || state.orderPayload.pointActivityId ? '剩余积分' : '可用积分' }}
             <image
               :src="sheep.$url.static('/static/img/shop/goods/score1.svg')"
               class="score-img"
@@ -69,16 +69,28 @@
             <text class="item-value ss-m-r-24">
               {{
                 state.pointStatus || state.orderPayload.pointActivityId
-                  ? state.orderInfo.totalPoint - state.orderInfo.usePoint
+                  ? (state.orderInfo.totalPoint || 0) - (state.orderInfo.usePoint || 0)
                   : state.orderInfo.totalPoint || 0
               }}
             </text>
             <checkbox-group @change="changeIntegral" v-if="!state.orderPayload.pointActivityId">
               <checkbox
+                color="#70776B"
                 :checked="state.pointStatus"
                 :disabled="!state.orderInfo.totalPoint || state.orderInfo.totalPoint <= 0"
               />
             </checkbox-group>
+          </view>
+        </view>
+        <view
+          class="order-item ss-flex ss-col-center ss-row-between"
+          v-if="state.pointStatus && state.orderInfo.price && state.orderInfo.price.pointPrice > 0"
+        >
+          <view class="item-title">本单积分抵扣金额（使用 {{ state.orderInfo.usePoint || 0 }} 积分）</view>
+          <view class="ss-flex ss-col-center">
+            <text class="item-value text-red ss-m-r-24">
+              -￥{{ fen2yuan(state.orderInfo.price.pointPrice) }}
+            </text>
           </view>
         </view>
         <!-- 快递配置时，信息的展示 -->
@@ -201,20 +213,20 @@
       @close="state.showDiscount = false"
     />
 
-    <!-- 礼赠（PRD A09） -->
+    <!-- 礼赠（V2 FR-060） -->
     <view class="bg-white ss-p-20 ss-m-b-14 ss-r-10">
       <view class="order-item ss-flex ss-col-center ss-row-between">
         <view class="item-title">送给好友（礼赠）</view>
         <switch
           :checked="state.giftFlag"
-          color="#16312b"
+          color="#70776B"
           style="transform: scale(0.8)"
           @change="(e) => (state.giftFlag = e.detail.value)"
         />
       </view>
       <view v-if="state.giftFlag">
         <view class="gift-tip ss-font-24 text-gray ss-m-t-6">
-          付款后把领取链接发给好友，好友免注册填写地址即可收货。
+          付款后可分享对应礼物卡片给好友，收礼人填写收货地址后由品牌发货（双方隐私隔离）。
         </view>
         <view class="ss-m-t-12">
           <uni-easyinput
@@ -229,25 +241,15 @@
             v-model="state.giftRecipientMobile"
             maxlength="11"
             type="number"
-            placeholder="收礼人手机号（选填，用于提醒）"
+            placeholder="收礼人手机号（选填，仅用于履约提醒）"
             :inputBorder="false"
           />
         </view>
       </view>
     </view>
 
-    <!-- 成年确认与协议（酒类合规） -->
-    <view class="agree-box ss-p-x-20 ss-m-b-14">
-      <view class="ss-flex ss-col-center" @tap="state.adultConfirmed = !state.adultConfirmed">
-        <checkbox :checked="state.adultConfirmed" color="#16312b" style="transform: scale(0.8)" />
-        <text class="ss-font-24 ss-m-l-8">我已年满 18 周岁，并已阅读</text>
-        <text class="ss-font-24 agree-link" @tap.stop="openAgreement('terms')">《用户协议》</text>
-        <text class="ss-font-24 agree-link" @tap.stop="openAgreement('privacy')">《隐私政策》</text>
-      </view>
-      <view class="ss-font-22 text-gray ss-m-t-6">
-        酒类商品仅向成年人销售，未成年人请勿购买或饮用。
-      </view>
-    </view>
+    <!-- 成年确认与协议（V2 交易校验独立组件：含客户端幂等键与防连点锁） -->
+    <TradeCheckoutGuard ref="checkoutGuardRef" v-model="state.adultConfirmed" />
 
     <!-- 底部 -->
     <su-fixed bottom :opacity="false" bg="bg-white" placeholder :noFixed="false" :index="200">
@@ -272,11 +274,14 @@
   import { reactive, ref, watch } from 'vue';
   import { onLoad } from '@dcloudio/uni-app';
   import AddressSelection from '@/pages/order/addressSelection.vue';
+  import TradeCheckoutGuard from '@/pages/order/components/TradeCheckoutGuard.vue';
   import sheep from '@/sheep';
   import OrderApi from '@/sheep/api/trade/order';
   import TradeConfigApi from '@/sheep/api/trade/config';
   import { fen2yuan } from '@/sheep/hooks/useGoods';
   import { DeliveryTypeEnum } from '@/sheep/helper/const';
+
+  const checkoutGuardRef = ref(null);
 
   const state = reactive({
     orderPayload: {},
@@ -328,18 +333,12 @@
 
   // 提交订单
   function onConfirm() {
-    // 酒类合规：必须完成成年确认
-    if (!state.adultConfirmed) {
-      sheep.$helper.toast('请先确认您已年满 18 周岁并同意用户协议');
-      return;
-    }
-    if (state.giftFlag && state.giftRecipientMobile
-      && !/^1(3|4|5|6|7|8|9)\d{9}$/.test(state.giftRecipientMobile)) {
+    if (
+      state.giftFlag &&
+      state.giftRecipientMobile &&
+      !/^1(3|4|5|6|7|8|9)\d{9}$/.test(state.giftRecipientMobile)
+    ) {
       sheep.$helper.toast('请填写正确的收礼人手机号');
-      return;
-    }
-    if (addressState.value.deliveryType === 1 && !addressState.value.addressInfo.id) {
-      sheep.$helper.toast('请选择收货地址');
       return;
     }
     if (addressState.value.deliveryType === 2) {
@@ -360,47 +359,65 @@
         return;
       }
     }
-    submitOrder();
+    // 统一通过 V2 TradeCheckoutGuard 校验成年确认、地址、防连点锁并获取客户端幂等键
+    const guard = checkoutGuardRef.value?.validateBeforeSubmit({
+      deliveryType: addressState.value.deliveryType,
+      addressId: addressState.value.addressInfo?.id,
+      giftFlag: state.giftFlag,
+      items: state.orderInfo.items,
+    });
+    if (guard && !guard.ok) {
+      sheep.$helper.toast(guard.message);
+      return;
+    }
+    submitOrder(guard?.idempotentKey);
   }
 
   // 创建订单&跳转
-  async function submitOrder() {
-    const { code, data } = await OrderApi.createOrder({
-      items: state.orderPayload.items,
-      couponId: state.orderPayload.couponId,
-      remark: state.orderPayload.remark,
-      adultConfirmed: state.adultConfirmed,
-      giftFlag: state.giftFlag,
-      giftMessage: state.giftMessage,
-      giftRecipientMobile: state.giftRecipientMobile,
-      deliveryType: addressState.value.deliveryType,
-      addressId: addressState.value.addressInfo.id, // 收件地址编号
-      pickUpStoreId: addressState.value.pickUpInfo.id, //自提门店编号
-      receiverName: addressState.value.receiverName, // 选择门店自提时，该字段为联系人名
-      receiverMobile: addressState.value.receiverMobile, // 选择门店自提时，该字段为联系人手机
-      pointStatus: state.pointStatus,
-      combinationActivityId: state.orderPayload.combinationActivityId,
-      combinationHeadId: state.orderPayload.combinationHeadId,
-      seckillActivityId: state.orderPayload.seckillActivityId,
-      pointActivityId: state.orderPayload.pointActivityId,
-    });
-    if (code !== 0) {
-      return;
-    }
-    // 更新购物车列表，如果来自购物车
-    if (state.orderPayload.items[0].cartId > 0) {
-      sheep.$store('cart').getList();
-    }
+  async function submitOrder(clientRequestId) {
+    try {
+      const { code, data } = await OrderApi.createOrder({
+        items: state.orderPayload.items,
+        couponId: state.orderPayload.couponId,
+        remark: state.orderPayload.remark,
+        adultConfirmed: state.adultConfirmed,
+        clientRequestId,
+        giftFlag: state.giftFlag,
+        giftMessage: state.giftMessage,
+        giftRecipientMobile: state.giftRecipientMobile,
+        deliveryType: addressState.value.deliveryType,
+        addressId: addressState.value.addressInfo.id, // 收件地址编号
+        pickUpStoreId: addressState.value.pickUpInfo.id, //自提门店编号
+        receiverName: addressState.value.receiverName, // 选择门店自提时，该字段为联系人名
+        receiverMobile: addressState.value.receiverMobile, // 选择门店自提时，该字段为联系人手机
+        pointStatus: state.pointStatus,
+        combinationActivityId: state.orderPayload.combinationActivityId,
+        combinationHeadId: state.orderPayload.combinationHeadId,
+        seckillActivityId: state.orderPayload.seckillActivityId,
+        pointActivityId: state.orderPayload.pointActivityId,
+      });
+      if (code !== 0) {
+        checkoutGuardRef.value?.releaseSubmitLock(false);
+        return;
+      }
+      checkoutGuardRef.value?.releaseSubmitLock(true);
+      // 更新购物车列表，如果来自购物车
+      if (state.orderPayload.items[0].cartId > 0) {
+        sheep.$store('cart').getList();
+      }
 
-    // 跳转到支付页面
-    if (data.payOrderId && data.payOrderId > 0) {
-      sheep.$router.redirect('/pages/pay/index', {
-        id: data.payOrderId,
-      });
-    } else {
-      sheep.$router.redirect('/pages/order/detail', {
-        id: data.id,
-      });
+      // 跳转到支付页面
+      if (data.payOrderId && data.payOrderId > 0) {
+        sheep.$router.redirect('/pages/pay/index', {
+          id: data.payOrderId,
+        });
+      } else {
+        sheep.$router.redirect('/pages/order/detail', {
+          id: data.id,
+        });
+      }
+    } catch (e) {
+      checkoutGuardRef.value?.releaseSubmitLock(false);
     }
   }
 

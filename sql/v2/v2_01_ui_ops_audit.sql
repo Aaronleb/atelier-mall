@@ -180,12 +180,12 @@ WHERE deleted = b'0' AND (
 INSERT IGNORE INTO `system_users`
   (`id`, `username`, `password`, `nickname`, `remark`, `dept_id`, `post_ids`, `email`, `mobile`, `sex`, `avatar`, `status`, `creator`, `create_time`, `updater`, `update_time`, `deleted`, `tenant_id`)
 VALUES
-  (5101, 'v2_mall_ops', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2商城运营', 'V2 演示账号-商城运营', 103, '[]', '', '13900005101', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
-  (5102, 'v2_order_aftersale', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2订单售后', 'V2 演示账号-订单售后', 103, '[]', '', '13900005102', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
-  (5103, 'v2_finance', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2财务审核', 'V2 演示账号-财务审核', 103, '[]', '', '13900005103', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
-  (5104, 'v2_member_mgr', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2会员管理', 'V2 演示账号-会员管理', 103, '[]', '', '13900005104', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
-  (5105, 'v2_sys_admin', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2系统管理', 'V2 演示账号-系统管理', 103, '[]', '', '13900005105', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
-  (5106, 'v2_ops_editor', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2装修编辑员', 'V2 演示账号-仅编辑无发布权', 103, '[]', '', '13900005106', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1);
+  (5101, 'v2mallops', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2商城运营', 'V2 演示账号-商城运营', 103, '[]', '', '13900005101', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
+  (5102, 'v2orderaftersale', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2订单售后', 'V2 演示账号-订单售后', 103, '[]', '', '13900005102', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
+  (5103, 'v2finance', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2财务审核', 'V2 演示账号-财务审核', 103, '[]', '', '13900005103', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
+  (5104, 'v2membermgr', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2会员管理', 'V2 演示账号-会员管理', 103, '[]', '', '13900005104', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
+  (5105, 'v2sysadmin', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2系统管理', 'V2 演示账号-系统管理', 103, '[]', '', '13900005105', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1),
+  (5106, 'v2opseditor', '$2a$04$.vd8nPeLwxt6hnSzmAoAyul8BOLX7Cib6QhcxRe30rfvrIPQHH1OG', 'V2装修编辑员', 'V2 演示账号-仅编辑无发布权', 103, '[]', '', '13900005106', 0, '', 0, '1', NOW(), '1', NOW(), b'0', 1);
 
 -- 8. 绑定演示账号与角色
 DELETE FROM `system_user_role` WHERE `user_id` IN (5101, 5102, 5103, 5104, 5105, 5106) AND `tenant_id` = 1;
