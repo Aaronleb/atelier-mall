@@ -624,12 +624,6 @@
 					}
 				},
 				{
-					"path": "agreement",
-					"style": {
-						"navigationBarTitleText": "协议与隐私"
-					}
-				},
-				{
 					"path": "source",
 					"style": {
 						"navigationBarTitleText": "来源记录"

@@ -248,10 +248,14 @@
 <style lang="scss" scoped>
   .s-category {
     background-color: var(--v2-bg-page, #f9f7f5);
+    width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
 
     :deep() {
       .side-menu-wrap {
         width: 200rpx;
+        box-sizing: border-box;
         height: 100%;
         padding-left: 12rpx;
         background-color: var(--v2-bg-subtle, #f1ede8);
@@ -329,6 +333,8 @@
       .goods-list-box {
         background-color: var(--v2-bg-page, #f9f7f5);
         width: calc(100vw - 200rpx);
+        max-width: calc(100vw - 200rpx);
+        box-sizing: border-box;
         padding: 10px;
         margin-left: 200rpx;
       }
