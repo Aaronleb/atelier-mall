@@ -66,7 +66,7 @@ service.interceptors.request.use(
     if (getAccessToken() && isToken) {
       config.headers.Authorization = 'Bearer ' + getAccessToken() // 让每个请求携带自定义 token
     }
-    // 设置租户
+    // 设置租户（关闭多租户输入框时默认携带租户 1，满足后端租户校验）
     if (tenantEnable && tenantEnable === 'true') {
       const tenantId = getTenantId()
       if (tenantId) config.headers['tenant-id'] = tenantId
@@ -75,6 +75,8 @@ service.interceptors.request.use(
       if (config.headers.Authorization && visitTenantId && isVisitTenant) {
         config.headers['visit-tenant-id'] = visitTenantId
       }
+    } else {
+      config.headers['tenant-id'] = getTenantId() || 1
     }
     const method = config.method?.toUpperCase()
     // 防止 GET 请求缓存

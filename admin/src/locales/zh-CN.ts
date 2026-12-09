@@ -148,7 +148,7 @@ export default {
     small: '小'
   },
   login: {
-    welcome: 'ATELIER 商城',
+    welcome: '杯间酒里 商城',
     message: '商品 · 订单 · 会员 · 营销 一体化运营平台',
     tenantname: '租户名称',
     username: '用户名',
@@ -408,7 +408,7 @@ export default {
       qrSignInFormTitle: '二维码登录',
       signUpFormTitle: '注册',
       forgetFormTitle: '重置密码',
-      signInTitle: 'ATELIER 商城管理后台',
+      signInTitle: '杯间酒里商城管理后台',
       signInDesc: '输入您的个人详细信息开始使用！',
       policy: '我同意xxx隐私政策',
       scanSign: `扫码后点击"确认"，即可完成登录`,
