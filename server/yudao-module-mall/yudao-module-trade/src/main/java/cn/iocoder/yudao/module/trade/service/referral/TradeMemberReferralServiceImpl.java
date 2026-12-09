@@ -230,11 +230,13 @@ public class TradeMemberReferralServiceImpl implements TradeMemberReferralServic
             return;
         }
 
-        // 安全拦截：oq012 未经甲方冻结确认时不发放推荐积分，保持 BOUND_WAIT_FIRST_ORDER，
-        // 待规则冻结后，被推荐人的下一笔达标首购订单仍可触发发奖（每位被推荐人仍最多发奖一次）
+        // 安全拦截：oq012 未经甲方冻结确认时不发放推荐积分，保持 BOUND_WAIT_FIRST_ORDER 并留档首单，
+        // 待规则冻结后可通过管理端 reprocessPendingRewards 补发或由后续达标首购触发发奖
         if (!mallRuleConfigService.isFrozen(RULE_KEY)) {
             referralMapper.updateById(new TradeMemberReferralDO()
                     .setId(referral.getId())
+                    .setFirstOrderId(order.getId())
+                    .setFirstOrderPayPrice(order.getPayPrice() != null ? order.getPayPrice() : 0)
                     .setRemark(StrUtil.format("订单({})已支付，oq012 推荐规则未冻结确认，积分待确认暂不发放",
                             order.getId())));
             log.warn("[handleFirstOrderPaid][oq012 未冻结，推荐积分待确认 order({})]", order.getId());
@@ -481,6 +483,36 @@ public class TradeMemberReferralServiceImpl implements TradeMemberReferralServic
         } catch (Exception e) {
             return Collections.emptyMap();
         }
+    }
+
+    @Override
+    public int reprocessPendingRewards() {
+        if (!mallRuleConfigService.isFrozen(RULE_KEY)) {
+            log.warn("[reprocessPendingRewards][oq012 规则尚未冻结，跳过补发]");
+            return 0;
+        }
+        List<TradeMemberReferralDO> pendingList = referralMapper.selectList(
+                new LambdaQueryWrapperX<TradeMemberReferralDO>()
+                        .eq(TradeMemberReferralDO::getStatus,
+                                TradeMemberReferralStatusEnum.BOUND_WAIT_FIRST_ORDER.getStatus())
+                        .isNotNull(TradeMemberReferralDO::getFirstOrderId));
+        int count = 0;
+        for (TradeMemberReferralDO item : pendingList) {
+            TradeOrderDO order = tradeOrderMapper.selectById(item.getFirstOrderId());
+            if (order == null || !Boolean.TRUE.equals(order.getPayStatus())) {
+                continue;
+            }
+            if (order.getRefundStatus() != null && order.getRefundStatus() > 0) {
+                continue;
+            }
+            handleFirstOrderPaid(order);
+            TradeMemberReferralDO refreshed = referralMapper.selectById(item.getId());
+            if (refreshed != null && TradeMemberReferralStatusEnum.REWARDED.getStatus().equals(refreshed.getStatus())) {
+                count++;
+            }
+        }
+        log.info("[reprocessPendingRewards][补发完成 count({}) totalPending({})]", count, pendingList.size());
+        return count;
     }
 
     private int getRuleVersion() {

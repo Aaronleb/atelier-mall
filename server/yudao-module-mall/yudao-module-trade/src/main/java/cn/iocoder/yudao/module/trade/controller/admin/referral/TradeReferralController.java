@@ -60,6 +60,13 @@ public class TradeReferralController {
         return success(true);
     }
 
+    @PostMapping("/reprocess-pending")
+    @Operation(summary = "补发因 oq012 规则未冻结而挂起的推荐首单奖励")
+    @PreAuthorize("@ss.hasPermission('trade:referral:rebind')")
+    public CommonResult<Integer> reprocessPendingRewards() {
+        return success(tradeMemberReferralService.reprocessPendingRewards());
+    }
+
     @GetMapping("/audit-page")
     @Operation(summary = "获得推荐异常改绑审计记录分页")
     @PreAuthorize("@ss.hasPermission('trade:referral:query')")

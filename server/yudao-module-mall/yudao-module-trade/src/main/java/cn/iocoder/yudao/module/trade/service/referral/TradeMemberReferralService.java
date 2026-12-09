@@ -67,6 +67,13 @@ public interface TradeMemberReferralService {
 
     void rebindReferral(TradeReferralRebindReqVO reqVO, String operator);
 
+    /**
+     * 补发因 oq012 规则未冻结而挂起的推荐首单奖励（需 oq012 已冻结后由管理员触发）
+     *
+     * @return 成功补发的推荐记录数量
+     */
+    int reprocessPendingRewards();
+
     PageResult<TradeReferralAuditRespVO> getAdminAuditPage(TradeReferralAuditPageReqVO reqVO);
 
 }
