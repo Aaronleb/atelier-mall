@@ -159,12 +159,12 @@
   .referral-page {
     padding: 24rpx;
     min-height: 100vh;
-    background: #f8f5f0;
+    background: #f9f7f5;
   }
 
   .hero-card {
-    background: linear-gradient(135deg, #2d1f18 0%, #5a3825 100%);
-    color: #f9efe2;
+    background: linear-gradient(135deg, #70776b 0%, #545a50 100%);
+    color: #f9f7f5;
     border-radius: 20rpx;
     padding: 32rpx;
     margin-bottom: 24rpx;
@@ -175,8 +175,8 @@
     font-size: 22rpx;
     padding: 6rpx 16rpx;
     border-radius: 999rpx;
-    background: rgba(212, 169, 106, 0.25);
-    color: #f2cf94;
+    background: rgba(216, 207, 196, 0.25);
+    color: #d8cfc4;
     margin-bottom: 16rpx;
   }
 
@@ -189,7 +189,7 @@
   .hero-desc {
     font-size: 24rpx;
     line-height: 1.6;
-    color: rgba(249, 239, 226, 0.85);
+    color: rgba(249, 247, 245, 0.85);
     margin-bottom: 24rpx;
   }
 
@@ -202,7 +202,7 @@
 
   .code-label {
     font-size: 22rpx;
-    color: rgba(249, 239, 226, 0.7);
+    color: rgba(249, 247, 245, 0.7);
     margin-bottom: 8rpx;
   }
 
@@ -216,7 +216,7 @@
     font-size: 40rpx;
     font-weight: 700;
     letter-spacing: 4rpx;
-    color: #f4d39b;
+    color: #d8cfc4;
   }
 
   .copy-btn {
@@ -225,14 +225,14 @@
     padding: 8rpx 20rpx;
     line-height: 1.4;
     border-radius: 999rpx;
-    background: #d4a96a;
-    color: #2d1f18;
+    background: #f9f7f5;
+    color: #545a50;
   }
 
   .share-path {
     margin-top: 10rpx;
     font-size: 22rpx;
-    color: rgba(249, 239, 226, 0.65);
+    color: rgba(249, 247, 245, 0.65);
     word-break: break-all;
   }
 
@@ -252,14 +252,14 @@
   }
 
   .primary-btn {
-    background: #d4a96a;
-    color: #2d1f18;
+    background: #f9f7f5;
+    color: #545a50;
   }
 
   .ghost-btn {
     background: transparent;
-    border: 1px solid rgba(242, 207, 148, 0.5);
-    color: #f9efe2;
+    border: 1px solid rgba(249, 247, 245, 0.5);
+    color: #f9f7f5;
   }
 
   .stat-grid {
@@ -278,13 +278,13 @@
   .stat-value {
     font-size: 36rpx;
     font-weight: 700;
-    color: #3a261b;
+    color: #332f2c;
     margin-bottom: 6rpx;
   }
 
   .stat-label {
     font-size: 22rpx;
-    color: #8c7b70;
+    color: #8a827b;
   }
 
   .list-card {
@@ -302,17 +302,17 @@
   .section-title {
     font-size: 30rpx;
     font-weight: 600;
-    color: #2c1e16;
+    color: #332f2c;
   }
 
   .section-tip {
     font-size: 22rpx;
-    color: #9c8c82;
+    color: #8a827b;
     margin-top: 6rpx;
   }
 
   .record-item {
-    border-bottom: 1px solid #f2ece6;
+    border-bottom: 1px solid #e7e1d8;
     padding: 20rpx 0;
     &:last-child {
       border-bottom: none;
@@ -329,13 +329,13 @@
   .invitee-name {
     font-size: 28rpx;
     font-weight: 500;
-    color: #2c1e16;
+    color: #332f2c;
     margin-right: 12rpx;
   }
 
   .invitee-mobile {
     font-size: 24rpx;
-    color: #8c7b70;
+    color: #8a827b;
   }
 
   .status-badge {
@@ -363,12 +363,12 @@
     display: flex;
     justify-content: space-between;
     font-size: 24rpx;
-    color: #665850;
+    color: #4d4844;
   }
 
   .record-remark {
     margin-top: 8rpx;
     font-size: 22rpx;
-    color: #9c8c82;
+    color: #8a827b;
   }
 </style>

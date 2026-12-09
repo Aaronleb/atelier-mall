@@ -160,12 +160,12 @@
   .apply-page {
     padding: 24rpx;
     min-height: 100vh;
-    background: #f8f5f0;
+    background: #f9f7f5;
   }
 
   .status-card {
-    background: linear-gradient(135deg, #2b1d17 0%, #5a3825 100%);
-    color: #f9efe2;
+    background: linear-gradient(135deg, #70776b 0%, #545a50 100%);
+    color: #f9f7f5;
     border-radius: 20rpx;
     padding: 32rpx;
     margin-bottom: 24rpx;
@@ -173,21 +173,21 @@
 
   .status-label {
     font-size: 22rpx;
-    color: rgba(249, 239, 226, 0.72);
+    color: rgba(249, 247, 245, 0.72);
     margin-bottom: 8rpx;
   }
 
   .status-title {
     font-size: 40rpx;
     font-weight: 700;
-    color: #f4d39b;
+    color: #d8cfc4;
     margin-bottom: 12rpx;
   }
 
   .status-policy {
     font-size: 24rpx;
     line-height: 1.6;
-    color: rgba(249, 239, 226, 0.85);
+    color: rgba(249, 247, 245, 0.85);
   }
 
   .reason-box {
@@ -215,14 +215,14 @@
   .pending-title {
     font-size: 30rpx;
     font-weight: 600;
-    color: #2c1e16;
+    color: #332f2c;
     margin-bottom: 20rpx;
   }
 
   .pending-desc {
     font-size: 26rpx;
     line-height: 1.6;
-    color: #665850;
+    color: #4d4844;
     margin-bottom: 24rpx;
   }
 
@@ -233,7 +233,7 @@
   .label {
     display: block;
     font-size: 26rpx;
-    color: #3a261b;
+    color: #332f2c;
     margin-bottom: 10rpx;
   }
 
@@ -241,12 +241,12 @@
   .textarea {
     width: 100%;
     box-sizing: border-box;
-    background: #faf7f3;
-    border: 1px solid #eadfd5;
+    background: #f9f7f5;
+    border: 1px solid #e7e1d8;
     border-radius: 12rpx;
     padding: 18rpx 20rpx;
     font-size: 26rpx;
-    color: #2c1e16;
+    color: #332f2c;
   }
 
   .textarea {
@@ -264,7 +264,7 @@
     width: 34rpx;
     height: 34rpx;
     border-radius: 8rpx;
-    border: 1px solid #b59c84;
+    border: 1px solid #cfc6ba;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -272,8 +272,8 @@
     flex-shrink: 0;
     margin-top: 4rpx;
     &.checked {
-      background: #5a3825;
-      border-color: #5a3825;
+      background: #545a50;
+      border-color: #545a50;
       color: #ffffff;
     }
   }
@@ -281,7 +281,7 @@
   .agreement-text {
     font-size: 22rpx;
     line-height: 1.6;
-    color: #6e5f56;
+    color: #6e6761;
   }
 
   .primary-btn {
@@ -289,8 +289,8 @@
     height: 80rpx;
     line-height: 80rpx;
     border-radius: 40rpx;
-    background: #5a3825;
-    color: #f9efe2;
+    background: #545a50;
+    color: #f9f7f5;
     font-size: 28rpx;
     font-weight: 600;
   }
@@ -300,9 +300,9 @@
     height: 76rpx;
     line-height: 76rpx;
     border-radius: 38rpx;
-    background: #f8f5f0;
-    color: #5a3825;
-    border: 1px solid #d4a96a;
+    background: #f9f7f5;
+    color: #545a50;
+    border: 1px solid #d8cfc4;
     font-size: 26rpx;
   }
 </style>

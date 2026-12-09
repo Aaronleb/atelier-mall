@@ -35,13 +35,13 @@
    - 配置正式 `wx_lite` 渠道（填入真实 `appId`、`mchId`、`apiV3Key`、商户私钥及证书序列号）；
    - 将 `pay_app.order_notify_url` 与 `refund_notify_url` 指向正式 HTTPS 域名：
      - `https://<prod-domain>/app-api/trade/order/update-paid`
-     - `https://<prod-domain>/app-api/trade/after-sale/update-refunded`
+     - `https://<prod-domain>/admin-api/trade/after-sale/update-refunded`（退款回调为 admin-api 且 `@PermitAll`，评估 P0 修正；本地沙箱同理）
 2. 参考 `server/yudao-server/src/main/resources/application-prod-v2.example.yaml` 注入生产环境变量。
 3. **小额真钱闭环验收（0.01 元 ~ 1.00 元）**：
    - 验证真实拉起微信支付 -> 支付成功回调 -> 重复回调幂等 -> 整单与部分原路退款 -> 微信支付商户账单与商城 `trade_pay_reconcile_exception`（应为 0 异常）对账一致。
 
 ### 3. 第三方标签/私域平台真实联调（FR-032）
-1. 通过环境变量启用 `THIRD_PARTY_CRM_ENABLED=true`，注入真实 `THIRD_PARTY_CRM_ENDPOINT`、`APP_KEY`、`APP_SECRET`。
+1. 注入真实 `THIRD_PARTY_CRM_WEBHOOK_URL`、`THIRD_PARTY_CRM_API_TOKEN`（可选 `THIRD_PARTY_CRM_TIMEOUT_MS`），对应配置键 `mall.crm.third-party.webhook-url` / `api-token` / `timeout-ms`；未配置 webhook 时系统明确返回 `EXTERNAL_NOT_CONFIGURED`，严禁伪造成功。
 2. 在测试账号提交自愿资料保存，验证 `member_third_party_sync_log` 状态变为 `SUCCESS` 且记录外部 `external_id`；模拟超时/5xx 验证不阻断前台购买且支持后台手工重试补同步。
 
 ### 4. 安全清理验收演示账号
@@ -87,7 +87,7 @@ UPDATE system_users SET status = 1 WHERE id IN (5101, 5102, 5103, 5104, 5105, 51
 
 ## 五、Wave 1 临时并发 Worktree 清理指令（合流确认后按需执行）
 
-Wave 1 六条并发泳道已全量合入 `v2-integration` 并通过 109/109 自动化验收，确认无需再回溯各独立 worktree 时，可在主仓库根目录执行：
+Wave 1 六条并发泳道已全量合入 `v2-integration`，并通过自动化验收（本轮复跑：六泳道 93/93、V2 业务闭环 33/33、跨模块 UAT 套件 20/20，口径见 `tools/v2/uat_suite.py`），确认无需再回溯各独立 worktree 时，可在主仓库根目录执行：
 
 ```bash
 for wt in wt-ui-ops wt-trade-pay wt-member-crm wt-points wt-gift wt-growth; do
