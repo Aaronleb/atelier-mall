@@ -25,7 +25,7 @@
       </swiper>
     </view>
     <!-- 时间段列表 -->
-    <view class="flex align-center justify-between ss-p-25">
+    <view v-if="timeConfigList.length" class="flex align-center justify-between ss-p-25">
       <!-- 左侧图标 -->
       <view class="time-icon">
         <image
@@ -57,7 +57,7 @@
     <!-- 内容区 -->
     <view class="list-content">
       <!-- 活动倒计时 -->
-      <view class="content-header ss-flex-col ss-col-center ss-row-center">
+      <view v-if="timeConfigList.length" class="content-header ss-flex-col ss-col-center ss-row-center">
         <view class="content-header-box ss-flex ss-row-center">
           <view
             class="countdown-box ss-flex"
@@ -76,8 +76,16 @@
         </view>
       </view>
 
+      <s-empty
+        v-if="configLoaded && !timeConfigList.length"
+        paddingTop="80"
+        icon="/static/goods-empty.png"
+        text="暂无秒杀活动"
+      />
+
       <!-- 活动列表 -->
       <scroll-view
+        v-else
         class="scroll-box"
         :style="{ height: pageHeight + 'rpx' }"
         scroll-y="true"
@@ -179,14 +187,21 @@
   //#region 时间段
   // 时间段列表
   const timeConfigList = ref([]);
+  const configLoaded = ref(false);
   // 查询时间段
   const getSeckillConfigList = async () => {
     const { data } = await SeckillApi.getSeckillConfigList();
+    const configs = Array.isArray(data) ? data : [];
     const now = dayjs();
     const today = now.format('YYYY-MM-DD');
     const select = ref([]);
+    if (!configs.length) {
+      timeConfigList.value = [];
+      configLoaded.value = true;
+      return;
+    }
     // 判断时间段的状态
-    data.forEach((config, index) => {
+    configs.forEach((config, index) => {
       const startTime = dayjs(`${today} ${config.startTime}`);
       const endTime = dayjs(`${today} ${config.endTime}`);
       select.value[index] = config.id;
@@ -199,7 +214,8 @@
         activeTimeIndex.value = index;
       }
     });
-    timeConfigList.value = data;
+    timeConfigList.value = configs;
+    configLoaded.value = true;
     // 默认选中进行中的活动
     handleChangeTimeConfig(activeTimeIndex.value, select.value[activeTimeIndex.value]);
     // 滚动到进行中的时间段
@@ -249,14 +265,15 @@
   async function getActivityList() {
     loadStatus.value = 'loading';
     const { data } = await SeckillApi.getSeckillActivityPage(activityPageParams);
-    data.list.forEach((activity) => {
+    const list = Array.isArray(data?.list) ? data.list : [];
+    list.forEach((activity) => {
       // 计算抢购进度
       activity.percent = parseInt(
         (100 * (activity.totalStock - activity.stock)) / activity.totalStock,
       );
     });
-    activityList.value = activityList.value.concat(...data.list);
-    activityTotal.value = data.total;
+    activityList.value = activityList.value.concat(...list);
+    activityTotal.value = data?.total || 0;
 
     loadStatus.value = activityList.value.length < activityTotal.value ? 'more' : 'noMore';
   }
@@ -328,7 +345,7 @@
     .item {
       display: inline-block;
       font-size: 20rpx;
-      color: #666;
+      color: var(--v2-text-secondary, #605a54);
       text-align: center;
       box-sizing: border-box;
       margin-right: 30rpx;
@@ -338,7 +355,7 @@
       .time {
         font-size: 36rpx;
         font-weight: 600;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       // 选中的时间段
@@ -384,7 +401,7 @@
         .countdown-title {
           font-size: 28rpx;
           font-weight: 500;
-          color: #333333;
+          color: var(--v2-text-primary, #2e2a27);
           line-height: 28rpx;
         }
 
@@ -451,7 +468,7 @@
         // 秒杀限量商品数
         .limit {
           font-size: 22rpx;
-          color: $dark-9;
+          color: var(--v2-text-muted, #786f66);
           margin-bottom: 5rpx;
         }
       }

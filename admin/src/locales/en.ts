@@ -25,7 +25,6 @@ export default {
     login: 'Login',
     required: 'This is required',
     loginOut: 'Log out',
-    document: 'Document',
     profile: 'User Center',
     reminder: 'Reminder',
     loginOutMessage: 'Exit the system?',

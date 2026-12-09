@@ -40,6 +40,12 @@
             </template>
           </s-goods-column>
         </view>
+        <s-empty
+          v-if="state.loaded && state.pagination.total === 0"
+          paddingTop="40"
+          icon="/static/goods-empty.png"
+          text="暂无拼团活动"
+        />
         <uni-load-more
           v-if="state.pagination.total > 0"
           :status="state.loadStatus"
@@ -74,12 +80,13 @@
     },
     loadStatus: '',
     summaryData: {},
+    loaded: false,
   });
 
   // 加载统计数据
   const getSummary = async () => {
     const { data } = await CombinationApi.getCombinationRecordSummary();
-    state.summaryData = data;
+    state.summaryData = data || {};
   };
 
   // 加载活动列表
@@ -89,10 +96,12 @@
       pageNo: state.pagination.pageNo,
       pageSize: state.pagination.pageSize,
     });
-    data.list.forEach((activity) => {
+    const list = Array.isArray(data?.list) ? data.list : [];
+    list.forEach((activity) => {
       state.pagination.list.push({ ...activity, price: activity.combinationPrice });
     });
-    state.pagination.total = data.total;
+    state.pagination.total = data?.total || 0;
+    state.loaded = true;
     state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
   }
 
@@ -146,7 +155,7 @@
           top: 0;
           font-size: 24rpx;
           font-weight: 400;
-          color: #999999;
+          color: var(--v2-text-muted, #786f66);
           line-height: 30rpx;
         }
 

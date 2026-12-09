@@ -26,28 +26,20 @@ export const useI18n = (
 ): {
   t: I18nGlobalTranslation
 } => {
-  const normalFn = {
-    t: (key: string) => {
-      return getKey(namespace, key)
-    }
-  }
-
-  if (!i18n) {
-    return normalFn
-  }
-
-  const { t, ...methods } = i18n.global
-
+  // 每次调用时读取 i18n：语言包热更新会重载 vueI18n 模块并把实例短暂清空。
+  // 若在 setup 时把「实例不存在」的回退函数固定下来，菜单和用户菜单会一直显示原始 key。
   const tFn: I18nGlobalTranslation = (key: string, ...arg: any[]) => {
     if (!key) return ''
     if (!key.includes('.') && !namespace) return key
-    // 只放宽 t 的重载签名检查，不再整行 @ts-ignore
-    return (t as any)(getKey(namespace, key), ...(arg as I18nTranslationRestParameters))
+    const fullKey = getKey(namespace, key)
+    const translate = i18n?.global?.t
+    if (!translate) return fullKey
+    return (translate as any)(fullKey, ...(arg as I18nTranslationRestParameters))
   }
   return {
-    ...methods,
+    ...(i18n?.global ?? {}),
     t: tFn
   }
 }
 
-export const t = (key: string) => key
+export const t = (key: string) => useI18n().t(key)

@@ -16,8 +16,8 @@ withDefaults(
   {
     title: '',
     message: '',
-    // 每个实例返回新的默认对象（与原 propTypes.object.def 的拷贝工厂一致）；默认内边距保持 10px
-    bodyStyle: () => ({ padding: '10px', overflow: 'hidden' })
+    // 每个实例返回新的默认对象（与原 propTypes.object.def 的拷贝工厂一致）
+    bodyStyle: () => ({ padding: '18px 20px', overflow: 'hidden' })
   }
 )
 </script>

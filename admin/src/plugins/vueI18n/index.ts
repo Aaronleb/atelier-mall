@@ -19,6 +19,20 @@ const createAppI18n = (locale: LocaleType) =>
 // 组合式 i18n 实例，供 @/hooks/web/useI18n、useLocale 在组件外使用
 export let i18n: ReturnType<typeof createAppI18n>
 
+// 语言包变更会连带重载本模块。保留已安装的实例并写回新文案，避免热更新后界面退回原始 key
+if (import.meta.hot) {
+  const preserved = import.meta.hot.data.i18n as ReturnType<typeof createAppI18n> | undefined
+  if (preserved) {
+    i18n = preserved
+    for (const [locale, messages] of Object.entries(localeMessages)) {
+      i18n.global.setLocaleMessage(locale, messages)
+    }
+  }
+  import.meta.hot.dispose((data) => {
+    data.i18n = i18n
+  })
+}
+
 // 语言包为静态引入，安装过程无异步步骤，同步执行
 export const setupI18n = (app: App<Element>) => {
   const localeStore = useLocaleStoreWithOut()
