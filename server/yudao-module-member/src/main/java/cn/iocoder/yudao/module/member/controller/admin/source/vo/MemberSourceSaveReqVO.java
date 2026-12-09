@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.member.controller.admin.source.vo;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -16,9 +17,11 @@ public class MemberSourceSaveReqVO {
 
     @Schema(description = "来源名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "12 月品鉴会")
     @NotBlank(message = "来源名称不能为空")
+    @Size(max = 64, message = "来源名称长度不能超过 64 个字符")
     private String name;
 
     @Schema(description = "专属码", example = "tasting-1212")
+    @Size(max = 32, message = "专属码长度不能超过 32 个字符")
     private String code;
 
     @Schema(description = "来源类型：1 个人推荐 2 线下活动 3 企微老客 4 礼赠收礼 5 团长/合作 6 自然流量 7 其他", example = "2")

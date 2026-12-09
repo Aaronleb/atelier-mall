@@ -7,6 +7,7 @@ import lombok.Data;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 
 @Schema(description = "用户 App - 交易售后创建 Request VO")
@@ -29,9 +30,11 @@ public class AppAfterSaleCreateReqVO {
 
     @Schema(description = "申请原因", requiredMode = Schema.RequiredMode.REQUIRED, example = "1")
     @NotNull(message = "申请原因不能为空")
+    @Size(max = 255, message = "申请原因长度不能超过 255 个字符")
     private String applyReason;
 
     @Schema(description = "补充描述", example = "商品质量不好")
+    @Size(max = 4096, message = "补充描述长度不能超过 4096 个字符")
     private String applyDescription;
 
     @Schema(description = "补充凭证图片", example = "https://www.iocoder.cn/1.png, https://www.iocoder.cn/2.png")

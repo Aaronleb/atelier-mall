@@ -13,6 +13,7 @@ import jakarta.validation.Validator;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 @Schema(description = "用户 App - 分销提现创建 Request VO")
 @Data
@@ -30,10 +31,12 @@ public class AppBrokerageWithdrawCreateReqVO {
 
     @Schema(description = "提现账号", requiredMode = Schema.RequiredMode.REQUIRED, example = "123456789")
     @NotBlank(message = "提现账号不能为空", groups = {Bank.class, WechatApi.class, AlipayApi.class})
+    @Size(max = 255, message = "提现账号长度不能超过 255 个字符")
     private String userAccount;
 
     @Schema(description = "提现姓名", example = "张三")
     @NotBlank(message = "提现姓名不能为空", groups = {Bank.class, WechatApi.class, AlipayApi.class})
+    @Size(max = 255, message = "提现姓名长度不能超过 255 个字符")
     private String userName;
 
     @Schema(description = "收款码的图片", example = "https://www.iocoder.cn/1.png")
@@ -42,8 +45,10 @@ public class AppBrokerageWithdrawCreateReqVO {
 
     @Schema(description = "提现银行", example = "1")
     @NotNull(message = "提现银行不能为空", groups = {Bank.class})
+    @Size(max = 255, message = "提现银行长度不能超过 255 个字符")
     private String bankName;
     @Schema(description = "开户地址", example = "海淀支行")
+    @Size(max = 255, message = "开户地址长度不能超过 255 个字符")
     private String bankAddress;
 
     @Schema(description = "转账渠道", example = "wx_lite")

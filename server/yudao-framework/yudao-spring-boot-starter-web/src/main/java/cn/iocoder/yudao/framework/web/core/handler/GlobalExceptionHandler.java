@@ -48,6 +48,7 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -361,7 +362,24 @@ public class GlobalExceptionHandler {
             return tableNotExistsResult;
         }
 
-        // 情况二：处理异常
+        // 情况二：数据库完整性异常（字段超长、唯一键冲突等）属于用户输入问题，返回 400 而非 500
+        Throwable rootCause = ExceptionUtil.getRootCause(ex);
+        if (rootCause instanceof SQLException sqlException) {
+            String sqlState = sqlException.getSQLState();
+            String rootMessage = sqlException.getMessage();
+            if (StrUtil.containsIgnoreCase(rootMessage, "Data too long")
+                    || StrUtil.containsIgnoreCase(rootMessage, "too long")
+                    || StrUtil.equals(sqlState, "22001")) {
+                log.warn("[defaultExceptionHandler][url({}) 输入内容超长]", req.getRequestURI());
+                return CommonResult.error(BAD_REQUEST.getCode(), "提交内容超出字段长度限制，请缩短后重试");
+            }
+            if (sqlState != null && sqlState.startsWith("23")) {
+                log.warn("[defaultExceptionHandler][url({}) 数据完整性校验失败: {}]", req.getRequestURI(), rootMessage);
+                return CommonResult.error(BAD_REQUEST.getCode(), "提交的数据不符合要求，请检查后重试");
+            }
+        }
+
+        // 情况三：处理异常
         log.error("[defaultExceptionHandler]", ex);
         // 插入异常日志
         createExceptionLog(req, ex);

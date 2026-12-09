@@ -27,6 +27,7 @@ def run_lane_scripts(base_url: str, tenant_id: int, client: TestClient):
         ('Lane E (Social Gift, UAT-012..013)', 'test_lane_e_gift.py'),
         ('Lane F (Referral/Captain, UAT-014..016)', 'test_lane_f_growth.py'),
         ('V2 业务闭环正向验收（P0-2 安全基线 + P0-3 正向闭环）', 'test_v2_closure.py'),
+        ('V2 详细测试文档补充回归（地址/祝福语/RBAC/输入边界）', 'test_v2_regressions.py'),
     ]
     for label, fname in lanes:
         script = ROOT / fname

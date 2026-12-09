@@ -138,8 +138,7 @@ FROM `system_menu`
 WHERE deleted = b'0' AND (
   permission LIKE 'pay:order:%'
   OR permission LIKE 'pay:refund:%'
-  OR permission LIKE 'trade:brokerage-withdraw:%'
-  OR permission LIKE 'trade:brokerage-record:query'
+  OR permission IN ('trade:brokerage-withdraw:query', 'trade:brokerage-withdraw:audit', 'trade:brokerage-record:query')
 );
 
 -- 6.4 mall_member_mgr（5104）：会员、标签、积分
@@ -147,7 +146,7 @@ INSERT IGNORE INTO `system_role_menu` (`role_id`, `menu_id`, `creator`, `create_
 SELECT 5104, id, '1', NOW(), '1', NOW(), b'0', 1
 FROM `system_menu`
 WHERE deleted = b'0' AND (
-  permission LIKE 'member:user:%'
+  (permission LIKE 'member:user:%' AND permission <> 'member:user:update-point')
   OR permission LIKE 'member:tag:%'
   OR permission LIKE 'member:level:%'
   OR permission LIKE 'point:%'

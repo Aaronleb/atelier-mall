@@ -21,12 +21,13 @@ WHERE id IN (
   ) AS tmp
 );
 
--- 隐藏并逻辑删除「审计日志」（id=12，含操作日志、登录日志子菜单）与「V2 越权与运营审计」（id=5110）
+-- 隐藏并逻辑删除「基础设施-审计日志」（id=12，含操作日志、登录日志子菜单）
+-- 注意：V2「越权与运营审计」（id=5110）属于 FR-090 交付能力，必须保留可见，不能随开发运维菜单一起隐藏
 UPDATE system_menu SET deleted = b'1', status = 1
 WHERE id IN (
   SELECT id FROM (
     WITH RECURSIVE audit_tree AS (
-      SELECT id FROM system_menu WHERE id IN (12, 5110)
+      SELECT id FROM system_menu WHERE id = 12
       UNION ALL
       SELECT m.id FROM system_menu m INNER JOIN audit_tree t ON m.parent_id = t.id
     )

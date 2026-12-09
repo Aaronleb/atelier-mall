@@ -31,6 +31,12 @@
 | 5 | `v2_05_social_gift.sql` | Lane E（07 社交送礼） | `5500–5599` | `trade_gift_record`（付款人/收礼人隔离 + 乐观锁 `version` + 礼赠积分状态）、`trade_gift_audit_log` |
 | 6 | `v2_06_referral_captain.sql` | Lane F（08 普通推荐 + 09 团长双轨隔离） | `5600–5699` | `trade_member_referral`、`trade_member_referral_audit`、`trade_captain_apply`、`trade_captain_apply_log`、`trade_brokerage_withdraw` 审核/结算分离字段 |
 | 7 | `v2_07_freeze_safe_baseline.sql` | 评估 P0-2 安全基线 | — | 已部署库中未经甲方确认的 OQ 规则（oq005/008/009/010/012/015）回退为 `frozen=0`；幂等 |
+| 8 | `v2_08_brand_cleanup.sql` | 交付品牌清理 | — | 清理第三方框架演示名称与开发运维菜单 |
+| 9 | `v2_09_fix_mojibake.sql` | 乱码修复 | — | 修复历史乱码文案，可重复执行 |
+| 10 | `v2_10_rbac_menu_backfill.sql` | FR-090 RBAC 矩阵回填 | 5300–5699 | 回填 v2_01 执行时尚未创建的 V2 菜单；新增财务结算角色 5107（审核/结算分离） |
+| 11 | `v2_11_demo_seed_repair.sql` | 演示数据修复（仅本地/演示/UAT） | — | 补齐演示会员 2/3；为演示会员初始积分补记流水，修复对账差异 |
+
+> 注意：`v2_10` 必须在 `v2_03`–`v2_06` 之后执行，否则 V2 业务菜单仍无法授予岗位角色。
 
 ### 一键按序导入命令
 
@@ -45,11 +51,27 @@ for f in \
   sql/v2/v2_04_points_budget_reversal.sql \
   sql/v2/v2_05_social_gift.sql \
   sql/v2/v2_06_referral_captain.sql \
-  sql/v2/v2_07_freeze_safe_baseline.sql; do
+  sql/v2/v2_07_freeze_safe_baseline.sql \
+  sql/v2/v2_08_brand_cleanup.sql \
+  sql/v2/v2_09_fix_mojibake.sql \
+  sql/v2/v2_10_rbac_menu_backfill.sql \
+  sql/v2/v2_11_demo_seed_repair.sql; do
   echo ">>> Executing $f"
   mysql -u"${DB_USER}" -p --default-character-set=utf8mb4 "${DB_NAME}" < "$f"
 done
 ```
+
+### 演示账号
+
+| 账号 | 角色 | 说明 |
+| --- | --- | --- |
+| `v2mallops` | 5101 V2 商城运营 | 商品/装修编辑与发布、商品专属入口 |
+| `v2orderaftersale` | 5102 V2 订单售后 | 订单履约、售后退款、礼赠异常处理 |
+| `v2finance` | 5103 V2 财务审核 | 支付/退款查询、提现审核、积分预算与对账 |
+| `v2membermgr` | 5104 V2 会员管理 | 会员/来源/资料同步/积分人工调整/推荐/团长审核 |
+| `v2sysadmin` | 5105 V2 系统管理 | 角色权限、规则中心、V2 审计日志 |
+| `v2opseditor` | 5106 V2 装修编辑员 | 仅保存草稿，无发布权 |
+| `v2financesettle` | 5107 V2 财务结算 | 仅提现结算打款与财务导出，无审核权 |
 
 ---
 

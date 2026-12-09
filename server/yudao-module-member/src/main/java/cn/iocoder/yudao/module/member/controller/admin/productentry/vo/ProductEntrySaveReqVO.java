@@ -3,6 +3,7 @@ package cn.iocoder.yudao.module.member.controller.admin.productentry.vo;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -15,9 +16,11 @@ public class ProductEntrySaveReqVO {
 
     @Schema(description = "入口名称", requiredMode = Schema.RequiredMode.REQUIRED, example = "品鉴会限量款专属码")
     @NotBlank(message = "入口名称不能为空")
+    @Size(max = 128, message = "入口名称长度不能超过 128 个字符")
     private String name;
 
     @Schema(description = "唯一渠道码（留空自动生成）", example = "entry-wine-001")
+    @Size(max = 64, message = "渠道码长度不能超过 64 个字符")
     private String channelCode;
 
     @Schema(description = "目标商品 SPU 编号", requiredMode = Schema.RequiredMode.REQUIRED, example = "633")

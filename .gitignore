@@ -5,6 +5,14 @@ dist-prod/
 unpackage/
 target/
 .m2repo/
+.m2/
+.pnpm-store/
+.tools/
+.corepack/
+.cache/
+.npm-cache/
+__pycache__/
+*.pyc
 *.class
 *.jar
 !server/.mvn/wrapper/maven-wrapper.jar

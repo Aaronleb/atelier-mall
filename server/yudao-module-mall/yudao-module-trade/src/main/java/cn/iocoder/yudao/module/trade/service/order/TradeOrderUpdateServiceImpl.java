@@ -160,10 +160,12 @@ public class TradeOrderUpdateServiceImpl implements TradeOrderUpdateService {
 
     @Override
     public AppTradeOrderSettlementRespVO settlementOrder(Long userId, AppTradeOrderSettlementReqVO settlementReqVO) {
-        // 1. 获得收货地址
+        // 1. 获得收货地址（显式指定地址时，必须存在且属于当前会员，避免越权下单与 NPE 500）
         MemberAddressRespDTO address = getAddress(userId, settlementReqVO.getAddressId());
         if (address != null) {
             settlementReqVO.setAddressId(address.getId());
+        } else if (settlementReqVO.getAddressId() != null) {
+            throw exception0(400, "请选择有效的本人收货地址");
         }
 
         // 2. 计算价格

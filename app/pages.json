@@ -476,18 +476,6 @@
 					}
 				},
 				{
-					"path": "team",
-					"style": {
-						"navigationBarTitleText": "我的团队"
-					},
-					"meta": {
-						"auth": true,
-						"sync": true,
-						"title": "我的团队",
-						"group": "分销商城"
-					}
-				},
-				{
 					"path": "promoter",
 					"style": {
 						"navigationBarTitleText": "推广人排行榜"
