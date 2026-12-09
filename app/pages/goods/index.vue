@@ -284,6 +284,21 @@
     state.settlementSku = e;
   }
 
+  // 单规格商品兜底：没有属性可选时直接使用唯一 SKU
+  function resolveSingleSku(e) {
+    if (e && e.id) {
+      return e;
+    }
+    const skus = state.goodsInfo.skus || [];
+    if (skus.length !== 1) {
+      return e;
+    }
+    return {
+      ...skus[0],
+      goods_num: (e && e.goods_num) || 1,
+    };
+  }
+
   // V2：规格库存联动与最小/最大购买量校验
   function validateSkuPurchase(e) {
     if (!e || !e.id) {
@@ -309,14 +324,17 @@
 
   // 添加购物车
   function onAddCart(e) {
+    e = resolveSingleSku(e);
     if (!validateSkuPurchase(e)) {
       return;
     }
     sheep.$store('cart').add(e);
+    state.showSelectSku = false;
   }
 
   // 立即购买
   function onBuy(e) {
+    e = resolveSingleSku(e);
     if (!validateSkuPurchase(e)) {
       return;
     }

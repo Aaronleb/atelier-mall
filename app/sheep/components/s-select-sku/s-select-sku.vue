@@ -312,6 +312,31 @@
   changeDisabled(false);
   // 初始化默认选中规格中的第一个，如果不需要，注释这段代码即可
   initDefaultSelect(propertyList, onSelectSku);
+
+  // 单规格商品没有属性值，直接选中唯一的 SKU，避免加入购物车/立即购买提示“请选择商品规格”
+  function selectSingleSkuIfNeeded() {
+    if (propertyList.length > 0 || !props.goodsInfo || !props.goodsInfo.skus) {
+      return;
+    }
+    const sku = props.goodsInfo.skus[0];
+    if (!sku || !sku.id) {
+      return;
+    }
+    state.selectedSku = {
+      ...sku,
+      goods_num: state.selectedSku.goods_num || sku.goods_num || 1,
+    };
+  }
+
+  selectSingleSkuIfNeeded();
+  watch(
+    () => props.show,
+    (show) => {
+      if (show) {
+        selectSingleSkuIfNeeded();
+      }
+    },
+  );
 </script>
 
 <style lang="scss" scoped>
