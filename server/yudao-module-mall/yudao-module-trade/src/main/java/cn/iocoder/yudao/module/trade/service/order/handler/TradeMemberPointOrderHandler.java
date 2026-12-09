@@ -1,48 +1,75 @@
 package cn.iocoder.yudao.module.trade.service.order.handler;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.ObjectUtil;
 import cn.iocoder.yudao.module.member.api.level.MemberLevelApi;
 import cn.iocoder.yudao.module.member.api.point.MemberPointApi;
+import cn.iocoder.yudao.module.member.api.user.MemberUserApi;
+import cn.iocoder.yudao.module.member.api.user.dto.MemberUserRespDTO;
 import cn.iocoder.yudao.module.member.enums.MemberExperienceBizTypeEnum;
 import cn.iocoder.yudao.module.member.enums.point.MemberPointBizTypeEnum;
+import cn.iocoder.yudao.module.member.service.point.MemberPointRecordService;
 import cn.iocoder.yudao.module.trade.dal.dataobject.aftersale.AfterSaleDO;
 import cn.iocoder.yudao.module.trade.dal.dataobject.order.TradeOrderDO;
 import cn.iocoder.yudao.module.trade.dal.dataobject.order.TradeOrderItemDO;
 import cn.iocoder.yudao.module.trade.service.aftersale.AfterSaleService;
+import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import jakarta.annotation.Resource;
 import java.util.List;
 
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.getSumValue;
+import static cn.iocoder.yudao.module.trade.enums.ErrorCodeConstants.ORDER_CREATE_FAIL_INSUFFICIENT_USER_POINTS;
 
 /**
- * 会员积分、等级的 {@link TradeOrderHandler} 实现类
+ * 会员积分、等级的 {@link TradeOrderHandler} 实现类（V2 · 幂等与余额复核）
+ * <p>
+ * 售后退款的积分冲正（整单/部分退款、比例计算、差额台账）已统一收口至 Wave 0 扩展点
+ * {@code TradePointAfterSaleRefundHandler}，避免与 {@link #afterCancelOrderItem} 双重冲正。
  *
  * @author owen
  */
+@Slf4j
 @Component
 public class TradeMemberPointOrderHandler implements TradeOrderHandler {
 
     @Resource
     private MemberPointApi memberPointApi;
     @Resource
+    private MemberPointRecordService memberPointRecordService;
+    @Resource
+    private MemberUserApi memberUserApi;
+    @Resource
     private MemberLevelApi memberLevelApi;
-
     @Resource
     private AfterSaleService afterSaleService;
 
     @Override
+    public void beforeOrderCreate(TradeOrderDO order, List<TradeOrderItemDO> orderItems) {
+        // FR-041：提交订单前复核最新可用积分余额，余额不足时拒绝并提示最新可用积分
+        if (order.getUsePoint() != null && order.getUsePoint() > 0) {
+            MemberUserRespDTO user = memberUserApi.getUser(order.getUserId());
+            int latestPoint = user != null && user.getPoint() != null ? user.getPoint() : 0;
+            if (latestPoint < order.getUsePoint()) {
+                log.warn("[beforeOrderCreate][提交订单前复核积分不足] userId={} need={} latestAvailable={}",
+                        order.getUserId(), order.getUsePoint(), latestPoint);
+                throw exception(ORDER_CREATE_FAIL_INSUFFICIENT_USER_POINTS);
+            }
+        }
+    }
+
+    @Override
     public void afterOrderCreate(TradeOrderDO order, List<TradeOrderItemDO> orderItems) {
-        // 扣减用户积分（订单抵扣）。不在前置扣减的原因，是因为积分扣减时，需要记录关联业务
-        reducePoint(order.getUserId(), order.getUsePoint(), MemberPointBizTypeEnum.ORDER_USE, order.getId());
+        // 扣减用户积分（订单抵扣，幂等防重）
+        reducePointIdempotent(order.getUserId(), order.getUsePoint(), MemberPointBizTypeEnum.ORDER_USE, order.getId());
     }
 
     @Override
     public void afterPayOrder(TradeOrderDO order, List<TradeOrderItemDO> orderItems) {
-        // 增加用户积分（订单赠送）
-        addPoint(order.getUserId(), order.getGivePoint(), MemberPointBizTypeEnum.ORDER_GIVE,
-                order.getId());
+        // 增加用户积分（订单赠送，幂等防重 + 周期预算联动）
+        addPointIdempotent(order.getUserId(), order.getGivePoint(), MemberPointBizTypeEnum.ORDER_GIVE, order.getId());
 
         // 增加用户经验
         memberLevelApi.addExperience(order.getUserId(), order.getPayPrice(),
@@ -51,67 +78,60 @@ public class TradeMemberPointOrderHandler implements TradeOrderHandler {
 
     @Override
     public void afterCancelOrder(TradeOrderDO order, List<TradeOrderItemDO> orderItems) {
-        // 售后的订单项，已经在 afterCancelOrderItem 回滚库存，所以这里不需要重复回滚
+        // 售后的订单项已由 TradePointAfterSaleRefundHandler 冲正，此处仅处理未走售后的整单取消
         orderItems = filterOrderItemListByNoneAfterSale(orderItems);
         if (CollUtil.isEmpty(orderItems)) {
             return;
         }
 
-        // 增加（回滚）用户积分（订单抵扣）
+        // 1. 退还本单使用积分（订单抵扣取消）
         Integer usePoint = getSumValue(orderItems, TradeOrderItemDO::getUsePoint, Integer::sum);
-        addPoint(order.getUserId(), usePoint, MemberPointBizTypeEnum.ORDER_USE_CANCEL,
-                order.getId());
+        addPointIdempotent(order.getUserId(), usePoint, MemberPointBizTypeEnum.ORDER_USE_CANCEL, order.getId());
 
-        // 如下的返还，需要经过支持，也就是经历 afterPayOrder 流程
-        if (!order.getPayStatus()) {
+        // 2. 未支付订单未发放过奖励积分，无需扣回
+        if (!Boolean.TRUE.equals(order.getPayStatus())) {
             return;
         }
-        // 扣减（回滚）积分（订单赠送）
+
+        // 3. 已支付取消：扣回本单获得积分（余额不足时扣至 0 并写入差额台账）
         Integer givePoint = getSumValue(orderItems, TradeOrderItemDO::getGivePoint, Integer::sum);
-        reducePoint(order.getUserId(), givePoint, MemberPointBizTypeEnum.ORDER_GIVE_CANCEL,
-                order.getId());
+        if (givePoint != null && givePoint > 0) {
+            memberPointRecordService.deductPointWithDeficitIdempotent(
+                    order.getUserId(), givePoint, MemberPointBizTypeEnum.ORDER_GIVE_CANCEL,
+                    String.valueOf(order.getId()), order.getId(), null, "订单取消扣回赠送积分");
+        }
+
         // 扣减（回滚）用户经验
-        int payPrice = order.getPayPrice() - order.getRefundPrice();
-        memberLevelApi.addExperience(order.getUserId(), payPrice,
-                MemberExperienceBizTypeEnum.ORDER_GIVE_CANCEL.getType(), String.valueOf(order.getId()));
+        int payPrice = ObjectUtil.defaultIfNull(order.getPayPrice(), 0)
+                - ObjectUtil.defaultIfNull(order.getRefundPrice(), 0);
+        if (payPrice > 0) {
+            memberLevelApi.addExperience(order.getUserId(), payPrice,
+                    MemberExperienceBizTypeEnum.ORDER_GIVE_CANCEL.getType(), String.valueOf(order.getId()));
+        }
     }
 
     @Override
     public void afterCancelOrderItem(TradeOrderDO order, TradeOrderItemDO orderItem) {
-        // 增加（回滚）积分（订单抵扣）
-        addPoint(order.getUserId(), orderItem.getUsePoint(), MemberPointBizTypeEnum.ORDER_USE_CANCEL_ITEM, orderItem.getId());
-        // 扣减（回滚）积分（订单赠送）
-        reducePoint(order.getUserId(), orderItem.getGivePoint(), MemberPointBizTypeEnum.ORDER_GIVE_CANCEL_ITEM, orderItem.getId());
-
-        // 扣减（回滚）用户经验
-        AfterSaleDO afterSale = afterSaleService.getAfterSale(orderItem.getAfterSaleId());
-        memberLevelApi.reduceExperience(order.getUserId(), afterSale.getRefundPrice(),
-                MemberExperienceBizTypeEnum.ORDER_GIVE_CANCEL_ITEM.getType(), String.valueOf(orderItem.getId()));
-    }
-
-    /**
-     * 添加用户积分
-     * <p>
-     * 目前是支付成功后，就会创建积分记录。
-     * <p>
-     * 业内还有两种做法，可以根据自己的业务调整：
-     * 1. 确认收货后，才创建积分记录
-     * 2. 支付 or 下单成功时，创建积分记录（冻结），确认收货解冻或者 n 天后解冻
-     *
-     * @param userId  用户编号
-     * @param point   增加积分数量
-     * @param bizType 业务编号
-     * @param bizId   业务编号
-     */
-    protected void addPoint(Long userId, Integer point, MemberPointBizTypeEnum bizType, Long bizId) {
-        if (point != null && point > 0) {
-            memberPointApi.addPoint(userId, point, bizType.getType(), String.valueOf(bizId));
+        // 注意：售后退款对应的积分退回与奖励扣回已统一收口至 TradePointAfterSaleRefundHandler（Wave 0 扩展点），
+        // 避免整单/部分退款时出现双重冲正。此处仅保留会员经验值回滚。
+        if (orderItem.getAfterSaleId() != null) {
+            AfterSaleDO afterSale = afterSaleService.getAfterSale(orderItem.getAfterSaleId());
+            if (afterSale != null && afterSale.getRefundPrice() != null && afterSale.getRefundPrice() > 0) {
+                memberLevelApi.reduceExperience(order.getUserId(), afterSale.getRefundPrice(),
+                        MemberExperienceBizTypeEnum.ORDER_GIVE_CANCEL_ITEM.getType(), String.valueOf(orderItem.getId()));
+            }
         }
     }
 
-    protected void reducePoint(Long userId, Integer point, MemberPointBizTypeEnum bizType, Long bizId) {
+    protected void addPointIdempotent(Long userId, Integer point, MemberPointBizTypeEnum bizType, Long bizId) {
         if (point != null && point > 0) {
-            memberPointApi.reducePoint(userId, point, bizType.getType(), String.valueOf(bizId));
+            memberPointApi.addPointIdempotent(userId, point, bizType.getType(), String.valueOf(bizId));
+        }
+    }
+
+    protected void reducePointIdempotent(Long userId, Integer point, MemberPointBizTypeEnum bizType, Long bizId) {
+        if (point != null && point > 0) {
+            memberPointApi.reducePointIdempotent(userId, point, bizType.getType(), String.valueOf(bizId));
         }
     }
 

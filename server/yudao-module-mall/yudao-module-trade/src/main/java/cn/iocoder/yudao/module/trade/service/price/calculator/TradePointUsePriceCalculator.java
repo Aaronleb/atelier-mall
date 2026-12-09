@@ -7,23 +7,32 @@ import cn.iocoder.yudao.module.member.api.config.MemberConfigApi;
 import cn.iocoder.yudao.module.member.api.config.dto.MemberConfigRespDTO;
 import cn.iocoder.yudao.module.member.api.user.MemberUserApi;
 import cn.iocoder.yudao.module.member.api.user.dto.MemberUserRespDTO;
+import cn.iocoder.yudao.module.member.service.ruleconfig.MallRuleConfigService;
 import cn.iocoder.yudao.module.promotion.enums.common.PromotionTypeEnum;
 import cn.iocoder.yudao.module.trade.enums.order.TradeOrderTypeEnum;
 import cn.iocoder.yudao.module.trade.service.price.bo.TradePriceCalculateReqBO;
 import cn.iocoder.yudao.module.trade.service.price.bo.TradePriceCalculateRespBO;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
-import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.filterList;
-import static cn.iocoder.yudao.module.trade.enums.ErrorCodeConstants.PRICE_CALCULATE_PAY_PRICE_ILLEGAL;
 
 /**
- * 使用积分的 {@link TradePriceCalculator} 实现类
+ * 使用积分的 {@link TradePriceCalculator} 实现类（V2 · FR-041）
+ * <p>
+ * 从 Wave 0 规则配置中心读取 {@code oq008.point.deduct_rate}：
+ * <ul>
+ *     <li>严格按 1 积分 = 0.1 元（10 分）、100 积分 = 10 元计算</li>
+ *     <li>默认不强制抵扣，仅当会员主动勾选 {@code pointStatus=true} 时生效</li>
+ *     <li>校验最低使用门槛、单笔最大抵扣比例/上限与实付严格大于 0（不为负）</li>
+ * </ul>
  *
  * @author owen
  */
@@ -32,10 +41,17 @@ import static cn.iocoder.yudao.module.trade.enums.ErrorCodeConstants.PRICE_CALCU
 @Slf4j
 public class TradePointUsePriceCalculator implements TradePriceCalculator {
 
+    private static final String RULE_KEY_DEDUCT_RATE = "oq008.point.deduct_rate";
+    private static final int DEFAULT_POINT_TO_CENT = 10; // 1 积分 = 0.1 元 = 10 分
+    private static final int DEFAULT_MIN_USE_POINT = 10;
+    private static final int DEFAULT_MAX_DEDUCT_PERCENT = 50;
+
     @Resource
     private MemberConfigApi memberConfigApi;
     @Resource
     private MemberUserApi memberUserApi;
+    @Autowired(required = false)
+    private MallRuleConfigService mallRuleConfigService;
 
     @Override
     public void calculate(TradePriceCalculateReqBO param, TradePriceCalculateRespBO result) {
@@ -43,26 +59,47 @@ public class TradePointUsePriceCalculator implements TradePriceCalculator {
         if (ObjectUtil.equal(result.getType(), TradeOrderTypeEnum.POINT.getType())) {
             return;
         }
-        // 0. 初始化积分
+        // 0. 初始化积分（始终以最新账户余额为准）
         MemberUserRespDTO user = memberUserApi.getUser(param.getUserId());
-        result.setTotalPoint(user.getPoint()).setUsePoint(0);
+        int availablePoint = user != null && user.getPoint() != null ? Math.max(0, user.getPoint()) : 0;
+        result.setTotalPoint(availablePoint).setUsePoint(0);
 
-        // 1.1 校验是否使用积分
+        // 1.1 校验会员是否主动勾选使用积分（FR-041：默认不强制抵扣）
         if (!BooleanUtil.isTrue(param.getPointStatus())) {
             return;
         }
-        // 1.2 校验积分抵扣是否开启
+        // 1.2 读取 V2 规则配置 oq008.point.deduct_rate（兼容旧 MemberConfig）
+        Map<String, Object> ruleMap = mallRuleConfigService != null
+                ? mallRuleConfigService.getRuleMap(RULE_KEY_DEDUCT_RATE)
+                : Collections.emptyMap();
         MemberConfigRespDTO config = memberConfigApi.getConfig();
-        if (!isDeductPointEnable(config)) {
+        if (ruleMap.isEmpty() && !isLegacyDeductPointEnable(config)) {
             return;
         }
         // 1.3 校验用户积分余额
-        if (user.getPoint() == null || user.getPoint() <= 0) {
+        if (availablePoint <= 0) {
             return;
         }
 
-        // 2.1 计算积分优惠金额
-        int pointPrice = calculatePointPrice(config, user.getPoint(), result);
+        int pointToCent = resolveInt(ruleMap, "pointToCent",
+                config != null && config.getPointTradeDeductUnitPrice() != null && config.getPointTradeDeductUnitPrice() > 0
+                        ? config.getPointTradeDeductUnitPrice() : DEFAULT_POINT_TO_CENT);
+        int minUsePoint = resolveInt(ruleMap, "minUsePoint", DEFAULT_MIN_USE_POINT);
+        int maxDeductPercent = resolveInt(ruleMap, "maxDeductPercent", DEFAULT_MAX_DEDUCT_PERCENT);
+
+        if (pointToCent <= 0 || availablePoint < minUsePoint) {
+            log.info("[calculate][积分未达最低使用门槛] userId={} available={} minUsePoint={}",
+                    param.getUserId(), availablePoint, minUsePoint);
+            return;
+        }
+
+        // 2.1 计算本单最大允许抵扣金额（分）与实际使用积分
+        int pointPrice = calculatePointPrice(config, pointToCent, minUsePoint, maxDeductPercent, availablePoint, result);
+        if (pointPrice <= 0 || result.getUsePoint() == null || result.getUsePoint() <= 0) {
+            result.setUsePoint(0);
+            return;
+        }
+
         // 2.2 计算分摊的积分、抵扣金额
         List<TradePriceCalculateRespBO.OrderItem> orderItems = filterList(result.getItems(), TradePriceCalculateRespBO.OrderItem::getSelected);
         List<Integer> dividePointPrices = TradePriceCalculatorHelper.dividePrice(orderItems, pointPrice);
@@ -71,7 +108,7 @@ public class TradePointUsePriceCalculator implements TradePriceCalculator {
         // 3.1 记录优惠明细
         TradePriceCalculatorHelper.addPromotion(result, orderItems,
                 param.getUserId(), "积分抵扣", PromotionTypeEnum.POINT.getType(),
-                StrUtil.format("积分抵扣：省 {} 元", TradePriceCalculatorHelper.formatPrice(pointPrice)),
+                StrUtil.format("积分抵扣：使用 {} 积分，省 {} 元", result.getUsePoint(), TradePriceCalculatorHelper.formatPrice(pointPrice)),
                 dividePointPrices);
         // 3.2 更新 SKU 优惠金额
         for (int i = 0; i < orderItems.size(); i++) {
@@ -83,35 +120,69 @@ public class TradePointUsePriceCalculator implements TradePriceCalculator {
         TradePriceCalculatorHelper.recountAllPrice(result);
     }
 
-    private boolean isDeductPointEnable(MemberConfigRespDTO config) {
-        return config != null &&
-                BooleanUtil.isTrue(config.getPointTradeDeductEnable()) &&  // 积分功能是否启用
-                config.getPointTradeDeductUnitPrice() != null && config.getPointTradeDeductUnitPrice() > 0; // 有没有配置：1 积分抵扣多少分
+    private boolean isLegacyDeductPointEnable(MemberConfigRespDTO config) {
+        return config != null
+                && BooleanUtil.isTrue(config.getPointTradeDeductEnable())
+                && config.getPointTradeDeductUnitPrice() != null
+                && config.getPointTradeDeductUnitPrice() > 0;
     }
 
-    private Integer calculatePointPrice(MemberConfigRespDTO config, Integer usePoint, TradePriceCalculateRespBO result) {
-        // 每个订单最多可以使用的积分数量
-        if (config.getPointTradeDeductMaxPrice() != null && config.getPointTradeDeductMaxPrice() > 0) {
-            usePoint = Math.min(usePoint, config.getPointTradeDeductMaxPrice());
+    private Integer calculatePointPrice(MemberConfigRespDTO config, int pointToCent, int minUsePoint,
+                                        int maxDeductPercent, int availablePoint, TradePriceCalculateRespBO result) {
+        int payPrice = result.getPrice() != null && result.getPrice().getPayPrice() != null
+                ? result.getPrice().getPayPrice() : 0;
+        // 至少保留 1 分钱实付，绝不允许抵扣至 0 元或负数实付
+        int maxPayDeductCent = Math.max(0, payPrice - 1);
+        if (maxPayDeductCent <= 0) {
+            return 0;
         }
-        // TODO @疯狂：这里应该是，抵扣到只剩下 0.01；
-        // 积分优惠金额（分）
-        int pointPrice = usePoint * config.getPointTradeDeductUnitPrice();
-        if (result.getPrice().getPayPrice() <= pointPrice) {
-            // 禁止 0 元购
-            throw exception(PRICE_CALCULATE_PAY_PRICE_ILLEGAL);
+
+        // 按单笔最大抵扣比例约束上限
+        int boundedPercent = Math.max(1, Math.min(100, maxDeductPercent));
+        int maxPercentCent = (int) Math.floor(payPrice * (boundedPercent / 100.0));
+        int maxAllowedCent = Math.min(maxPayDeductCent, maxPercentCent);
+
+        // 向下取整反推本单最多可使用积分
+        int maxAllowedPoint = maxAllowedCent / pointToCent;
+        // 若旧版 MemberConfig 还设置了单笔积分上限，一并取最小值约束
+        if (config != null && config.getPointTradeDeductMaxPrice() != null && config.getPointTradeDeductMaxPrice() > 0) {
+            maxAllowedPoint = Math.min(maxAllowedPoint, config.getPointTradeDeductMaxPrice());
         }
-//        // 允许0 元购!!!：用户积分比较多时，积分可以抵扣的金额要大于支付金额，这时需要根据支付金额反推使用多少积分
-//        if (result.getPrice().getPayPrice() < pointPrice) {
-//            pointPrice = result.getPrice().getPayPrice();
-//            // 反推需要扣除的积分
-//            usePoint = NumberUtil.toBigDecimal(pointPrice)
-//                    .divide(NumberUtil.toBigDecimal(config.getPointTradeDeductUnitPrice()), 0, RoundingMode.HALF_UP)
-//                    .intValue();
-//        }
-        // 记录使用的积分
+
+        int usePoint = Math.min(availablePoint, maxAllowedPoint);
+        if (usePoint < minUsePoint || usePoint <= 0) {
+            return 0;
+        }
+
+        int pointPrice = usePoint * pointToCent;
+        // 二次防线：确保抵扣金额严格小于应付金额
+        if (pointPrice >= payPrice) {
+            usePoint = (payPrice - 1) / pointToCent;
+            if (usePoint < minUsePoint || usePoint <= 0) {
+                return 0;
+            }
+            pointPrice = usePoint * pointToCent;
+        }
         result.setUsePoint(usePoint);
         return pointPrice;
+    }
+
+    private int resolveInt(Map<String, Object> map, String key, int defaultVal) {
+        if (map == null) {
+            return defaultVal;
+        }
+        Object val = map.get(key);
+        if (val instanceof Number) {
+            return ((Number) val).intValue();
+        }
+        if (val != null) {
+            try {
+                return Integer.parseInt(String.valueOf(val));
+            } catch (NumberFormatException ignored) {
+                return defaultVal;
+            }
+        }
+        return defaultVal;
     }
 
 }

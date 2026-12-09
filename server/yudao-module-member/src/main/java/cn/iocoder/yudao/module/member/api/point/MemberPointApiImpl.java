@@ -46,4 +46,26 @@ public class MemberPointApiImpl implements MemberPointApi {
         memberPointRecordService.createPointRecord(userId, -point, bizTypeEnum, bizId);
     }
 
+    @Override
+    public boolean addPointIdempotent(Long userId, Integer point, Integer bizType, String bizId) {
+        Assert.isTrue(point > 0);
+        MemberPointBizTypeEnum bizTypeEnum = MemberPointBizTypeEnum.getByType(bizType);
+        if (bizTypeEnum == null) {
+            log.error("[addPointIdempotent][userId({}) point({}) bizType({}) bizId({}) {}]", userId, point, bizType, bizId,
+                    POINT_RECORD_BIZ_NOT_SUPPORT);
+            return false;
+        }
+        return memberPointRecordService.createPointRecordIdempotent(userId, point, bizTypeEnum, bizId);
+    }
+
+    @Override
+    public boolean reducePointIdempotent(Long userId, Integer point, Integer bizType, String bizId) {
+        Assert.isTrue(point > 0);
+        MemberPointBizTypeEnum bizTypeEnum = MemberPointBizTypeEnum.getByType(bizType);
+        if (bizTypeEnum == null) {
+            throw exception(POINT_RECORD_BIZ_NOT_SUPPORT);
+        }
+        return memberPointRecordService.createPointRecordIdempotent(userId, -point, bizTypeEnum, bizId);
+    }
+
 }
