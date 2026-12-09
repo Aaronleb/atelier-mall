@@ -1,0 +1,187 @@
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/withdraw/BrokerageWithdrawExportRespVO.java
+  s_e65651fa994451::t_32ee2f426ee47c 1-2,4-59
+  s_e65651fa994451::t_19a20a46805f5c 3
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/referral/vo/AppTradeReferralEntryRespVO.java
+  s_e65651fa994451::t_fdaab2a7d28aee 1-40
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/referral/TradeMemberReferralAuditMapper.java
+  s_e65651fa994451::t_7c69e98e3178b6 1-21
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/referral/TradeReferralAfterSaleRefundHandler.java
+  s_e65651fa994451::t_88e9e81bdf08a6 1-22
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/captain/CaptainApplyRespVO.java
+  s_e65651fa994451::t_20c9cea0a5f01e 1-28
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/order/handler/TradeBrokerageOrderHandler.java
+  s_e65651fa994451::t_19021dc113117d 48-49,53,55-56,66-67
+  s_e65651fa994451::t_f85d0cc2982d12 68-69,96-99
+  s_e65651fa994451::t_918838cacf2c42 16,19
+app/pages/commission/apply.vue
+  s_e65651fa994451::t_0de7c7698995ce 1,3-72,74,76-156,158-308
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/referral/TradeMemberReferralAuditDO.java
+  s_e65651fa994451::t_0295e7321bfd93 1-65
+admin/src/views/mall/trade/referral/index.vue
+  s_e65651fa994451::t_e7def37c8259e9 1-211
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/referral/vo/TradeReferralRebindReqVO.java
+  s_e65651fa994451::t_5738e599e59c77 1-24
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/TradeCaptainApplyServiceImpl.java
+  s_e65651fa994451::t_0a9fb5fa415462 1-272
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/TradeCaptainApplyController.java
+  s_e65651fa994451::t_edb6317ba7ca11 1-55
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/BrokerageRecordServiceImpl.java
+  s_e65651fa994451::t_ddee588e291aea 61-64
+  s_e65651fa994451::t_18b9093dd263ac 5,11
+  s_e65651fa994451::t_87d32f96e940e0 85-86,89-97,99,104-108,110-116,118,121-123
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/referral/vo/TradeReferralAuditRespVO.java
+  s_e65651fa994451::t_d64892bea81d26 1-42
+admin/src/views/mall/trade/brokerage/captain/index.vue
+  s_e65651fa994451::t_654bd289de369c 1-212
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/referral/TradeMemberReferralService.java
+  s_e65651fa994451::t_ab3572bf73e0c6 1-72
+app/pages/commission/components/commission-auth.vue
+  s_e65651fa994451::t_96e567957d3e8f 19-20,23,25
+app/sheep/api/trade/referral.js
+  s_e65651fa994451::t_611a21274f4eda 1-29
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/AppCaptainApplyController.java
+  s_e65651fa994451::t_e5851764f23937 1-38
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/referral/AppTradeReferralController.java
+  s_e65651fa994451::t_061d3514a319dd 1-49
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/captain/CaptainApplyPageReqVO.java
+  s_e65651fa994451::t_d1fc7174ef7d7a 1-34
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/BrokerageWithdrawController.java
+  s_e65651fa994451::t_9195c627d92c54 67-103,110-114,127-131
+  s_e65651fa994451::t_88b986903d9657 5-7,11,20,28-29
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/referral/TradeMemberReferralServiceImpl.java
+  s_e65651fa994451::t_5371b44be78b80 1-494
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/brokerage/BrokerageWithdrawDO.java
+  s_e65651fa994451::t_62bcf104238051 130-160
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/AppBrokerageWithdrawController.java
+  s_e65651fa994451::t_7ba1b2136c704c 43-44,52-54,56,59-60,67-68,70,75
+  s_e65651fa994451::t_2c45e3e09ba1bc 19
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/brokerage/TradeCaptainApplyDO.java
+  s_e65651fa994451::t_3dd13f66e631ec 1-82
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/referral/TradeReferralController.java
+  s_e65651fa994451::t_0b429a86dbab0e 1-70
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/vo/captain/AppCaptainApplyRespVO.java
+  s_e65651fa994451::t_0c00ef93a58341 1-48
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/referral/TradeMemberReferralMapper.java
+  s_e65651fa994451::t_bb41f899842dd9 1-66
+app/sheep/api/trade/brokerage.js
+  s_e65651fa994451::t_03699af769ec27 109-123
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/TradeCaptainApplyService.java
+  s_e65651fa994451::t_a649f1455be734 1-53
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/referral/vo/TradeReferralAuditPageReqVO.java
+  s_e65651fa994451::t_e2d3d90746e1d1 1-28
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/brokerage/TradeCaptainApplyMapper.java
+  s_e65651fa994451::t_ea8b188adccb07 1-37
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/BrokerageWithdrawService.java
+  s_e65651fa994451::t_18f33f00092dc5 91-128
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/BrokerageWithdrawServiceImpl.java
+  s_e65651fa994451::t_3f4e0aaffb009b 200-209,215-216,220-221,225
+  s_e65651fa994451::t_08d4e748786bea 72-75
+  s_e65651fa994451::t_f3688bb06ec986 4,7,14-15
+  s_e65651fa994451::t_b32b91ed565d48 107-109,111-114,119,132,138-141
+  s_e65651fa994451::t_499b36c5060d43 254-271,276-332
+  s_a55e197cdd8086::t_28712f9d4918bf 333
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/captain/CaptainApplyAuditReqVO.java
+  s_e65651fa994451::t_85304a95cb2eff 1-26
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/AppBrokerageUserController.java
+  s_e65651fa994451::t_f88d1cb71c12f0 18
+  s_e65651fa994451::t_de3907ba9ce182 130-134
+  s_e65651fa994451::t_78f4fb2effda3a 55-56,62-65,67-69,76-77,84,86,98,100
+app/pages/commission/components/commission-menu.vue
+  s_e65651fa994451::t_66ddca9e5f85b8 35,43
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/brokerage/TradeCaptainApplyLogMapper.java
+  s_e65651fa994451::t_1953db37f4bb09 1-19
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/withdraw/BrokerageWithdrawPageReqVO.java
+  s_e65651fa994451::t_b3f8e71ae969dd 43-45
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/withdraw/BrokerageWithdrawSettleReqVO.java
+  s_e65651fa994451::t_5957b9f419682f 1-27
+admin/src/api/mall/trade/brokerage/withdraw/index.ts
+  s_e65651fa994451::t_9dc86fc86e1317 44-67
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/referral/vo/AppTradeReferralBindReqVO.java
+  s_e65651fa994451::t_c1ca084d1737eb 1-16
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/captain/CaptainApplyLogRespVO.java
+  s_e65651fa994451::t_3bf09348b59a71 1-21
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/brokerage/TradeCaptainApplyLogDO.java
+  s_e65651fa994451::t_50012bb48f41b4 1-37
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/referral/MemberRegisteredReferralListener.java
+  s_e65651fa994451::t_ba99c45dad1ad8 1-27
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/brokerage/vo/withdraw/BrokerageWithdrawRespVO.java
+  s_e65651fa994451::t_03b9226d9228cb 66-89
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/enums/referral/TradeMemberReferralStatusEnum.java
+  s_e65651fa994451::t_717244a0b26b40 1-33
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/referral/vo/TradeReferralPageReqVO.java
+  s_e65651fa994451::t_8b696255ef560b 1-37
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/vo/withdraw/AppBrokerageWithdrawRespVO.java
+  s_e65651fa994451::t_a224667d032f0e 27-44
+app/pages/referral/index.vue
+  s_e65651fa994451::t_3cbb36d45be716 1,3-90,92,94-155,157-374
+admin/src/api/mall/trade/brokerage/captain/index.ts
+  s_e65651fa994451::t_c1772a986b1879 1-36
+tools/v2/test_lane_f_growth.py
+  s_e65651fa994451::t_a31b42df0b4ddd 1-155
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/referral/vo/AppTradeReferralRecordRespVO.java
+  s_e65651fa994451::t_592712c0e0ef06 1-54
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/TradeCaptainAfterSaleRefundHandler.java
+  s_e65651fa994451::t_d89ce8e77d205f 1-125
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/mysql/brokerage/BrokerageWithdrawMapper.java
+  s_e65651fa994451::t_134238b69d52a8 27-35,42,44-50
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/AppBrokerageRecordController.java
+  s_e65651fa994451::t_15ba6a31090b4b 14
+  s_e65651fa994451::t_1b0a49e4f23deb 38-39,44-46,48
+sql/v2/v2_06_referral_captain.sql
+  s_e65651fa994451::t_b423793d5db2a2 1-149
+app/pages/commission/index.vue
+  s_e65651fa994451::t_aa0beab8f1cd46 1,6,10-27,35-36,42,46-68
+  s_56cfb300fabedc::t_6c36098ed6a68e 69
+admin/src/views/mall/trade/brokerage/withdraw/index.vue
+  s_e65651fa994451::t_00631b147a92ee 388-447
+  s_e65651fa994451::t_54d849319eb896 169,172-174,176,181-190,194,208,219-236,244
+  s_e65651fa994451::t_d2cdbe4afc8e7c 91-99,103-110
+  s_e65651fa994451::t_d6e36e94d7a0bb 313,321-330
+  s_e65651fa994451::t_e48261ccf076ea 261-285,291
+  s_e65651fa994451::t_5e6a982237b2e8 331
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/dal/dataobject/referral/TradeMemberReferralDO.java
+  s_e65651fa994451::t_1d30ea909584f1 1-82
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/admin/referral/vo/TradeReferralRespVO.java
+  s_e65651fa994451::t_320c2d65a5b6c6 1-2,4-77
+  s_e65651fa994451::t_20890f7354ee42 3
+server/yudao-module-mall/yudao-module-trade-api/src/main/java/cn/iocoder/yudao/module/trade/enums/ErrorCodeConstants.java
+  s_e65651fa994451::t_486468662787f4 146-147,152-155
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/referral/TradeReferralOrderHandler.java
+  s_e65651fa994451::t_34cbede68f9b59 1-33
+admin/src/api/mall/trade/referral/index.ts
+  s_e65651fa994451::t_b2a9fc905b4a6c 1-40
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/controller/app/brokerage/vo/captain/AppCaptainApplyReqVO.java
+  s_e65651fa994451::t_70f8584b982db3 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e1ab5ee8705bba7c9ead1210c67ee0637fc77c22",
+  "prompts": {},
+  "sessions": {
+    "s_56cfb300fabedc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0194b039-d769-4d69-8f78-2c7eb2b9a673",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    },
+    "s_a55e197cdd8086": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "46763222-e7b3-40a6-8f99-efb99a9f654a",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    },
+    "s_e65651fa994451": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b88511bf-af66-45a7-a976-adfe0810d9eb",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
