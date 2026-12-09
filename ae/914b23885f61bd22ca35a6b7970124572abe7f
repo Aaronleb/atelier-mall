@@ -1,0 +1,21 @@
+server/yudao-server/src/main/resources/application-prod-v2.example.yaml
+  s_5c4dd577b9a835::t_448c840a89ccb8 1-50
+docs/v2/wave3-external-cutover-and-uat-runbook.md
+  s_5c4dd577b9a835::t_50a0e6fec731c8 1-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae914b23885f61bd22ca35a6b7970124572abe7f",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
