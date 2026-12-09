@@ -112,24 +112,6 @@
               </view>
             </view>
           </view>
-          
-          <!-- 拒绝选项 -->
-          <view class="agreement-option">
-            <view class="radio ss-flex ss-col-center" @tap="onRefuse">
-              <radio
-                :checked="state.protocol === false"
-                color="#ff4d4f"
-                style="transform: scale(0.8)"
-                @tap.stop="onRefuse"
-              />
-              <view class="agreement-text ss-flex ss-col-center ss-m-l-8">
-                我拒绝遵守
-                <view class="tcp-text" @tap.stop="onProtocol('用户协议')"> 《用户协议》 </view>
-                <view class="agreement-text">与</view>
-                <view class="tcp-text" @tap.stop="onProtocol('隐私协议')"> 《隐私协议》 </view>
-              </view>
-            </view>
-          </view>
         </view>
       </view>
       <view class="safe-box" />
@@ -163,11 +145,6 @@
     state.protocol = true;
   }
   
-  // 拒绝协议
-  function onRefuse() {
-    state.protocol = false;
-  }
-
   // 查看协议
   function onProtocol(title) {
     closeAuthModal();
@@ -192,11 +169,7 @@
         currentProtocol.value = false;
       }, 1000);
       
-      if (state.protocol === false) {
-        sheep.$helper.toast('您已拒绝协议，无法继续登录');
-      } else {
-        sheep.$helper.toast('请选择是否同意协议');
-      }
+      sheep.$helper.toast('请选择是否同意协议');
       return;
     }
     const loginRes = await sheep.$platform.useProvider(provider).login();
@@ -248,19 +221,19 @@
     position: relative;
     justify-content: center;
     .register-btn {
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       font-size: 30rpx;
       font-weight: 500;
     }
     .register-title {
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       font-size: 30rpx;
       font-weight: 400;
       margin-right: 24rpx;
     }
     .or-title {
       margin: 0 16rpx;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       font-size: 30rpx;
       font-weight: 400;
     }
@@ -289,12 +262,12 @@
   }
 
   .agreement-text {
-    color: $dark-9;
+    color: var(--v2-text-muted, #786f66);
   }
   
   .agreement-title {
     font-size: 28rpx;
-    color: $dark-9;
+    color: var(--v2-text-muted, #786f66);
     text-align: left;
     width: 100%;
     padding-left: 60rpx;
