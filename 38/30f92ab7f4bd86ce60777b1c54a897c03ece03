@@ -1,0 +1,92 @@
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/point/MemberPointRecordService.java
+  s_063eee5c445e21::t_20dc288099bdc0 3,7-8,12-13,25,32,34,47-100
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/point/MemberPointBudgetController.java
+  s_063eee5c445e21::t_d2e2b55593062e 1-89
+sql/v2/v2_04_points_budget_reversal.sql
+  s_063eee5c445e21::t_b67e0a859ac011 1-159
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/point/MemberPointRewardRuleDO.java
+  s_063eee5c445e21::t_3e1320072c220c 1-79
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/point/MemberPointRewardRuleMapper.java
+  s_063eee5c445e21::t_f8385bc44208d4 1-37
+admin/src/views/member/point/components/ManualAdjustDialog.vue
+  s_063eee5c445e21::t_c3ba98ff26d8dc 1-151
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/point/MemberPointRecordServiceImpl.java
+  s_063eee5c445e21::t_cd13981eba072b 5-6,10-11,14-15,17,23,29-30,34,49-57,61-63,116,121-436
+  s_063eee5c445e21::t_f24068bf7b4512 437
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/point/MemberPointDeficitLogDO.java
+  s_063eee5c445e21::t_758c5b23a976f3 1-82
+admin/src/views/member/point/budget/index.vue
+  s_063eee5c445e21::t_2643a7df0d8a01 1-263
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/point/MemberPointRewardRuleServiceImpl.java
+  s_063eee5c445e21::t_6f7893ecaaffab 1-165
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/aftersale/handler/TradePointAfterSaleRefundHandler.java
+  s_063eee5c445e21::t_8c76d05399fdd8 1-133
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/point/MemberPointRewardRuleController.java
+  s_063eee5c445e21::t_62cf85e0824672 1-99
+admin/src/views/member/point/components/ReconcileDialog.vue
+  s_063eee5c445e21::t_d2f91e5c4bef3d 1-85
+admin/src/views/member/point/record/index.vue
+  s_063eee5c445e21::t_7a48eade700740 55-65
+  s_063eee5c445e21::t_f90bbf6400e8fb 111-112,119-120,124-125
+  s_063eee5c445e21::t_89bf80d79232fd 126
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/point/vo/MemberPointBudgetSaveReqVO.java
+  s_063eee5c445e21::t_a19abf3e68b0a6 1-58
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/point/MemberPointBudgetServiceImpl.java
+  s_063eee5c445e21::t_7846b62e961739 1-204
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/point/vo/MemberPointManualAdjustReqVO.java
+  s_063eee5c445e21::t_0ca5d8a702ade5 1-25
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/point/MemberPointManualAdjustLogMapper.java
+  s_063eee5c445e21::t_45c93290ba4790 1-24
+admin/src/api/member/point/v2.ts
+  s_063eee5c445e21::t_c994f1ddf30d50 1-126
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/point/MemberPointDeficitLogMapper.java
+  s_063eee5c445e21::t_f40bb73dd3fff3 1-37
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/point/MemberPointRewardRuleService.java
+  s_063eee5c445e21::t_2809d89354c34b 1-41
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/price/calculator/TradePointUsePriceCalculator.java
+  s_063eee5c445e21::t_c03e74abd7e4cf 10,17,21,23,28-35,44-48,53-54,62,64-65,67,71-74,76,80-99,111,123-127,130-137,139-164,170-185
+  s_063eee5c445e21::t_39a9a7e3742f3d 186-187
+tools/v2/test_lane_d_points.py
+  s_063eee5c445e21::t_d8313fe4619c5a 1-211
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/point/MemberPointBudgetDO.java
+  s_063eee5c445e21::t_de5eaca331cf77 1-102
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/order/handler/TradeMemberPointOrderHandler.java
+  s_063eee5c445e21::t_68d830312302fb 4,7-8,11,16-17,22,24,27-30,34,41-44,49-62,65-66,71-72,81,87,89,91-92,95-96,98-103,105-110,115-123,126,128,132,134
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/point/MemberPointManualAdjustLogDO.java
+  s_063eee5c445e21::t_361e3f735981f2 1-82
+app/pages/user/wallet/score.vue
+  s_063eee5c445e21::t_4dd38cdabae9b4 1,3-35,38-106,110-145,150-219,221-224,226-234,242-243,246-249,251-253,255-263,266-300,302-319,322-332,336-342,344-369,371-396,398-402,405-410,412-416,418-421,424-428,430-435,437-439,441-444,446-449,451-454,456-461,463-467,469-472,474
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/point/MemberPointRecordMapper.java
+  s_063eee5c445e21::t_e1cae77f46ab97 10-11,13-14,45-74
+  s_063eee5c445e21::t_70dd330bcaee30 75
+admin/src/views/member/point/reward-rule/index.vue
+  s_063eee5c445e21::t_db1169de64c821 1-188
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/point/MemberPointBudgetService.java
+  s_063eee5c445e21::t_b0212bfbf8818d 1-39
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/point/MemberPointRecordDO.java
+  s_063eee5c445e21::t_e99967473d51ef 69-73
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/api/point/MemberPointApiImpl.java
+  s_063eee5c445e21::t_3338e530e780b6 49-70
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/point/MemberPointBudgetMapper.java
+  s_063eee5c445e21::t_d733e51d7197d0 1-39
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/point/vo/MemberPointRewardRuleSaveReqVO.java
+  s_063eee5c445e21::t_f2474aac2565da 1-50
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/point/MemberPointManageController.java
+  s_063eee5c445e21::t_5270f24d22a1b9 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3830f92ab7f4bd86ce60777b1c54a897c03ece03",
+  "prompts": {},
+  "sessions": {
+    "s_063eee5c445e21": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8ee879fd-b282-4cfb-b2b5-7adbe4dc3487",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
