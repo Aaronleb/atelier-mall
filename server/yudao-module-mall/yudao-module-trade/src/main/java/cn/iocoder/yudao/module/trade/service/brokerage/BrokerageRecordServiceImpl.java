@@ -2,11 +2,13 @@ package cn.iocoder.yudao.module.trade.service.brokerage;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.collection.ListUtil;
+import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.*;
 import cn.hutool.extra.spring.SpringUtil;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.number.MoneyUtils;
 import cn.iocoder.yudao.framework.mybatis.core.util.MyBatisUtils;
+import cn.iocoder.yudao.module.member.service.ruleconfig.MallRuleConfigService;
 import cn.iocoder.yudao.module.product.api.sku.ProductSkuApi;
 import cn.iocoder.yudao.module.product.api.sku.dto.ProductSkuRespDTO;
 import cn.iocoder.yudao.module.product.api.spu.ProductSpuApi;
@@ -56,6 +58,10 @@ public class BrokerageRecordServiceImpl implements BrokerageRecordService {
     private TradeConfigService tradeConfigService;
     @Resource
     private BrokerageUserService brokerageUserService;
+    @Resource
+    private TradeCaptainApplyService tradeCaptainApplyService;
+    @Resource
+    private MallRuleConfigService mallRuleConfigService;
 
     @Resource
     private ProductSpuApi productSpuApi;
@@ -76,34 +82,45 @@ public class BrokerageRecordServiceImpl implements BrokerageRecordService {
     @Transactional(rollbackFor = Exception.class)
     public void addBrokerage(Long userId, Long brokerageUserId, BrokerageRecordBizTypeEnum bizType,
                              List<BrokerageAddReqBO> list) {
-        TradeConfigDO memberConfig = tradeConfigService.getTradeConfig();
-        // 0 未启用分销功能
-        if (memberConfig == null || !BooleanUtil.isTrue(memberConfig.getBrokerageEnabled())) {
-            log.error("[addBrokerage][增加佣金失败：brokerageEnabled 未配置，userId({}) brokerageUserId({}) bizType({}) list({})",
-                    userId, brokerageUserId, bizType, list);
+        // V2 严格单层团长计佣：仅当推广人为审核通过且未停用的 APPROVED 团长时才计佣
+        if (!tradeCaptainApplyService.isApprovedCaptain(brokerageUserId)) {
             return;
         }
+        TradeConfigDO memberConfig = tradeConfigService.getTradeConfig();
+        Map<String, Object> captainPolicy = Collections.emptyMap();
+        try {
+            Map<String, Object> policy = mallRuleConfigService.getRuleMap(TradeCaptainApplyServiceImpl.CAPTAIN_POLICY_KEY);
+            if (policy != null) {
+                captainPolicy = policy;
+            }
+        } catch (Exception ignored) {
+        }
 
-        // 1.1 获得一级推广人
+        // 1.1 获得一级团长用户（若不存在则确保记录存在）
         BrokerageUserDO firstUser = brokerageUserService.getBrokerageUser(brokerageUserId);
         if (firstUser == null || !BooleanUtil.isTrue(firstUser.getBrokerageEnabled())) {
             return;
         }
-        // 1.2 计算一级分佣
-        addBrokerage(firstUser, list, memberConfig.getBrokerageFrozenDays(), memberConfig.getBrokerageFirstPercent(),
-                bizType, 1);
+        // 1.2 计算比例优先读取 oq015.captain.commission_policy，回退至 trade_config.brokerage_first_percent
+        Integer commissionPercent = Convert.toInt(captainPolicy.get("commissionRatePercent"),
+                memberConfig != null ? memberConfig.getBrokerageFirstPercent() : 10);
+        Integer frozenDays = memberConfig != null && memberConfig.getBrokerageFrozenDays() != null
+                ? memberConfig.getBrokerageFrozenDays() : 0;
 
-        // 2.1 获得二级推广员
-        if (firstUser.getBindUserId() == null) {
+        // 1.3 幂等过滤：已生成过正向佣金记录的 bizId 不重复计佣
+        List<BrokerageAddReqBO> pendingList = new ArrayList<>();
+        for (BrokerageAddReqBO item : list) {
+            List<BrokerageRecordDO> exists = brokerageRecordMapper.selectListByBizTypeAndBizId(bizType.getType(), item.getBizId());
+            if (CollUtil.isEmpty(exists)) {
+                pendingList.add(item);
+            }
+        }
+        if (CollUtil.isEmpty(pendingList)) {
             return;
         }
-        BrokerageUserDO secondUser = brokerageUserService.getBrokerageUser(firstUser.getBindUserId());
-        if (secondUser == null || !BooleanUtil.isTrue(secondUser.getBrokerageEnabled())) {
-            return;
-        }
-        // 2.2 计算二级分佣
-        addBrokerage(secondUser, list, memberConfig.getBrokerageFrozenDays(), memberConfig.getBrokerageSecondPercent(),
-                bizType, 2);
+
+        // 1.4 仅计算单层（一级）团长佣金，彻底去除二级分销计佣（FR-080 / FR-081）
+        addBrokerage(firstUser, pendingList, frozenDays, commissionPercent, bizType, 1);
     }
 
     @Override

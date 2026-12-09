@@ -1,14 +1,18 @@
 package cn.iocoder.yudao.module.trade.service.brokerage;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.convert.Convert;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.ObjectUtil;
+import cn.hutool.core.util.StrUtil;
 import cn.iocoder.yudao.framework.common.enums.UserTypeEnum;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.json.JsonUtils;
 import cn.iocoder.yudao.framework.common.util.number.MoneyUtils;
 import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.framework.common.util.object.ObjectUtils;
+import cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils;
+import cn.iocoder.yudao.module.member.service.ruleconfig.MallRuleConfigService;
 import cn.iocoder.yudao.module.pay.api.transfer.PayTransferApi;
 import cn.iocoder.yudao.module.pay.api.transfer.dto.PayTransferCreateReqDTO;
 import cn.iocoder.yudao.module.pay.api.transfer.dto.PayTransferCreateRespDTO;
@@ -65,6 +69,10 @@ public class BrokerageWithdrawServiceImpl implements BrokerageWithdrawService {
     private BrokerageRecordService brokerageRecordService;
     @Resource
     private TradeConfigService tradeConfigService;
+    @Resource
+    private TradeCaptainApplyService tradeCaptainApplyService;
+    @Resource
+    private MallRuleConfigService mallRuleConfigService;
 
     @Resource
     private PayTransferApi payTransferApi;
@@ -96,14 +104,19 @@ public class BrokerageWithdrawServiceImpl implements BrokerageWithdrawService {
             throw exception(BROKERAGE_WITHDRAW_STATUS_NOT_AUDITING);
         }
 
-        // 2. 更新状态
+        // 2. 更新状态并记录审核操作人
+        String auditor = SecurityFrameworkUtils.getLoginUserId() != null
+                ? String.valueOf(SecurityFrameworkUtils.getLoginUserId()) : "admin";
         int updateCount = brokerageWithdrawMapper.updateByIdAndStatus(id, withdraw.getStatus(),
-                new BrokerageWithdrawDO().setStatus(status.getStatus()).setAuditReason(auditReason).setAuditTime(LocalDateTime.now()));
+                new BrokerageWithdrawDO().setStatus(status.getStatus())
+                        .setAuditReason(auditReason)
+                        .setAuditor(auditor)
+                        .setAuditTime(LocalDateTime.now()));
         if (updateCount == 0) {
             throw exception(BROKERAGE_WITHDRAW_STATUS_NOT_AUDITING);
         }
 
-        // 3.1 审批通过的后续处理
+        // 3.1 审批通过的后续处理：V2 明确区分“审核通过/待结算(AUDIT_SUCCESS)”与“结算成功(WITHDRAW_SUCCESS)”
         if (BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.equals(status)) {
             auditBrokerageWithdrawSuccess(withdraw);
             // 3.2 审批不通过的后续处理
@@ -116,15 +129,16 @@ public class BrokerageWithdrawServiceImpl implements BrokerageWithdrawService {
     }
 
     private void auditBrokerageWithdrawSuccess(BrokerageWithdrawDO withdraw) {
-        // 情况一：通过 API 转账
+        // 情况一：通过 API 转账，发起第三方转账单（仍停留在 AUDIT_SUCCESS / APPROVED_WAIT_SETTLE，待真实回调才变 SETTLE_SUCCESS）
         if (BrokerageWithdrawTypeEnum.isApi(withdraw.getType())) {
             createPayTransfer(withdraw);
             return;
         }
 
-        // 情况二：非 API 转账（手动打款）
-        brokerageWithdrawMapper.updateByIdAndStatus(withdraw.getId(), BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus(),
-                new BrokerageWithdrawDO().setStatus(BrokerageWithdrawStatusEnum.WITHDRAW_SUCCESS.getStatus()));
+        // 情况二：非 API 转账（银行卡/微信/支付宝人工结算），严禁以“审核通过”冒充“已到账”！
+        // 保持 AUDIT_SUCCESS(APPROVED_WAIT_SETTLE) 状态，必须由具备 trade:brokerage-withdraw:settle 权限的人员
+        // 提交真实打款回执单号后，才流转至 WITHDRAW_SUCCESS(SETTLE_SUCCESS)（PRD FR-082）。
+        log.info("[auditBrokerageWithdrawSuccess][提现单({})已审核通过，等待独立财务结算打款回执]", withdraw.getId());
     }
 
     private void createPayTransfer(BrokerageWithdrawDO withdraw) {
@@ -183,21 +197,32 @@ public class BrokerageWithdrawServiceImpl implements BrokerageWithdrawService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Long createBrokerageWithdraw(Long userId, AppBrokerageWithdrawCreateReqVO createReqVO) {
-        // 1.1 校验提现金额
+        // 0. V2 身份隔离校验：仅 APPROVED 且未停用的团长可申请提现
+        tradeCaptainApplyService.validateApprovedCaptain(userId);
+        // 0.1 V2 防重复提交：存在待审核(AUDITING)或审核通过待结算(AUDIT_SUCCESS)的提现申请时禁止重复提交
+        Long inProgressCount = brokerageWithdrawMapper.selectCountByUserIdAndStatusIn(userId,
+                List.of(BrokerageWithdrawStatusEnum.AUDITING.getStatus(), BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus()));
+        if (inProgressCount != null && inProgressCount > 0) {
+            throw exception(CAPTAIN_WITHDRAW_DUPLICATE);
+        }
+
+        // 1.1 校验提现金额（结合 oq015.captain.commission_policy 最低/最高提现门槛）
         TradeConfigDO tradeConfig = validateWithdrawPrice(createReqVO.getPrice());
         // 1.2 校验提现参数
         createReqVO.validate(validator);
 
         // 2.1 计算手续费
-        Integer feePrice = calculateFeePrice(createReqVO.getPrice(), tradeConfig.getBrokerageWithdrawFeePercent());
+        Integer feePrice = calculateFeePrice(createReqVO.getPrice(),
+                tradeConfig != null ? tradeConfig.getBrokerageWithdrawFeePercent() : 0);
         // 2.2 创建佣金提现记录，状态为审核中
         BrokerageWithdrawDO withdraw = BeanUtils.toBean(createReqVO, BrokerageWithdrawDO.class)
                 .setUserId(userId).setFeePrice(feePrice)
-                .setStatus(BrokerageWithdrawStatusEnum.AUDITING.getStatus());
+                .setStatus(BrokerageWithdrawStatusEnum.AUDITING.getStatus())
+                .setBalanceRestored(false);
         brokerageWithdrawMapper.insert(withdraw);
 
         // 3. 创建用户佣金记录
-        // 注意，佣金是否充足，reduceBrokerage 已经进行校验
+        // 注意，佣金是否充足，reduceBrokerage 已经进行原子校验（超额将抛 BROKERAGE_WITHDRAW_USER_BALANCE_NOT_ENOUGH）
         brokerageRecordService.reduceBrokerage(userId, BrokerageRecordBizTypeEnum.WITHDRAW, String.valueOf(withdraw.getId()),
                 createReqVO.getPrice(), BrokerageRecordBizTypeEnum.WITHDRAW.getTitle());
         return withdraw.getId();
@@ -226,10 +251,84 @@ public class BrokerageWithdrawServiceImpl implements BrokerageWithdrawService {
      */
     private TradeConfigDO validateWithdrawPrice(Integer withdrawPrice) {
         TradeConfigDO tradeConfig = tradeConfigService.getTradeConfig();
-        if (tradeConfig.getBrokerageWithdrawMinPrice() != null && withdrawPrice < tradeConfig.getBrokerageWithdrawMinPrice()) {
-            throw exception(BROKERAGE_WITHDRAW_MIN_PRICE, MoneyUtils.fenToYuanStr(tradeConfig.getBrokerageWithdrawMinPrice()));
+        Integer minPrice = tradeConfig != null ? tradeConfig.getBrokerageWithdrawMinPrice() : null;
+        Integer maxPrice = null;
+        try {
+            Map<String, Object> policy = mallRuleConfigService.getRuleMap(TradeCaptainApplyServiceImpl.CAPTAIN_POLICY_KEY);
+            if (policy != null) {
+                Integer policyMin = Convert.toInt(policy.get("minWithdrawCent"), null);
+                if (policyMin != null && (minPrice == null || policyMin > minPrice)) {
+                    minPrice = policyMin;
+                }
+                maxPrice = Convert.toInt(policy.get("maxWithdrawCent"), null);
+            }
+        } catch (Exception ignored) {
+        }
+        if (minPrice != null && withdrawPrice < minPrice) {
+            throw exception(BROKERAGE_WITHDRAW_MIN_PRICE, MoneyUtils.fenToYuanStr(minPrice));
+        }
+        if (maxPrice != null && maxPrice > 0 && withdrawPrice > maxPrice) {
+            throw exception(CAPTAIN_WITHDRAW_EXCEED_MAX_PRICE, MoneyUtils.fenToYuanStr(maxPrice));
         }
         return tradeConfig;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void settleBrokerageWithdrawSuccess(Long id, String settleBatchNo, String settleReceiptNo, String settler) {
+        BrokerageWithdrawDO withdraw = validateBrokerageWithdrawExists(id);
+        if (!BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus().equals(withdraw.getStatus())) {
+            throw exception(CAPTAIN_WITHDRAW_STATUS_NOT_WAIT_SETTLE);
+        }
+        if (StrUtil.isBlank(settleReceiptNo)) {
+            throw exception(CAPTAIN_WITHDRAW_RECEIPT_REQUIRED);
+        }
+        LocalDateTime now = LocalDateTime.now();
+        int updated = brokerageWithdrawMapper.updateByIdAndStatus(id, BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus(),
+                new BrokerageWithdrawDO()
+                        .setStatus(BrokerageWithdrawStatusEnum.WITHDRAW_SUCCESS.getStatus())
+                        .setSettleBatchNo(StrUtil.blankToDefault(settleBatchNo, ""))
+                        .setSettleReceiptNo(settleReceiptNo.trim())
+                        .setSettler(StrUtil.blankToDefault(settler, "finance"))
+                        .setSettleTime(now)
+                        .setTransferTime(now)
+                        .setSettleFailReason("")
+                        .setTransferErrorMsg(""));
+        if (updated == 0) {
+            throw exception(CAPTAIN_WITHDRAW_STATUS_NOT_WAIT_SETTLE);
+        }
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void settleBrokerageWithdrawFail(Long id, String settleBatchNo, String failReason, Boolean restoreBalance, String settler) {
+        BrokerageWithdrawDO withdraw = validateBrokerageWithdrawExists(id);
+        if (!BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus().equals(withdraw.getStatus())) {
+            throw exception(CAPTAIN_WITHDRAW_STATUS_NOT_WAIT_SETTLE);
+        }
+        boolean shouldRestore = !Boolean.FALSE.equals(restoreBalance);
+        String reason = StrUtil.blankToDefault(failReason, "第三方打款结算失败");
+        int updated = brokerageWithdrawMapper.updateByIdAndStatus(id, BrokerageWithdrawStatusEnum.AUDIT_SUCCESS.getStatus(),
+                new BrokerageWithdrawDO()
+                        .setStatus(BrokerageWithdrawStatusEnum.WITHDRAW_FAIL.getStatus())
+                        .setSettleBatchNo(StrUtil.blankToDefault(settleBatchNo, ""))
+                        .setSettler(StrUtil.blankToDefault(settler, "finance"))
+                        .setSettleTime(LocalDateTime.now())
+                        .setSettleFailReason(reason)
+                        .setTransferErrorMsg(reason)
+                        .setBalanceRestored(shouldRestore));
+        if (updated == 0) {
+            throw exception(CAPTAIN_WITHDRAW_STATUS_NOT_WAIT_SETTLE);
+        }
+        if (shouldRestore) {
+            brokerageRecordService.addBrokerage(withdraw.getUserId(), BrokerageRecordBizTypeEnum.WITHDRAW_REJECT,
+                    "settle_fail:" + withdraw.getId(), withdraw.getPrice(), "提现结算失败退回余额：" + reason);
+        }
+    }
+
+    @Override
+    public List<BrokerageWithdrawDO> getBrokerageWithdrawExportList(BrokerageWithdrawPageReqVO pageReqVO) {
+        return brokerageWithdrawMapper.selectListForExport(pageReqVO);
     }
 
     @Override

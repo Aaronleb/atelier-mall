@@ -16,13 +16,13 @@
           mode="aspectFill"
         />
       </view>
-      <view class="notice-title"> 抱歉！您没有分销权限 </view>
-      <view class="notice-detail"> 该功能暂不可用 </view>
+      <view class="notice-title"> 尚未通过团长审核 </view>
+      <view class="notice-detail"> 仅审核通过的团长可使用专属推广与佣金提现 </view>
       <button
         class="ss-reset-button notice-btn ui-Shadow-Main ui-BG-Main-Gradient"
-        @tap="sheep.$router.back()"
+        @tap="sheep.$router.go('/pages/commission/apply')"
       >
-        知道了
+        去申请成为团长
       </button>
       <button class="ss-reset-button back-btn" @tap="sheep.$router.back()"> 返回 </button>
     </view>

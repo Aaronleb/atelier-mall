@@ -143,9 +143,15 @@ public interface ErrorCodeConstants {
     ErrorCode REFERRAL_SELF_NOT_ALLOWED = new ErrorCode(1_011_025_001, "不能使用自己的推荐入口建立推荐关系");
     ErrorCode REFERRAL_TARGET_NOT_NEW_USER = new ErrorCode(1_011_025_002, "该用户不符合新客户定义，无法建立首购推荐关系");
     ErrorCode REFERRAL_ALREADY_BOUND = new ErrorCode(1_011_025_003, "该会员已存在有效推荐关系");
+    ErrorCode REFERRAL_NOT_EXISTS = new ErrorCode(1_011_025_004, "推荐关系记录不存在");
+    ErrorCode REFERRAL_ENTRY_CODE_INVALID = new ErrorCode(1_011_025_005, "推荐入口码无效");
     ErrorCode CAPTAIN_APPLY_DUPLICATE = new ErrorCode(1_011_025_010, "已有待审核或已通过的团长申请，请勿重复提交");
     ErrorCode CAPTAIN_NOT_APPROVED = new ErrorCode(1_011_025_011, "当前账号尚未通过团长审核，无权访问团长专属功能");
     ErrorCode CAPTAIN_AUDIT_CONFLICT = new ErrorCode(1_011_025_012, "该团长申请已被其他人员处理，请刷新查看");
     ErrorCode CAPTAIN_WITHDRAW_DUPLICATE = new ErrorCode(1_011_025_013, "存在处理中的提现申请，请勿重复提交");
+    ErrorCode CAPTAIN_APPLY_NOT_EXISTS = new ErrorCode(1_011_025_014, "团长申请记录不存在");
+    ErrorCode CAPTAIN_WITHDRAW_STATUS_NOT_WAIT_SETTLE = new ErrorCode(1_011_025_015, "提现单状态不是【审核通过/待结算】，无法执行结算操作");
+    ErrorCode CAPTAIN_WITHDRAW_RECEIPT_REQUIRED = new ErrorCode(1_011_025_016, "结算成功必须提供真实打款回执单号");
+    ErrorCode CAPTAIN_WITHDRAW_EXCEED_MAX_PRICE = new ErrorCode(1_011_025_017, "单笔提现金额不能超过 {} 元");
 
 }

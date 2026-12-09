@@ -24,6 +24,24 @@ public class AppBrokerageWithdrawRespVO {
     @Schema(description = "提现状态名", requiredMode = Schema.RequiredMode.REQUIRED, example = "审核中")
     private String statusName;
 
+    @Schema(description = "规范状态码：AUDITING / APPROVED_WAIT_SETTLE / SETTLE_SUCCESS / REJECTED / SETTLE_FAILED")
+    private String statusCode;
+
+    @Schema(description = "审核驳回原因")
+    private String auditReason;
+
+    @Schema(description = "结算批次号")
+    private String settleBatchNo;
+
+    @Schema(description = "打款回执单号")
+    private String settleReceiptNo;
+
+    @Schema(description = "结算失败原因")
+    private String settleFailReason;
+
+    @Schema(description = "结算失败余额是否已恢复")
+    private Boolean balanceRestored;
+
     @Schema(description = "提现金额，单位：分", requiredMode = Schema.RequiredMode.REQUIRED, example = "1000")
     private Integer price;
 

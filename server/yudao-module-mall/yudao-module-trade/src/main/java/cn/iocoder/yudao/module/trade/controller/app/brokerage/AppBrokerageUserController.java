@@ -15,6 +15,7 @@ import cn.iocoder.yudao.module.trade.enums.brokerage.BrokerageWithdrawStatusEnum
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageRecordService;
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageUserService;
 import cn.iocoder.yudao.module.trade.service.brokerage.BrokerageWithdrawService;
+import cn.iocoder.yudao.module.trade.service.brokerage.TradeCaptainApplyService;
 import cn.iocoder.yudao.module.trade.service.brokerage.bo.BrokerageWithdrawSummaryRespBO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -51,31 +52,38 @@ public class AppBrokerageUserController {
     @Resource
     private BrokerageWithdrawService brokerageWithdrawService;
     @Resource
+    private TradeCaptainApplyService tradeCaptainApplyService;
+    @Resource
     private MemberUserApi memberUserApi;
 
     @GetMapping("/get")
     @Operation(summary = "获得个人分销信息")
     public CommonResult<AppBrokerageUserRespVO> getBrokerageUser() {
-        Optional<BrokerageUserDO> user = Optional.ofNullable(brokerageUserService.getOrCreateBrokerageUser(getLoginUserId()));
-        // 返回数据
+        Long userId = getLoginUserId();
+        boolean approvedCaptain = tradeCaptainApplyService.isApprovedCaptain(userId);
+        Optional<BrokerageUserDO> user = Optional.ofNullable(brokerageUserService.getBrokerageUser(userId));
+        // V2 身份隔离：仅审核通过且未停用的 APPROVED 团长才返回 brokerageEnabled = true
         AppBrokerageUserRespVO respVO = new AppBrokerageUserRespVO()
-                .setBrokerageEnabled(user.map(BrokerageUserDO::getBrokerageEnabled).orElse(false))
-                .setBrokeragePrice(user.map(BrokerageUserDO::getBrokeragePrice).orElse(0))
-                .setFrozenPrice(user.map(BrokerageUserDO::getFrozenPrice).orElse(0));
+                .setBrokerageEnabled(approvedCaptain)
+                .setBrokeragePrice(approvedCaptain ? user.map(BrokerageUserDO::getBrokeragePrice).orElse(0) : 0)
+                .setFrozenPrice(approvedCaptain ? user.map(BrokerageUserDO::getFrozenPrice).orElse(0) : 0);
         return success(respVO);
     }
 
     @PutMapping("/bind")
     @Operation(summary = "绑定推广员")
     public CommonResult<Boolean> bindBrokerageUser(@Valid @RequestBody AppBrokerageUserBindReqVO reqVO) {
+        // V2 双轨隔离：仅允许绑定已通过审核的团长作为推广员
+        tradeCaptainApplyService.validateApprovedCaptain(reqVO.getBindUserId());
         return success(brokerageUserService.bindBrokerageUser(getLoginUserId(), reqVO.getBindUserId()));
     }
 
     @GetMapping("/get-summary")
     @Operation(summary = "获得个人分销统计")
     public CommonResult<AppBrokerageUserMySummaryRespVO> getBrokerageUserSummary() {
-        // 查询当前登录用户信息
+        // V2 身份隔离：非 APPROVED 团长直接抛 CAPTAIN_NOT_APPROVED
         Long userId = getLoginUserId();
+        tradeCaptainApplyService.validateApprovedCaptain(userId);
         BrokerageUserDO brokerageUser = brokerageUserService.getBrokerageUser(userId);
         // 统计用户昨日的佣金
         LocalDateTime yesterday = LocalDateTime.now().minusDays(1);
@@ -87,10 +95,9 @@ public class AppBrokerageUserController {
         Integer withdrawPrice = brokerageWithdrawService.getWithdrawSummaryListByUserId(Collections.singleton(userId),
                         asList(BrokerageWithdrawStatusEnum.AUDIT_SUCCESS, BrokerageWithdrawStatusEnum.WITHDRAW_SUCCESS)).stream()
                 .findFirst().map(BrokerageWithdrawSummaryRespBO::getPrice).orElse(0);
-        // 统计分销用户数量（一级）
+        // 统计单层直推用户数量（V2 去除多级团队，二级数量恒为 0）
         Long firstBrokerageUserCount = brokerageUserService.getBrokerageUserCountByBindUserId(userId, 1);
-        // 统计分销用户数量（二级）
-        Long secondBrokerageUserCount = brokerageUserService.getBrokerageUserCountByBindUserId(userId, 2);
+        Long secondBrokerageUserCount = 0L;
 
         // 拼接返回
         return success(BrokerageUserConvert.INSTANCE.convert(yesterdayPrice, withdrawPrice, firstBrokerageUserCount, secondBrokerageUserCount, brokerageUser));
@@ -120,7 +127,11 @@ public class AppBrokerageUserController {
     @Operation(summary = "获得下级分销统计分页")
     public CommonResult<PageResult<AppBrokerageUserChildSummaryRespVO>> getBrokerageUserChildSummaryPage(
             AppBrokerageUserChildSummaryPageReqVO pageReqVO) {
-        PageResult<AppBrokerageUserChildSummaryRespVO> pageResult = brokerageUserService.getBrokerageUserChildSummaryPage(pageReqVO, getLoginUserId());
+        Long userId = getLoginUserId();
+        tradeCaptainApplyService.validateApprovedCaptain(userId);
+        // V2 强制仅限单层直推，不支持二级团队
+        pageReqVO.setLevel(1);
+        PageResult<AppBrokerageUserChildSummaryRespVO> pageResult = brokerageUserService.getBrokerageUserChildSummaryPage(pageReqVO, userId);
         return success(pageResult);
     }
 

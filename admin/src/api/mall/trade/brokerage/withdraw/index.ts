@@ -41,3 +41,27 @@ export const approveBrokerageWithdraw = async (id: number) => {
 export const rejectBrokerageWithdraw = async (data: BrokerageWithdrawVO) => {
   return await request.put({ url: `/trade/brokerage-withdraw/reject`, data })
 }
+
+// 财务结算 - 确认打款成功（与审核权限分离，必须提供真实打款回执单号）
+export const settleWithdrawSuccess = async (data: {
+  id: number
+  settleBatchNo?: string
+  settleReceiptNo: string
+}) => {
+  return await request.put({ url: `/trade/brokerage-withdraw/settle-success`, data })
+}
+
+// 财务结算 - 记录结算失败并按规则恢复余额
+export const settleWithdrawFail = async (data: {
+  id: number
+  settleBatchNo?: string
+  failReason: string
+  restoreBalance?: boolean
+}) => {
+  return await request.put({ url: `/trade/brokerage-withdraw/settle-fail`, data })
+}
+
+// 财务对账 - 导出提现结算记录
+export const exportBrokerageWithdraw = async (params: any) => {
+  return await request.download({ url: `/trade/brokerage-withdraw/export-excel`, params })
+}

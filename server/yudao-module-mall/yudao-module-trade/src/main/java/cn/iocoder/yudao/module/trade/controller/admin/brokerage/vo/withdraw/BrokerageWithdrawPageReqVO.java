@@ -40,6 +40,9 @@ public class BrokerageWithdrawPageReqVO extends PageParam {
     @InEnum(value = BrokerageWithdrawStatusEnum.class, message = "状态必须是 {value}")
     private Integer status;
 
+    @Schema(description = "财务结算批次号")
+    private String settleBatchNo;
+
     @Schema(description = "创建时间")
     @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)
     private LocalDateTime[] createTime;
