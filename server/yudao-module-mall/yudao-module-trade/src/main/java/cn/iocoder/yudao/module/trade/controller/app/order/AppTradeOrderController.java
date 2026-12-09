@@ -87,6 +87,18 @@ public class AppTradeOrderController {
         return success(true);
     }
 
+    @GetMapping("/pay-status-poll")
+    @Operation(summary = "轮询查询订单支付结果状态（未达终态返回 PENDING_CONFIRM，引导前端轮询而非重复支付）")
+    @Parameters({
+            @Parameter(name = "orderId", description = "交易订单编号"),
+            @Parameter(name = "payOrderId", description = "支付订单编号")
+    })
+    public CommonResult<AppTradeOrderPayStatusPollRespVO> pollOrderPayStatus(
+            @RequestParam(value = "orderId", required = false) Long orderId,
+            @RequestParam(value = "payOrderId", required = false) Long payOrderId) {
+        return success(tradeOrderUpdateService.pollOrderPayStatus(getLoginUserId(), orderId, payOrderId));
+    }
+
     @GetMapping("/get-detail")
     @Operation(summary = "获得交易订单")
     @Parameters({

@@ -24,6 +24,17 @@ public interface TradeOrderItemMapper extends BaseMapperX<TradeOrderItemDO> {
                 new LambdaUpdateWrapper<>(new TradeOrderItemDO().setId(id).setAfterSaleStatus(oldAfterSaleStatus)));
     }
 
+    /**
+     * 仅在订单项当前未处于【售后进行中(APPLY)】时转为新状态，用于支持同一订单项多次部分退款且防并发重复申请
+     */
+    default int updateAfterSaleStatusWhenNotApplying(Long id, Integer newAfterSaleStatus, Long afterSaleId) {
+        return update(new TradeOrderItemDO().setAfterSaleStatus(newAfterSaleStatus).setAfterSaleId(afterSaleId),
+                new LambdaUpdateWrapper<TradeOrderItemDO>()
+                        .eq(TradeOrderItemDO::getId, id)
+                        .ne(TradeOrderItemDO::getAfterSaleStatus,
+                                cn.iocoder.yudao.module.trade.enums.order.TradeOrderItemAfterSaleStatusEnum.APPLY.getStatus()));
+    }
+
     default List<TradeOrderItemDO> selectListByOrderId(Long orderId) {
         return selectList(TradeOrderItemDO::getOrderId, orderId);
     }

@@ -33,6 +33,15 @@ public class AppProductSpuPageReqVO extends PageParam {
     @Schema(description = "关键字", example = "好看")
     private String keyword;
 
+    @Schema(description = "酒类风味筛选", example = "果香")
+    private String flavor;
+
+    @Schema(description = "酒类产区筛选", example = "波尔多")
+    private String origin;
+
+    @Schema(description = "是否仅看有货（过滤售罄）", example = "false")
+    private Boolean onlyInStock;
+
     @Schema(description = "排序字段", example = "price") // 参见 AppProductSpuPageReqVO.SORT_FIELD_XXX 常量
     private String sortField;
 

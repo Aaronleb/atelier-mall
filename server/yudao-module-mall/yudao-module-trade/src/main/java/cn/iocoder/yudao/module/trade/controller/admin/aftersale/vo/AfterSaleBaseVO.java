@@ -99,6 +99,12 @@ public class AfterSaleBaseVO {
     @DateTimeFormat(pattern = FORMAT_YEAR_MONTH_DAY_HOUR_MINUTE_SECOND)
     private LocalDateTime refundTime;
 
+    @Schema(description = "退款失败原因", example = "商户可用余额不足")
+    private String refundFailReason;
+
+    @Schema(description = "退款重试次数", example = "1")
+    private Integer refundRetryCount;
+
     @Schema(description = "退货物流公司编号", example = "10")
     private Long logisticsId;
 

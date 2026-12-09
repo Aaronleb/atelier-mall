@@ -161,6 +161,54 @@ public class CartServiceImpl implements CartService {
         return cartMapper.selectListByUserId(userId, ids);
     }
 
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public AppCartMergeRespVO mergeCart(Long userId, AppCartMergeReqVO mergeReqVO) {
+        AppCartMergeRespVO respVO = new AppCartMergeRespVO().setMergedCount(0);
+        if (mergeReqVO == null || CollUtil.isEmpty(mergeReqVO.getItems())) {
+            return respVO;
+        }
+        // 按 skuId 聚合同规格数量，避免重复提交同一 SKU
+        Map<Long, Integer> aggregated = new LinkedHashMap<>();
+        for (AppCartMergeReqVO.Item item : mergeReqVO.getItems()) {
+            aggregated.merge(item.getSkuId(), item.getCount(), Integer::sum);
+        }
+        int merged = 0;
+        for (Map.Entry<Long, Integer> entry : aggregated.entrySet()) {
+            Long skuId = entry.getKey();
+            Integer addCount = entry.getValue();
+            ProductSkuRespDTO sku = productSkuApi.getSku(skuId);
+            if (sku == null || sku.getStock() == null || sku.getStock() <= 0) {
+                respVO.getAdjustedItems().add(new AppCartMergeRespVO.AdjustedItem()
+                        .setSkuId(skuId)
+                        .setRequestedCount(addCount)
+                        .setActualCount(0)
+                        .setReason("商品规格已失效或售罄，未能合并至购物车"));
+                continue;
+            }
+            CartDO existing = cartMapper.selectByUserIdAndSkuId(userId, skuId);
+            int targetCount = (existing != null ? existing.getCount() : 0) + addCount;
+            int actualCount = Math.min(targetCount, sku.getStock());
+            if (targetCount > sku.getStock()) {
+                respVO.getAdjustedItems().add(new AppCartMergeRespVO.AdjustedItem()
+                        .setSkuId(skuId)
+                        .setRequestedCount(targetCount)
+                        .setActualCount(actualCount)
+                        .setReason("合并后数量超出当前库存，已自动调整为最大可购数量 " + actualCount + " 件"));
+            }
+            if (existing != null) {
+                cartMapper.updateById(new CartDO().setId(existing.getId())
+                        .setSelected(true).setCount(actualCount));
+            } else {
+                cartMapper.insert(new CartDO().setUserId(userId).setSelected(true)
+                        .setSpuId(sku.getSpuId()).setSkuId(sku.getId()).setCount(actualCount));
+            }
+            merged++;
+        }
+        respVO.setMergedCount(merged);
+        return respVO;
+    }
+
     private void deleteCartIfSpuDeleted(List<CartDO> carts, List<ProductSpuRespDTO> spus) {
         // 如果 SPU 被删除，则删除购物车对应的商品。延迟删除
         carts.removeIf(cart -> {

@@ -32,6 +32,10 @@ public interface TradeOrderMapper extends BaseMapperX<TradeOrderDO> {
         return selectOne(TradeOrderDO::getId, id, TradeOrderDO::getUserId, userId);
     }
 
+    default TradeOrderDO selectByPayOrderIdAndUserId(Long payOrderId, Long userId) {
+        return selectOne(TradeOrderDO::getPayOrderId, payOrderId, TradeOrderDO::getUserId, userId);
+    }
+
     default PageResult<TradeOrderDO> selectPage(TradeOrderPageReqVO reqVO, Set<Long> userIds) {
         return selectPage(reqVO, new LambdaQueryWrapperX<TradeOrderDO>()
                 .likeIfPresent(TradeOrderDO::getNo, reqVO.getNo())

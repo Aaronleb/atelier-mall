@@ -126,6 +126,10 @@ public interface ErrorCodeConstants {
     ErrorCode ORDER_PAY_AMOUNT_MISMATCH = new ErrorCode(1_011_021_003, "支付金额与订单实付金额不一致，已转入异常核查");
     ErrorCode AFTER_SALE_REFUND_EXCEED_AVAILABLE = new ErrorCode(1_011_021_004, "累计申请退款金额超过可退上限，最大可退 {} 分");
     ErrorCode ORDER_DELIVERY_CONFLICT = new ErrorCode(1_011_021_005, "订单状态已变更，无法执行发货，请刷新后重试");
+    ErrorCode ORDER_PRICE_CHANGED = new ErrorCode(1_011_021_006, "订单金额已发生变化，最新实付金额 {} 分，请重新确认");
+    ErrorCode ORDER_CREATE_DUPLICATE_SUBMIT = new ErrorCode(1_011_021_007, "订单正在提交中，请勿重复点击");
+    ErrorCode PAY_RECONCILE_EXCEPTION_NOT_FOUND = new ErrorCode(1_011_021_008, "支付对账异常记录不存在");
+    ErrorCode AFTER_SALE_RETRY_REFUND_NOT_ALLOWED = new ErrorCode(1_011_021_009, "当前售后单状态不允许重试发起退款");
 
     // Lane D (积分抵扣与退款冲正): 1_011_023_000 - 1_011_023_099
     ErrorCode POINT_USE_BELOW_MIN_LIMIT = new ErrorCode(1_011_023_001, "未达到本单最低积分使用门槛");

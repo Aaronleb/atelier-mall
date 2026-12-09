@@ -65,17 +65,43 @@ public interface ProductSpuMapper extends BaseMapperX<ProductSpuDO> {
 
     /**
      * 获得商品 SPU 分页，提供给用户 App 使用
+     * V2：支持关键词、分类、酒类风味/产区属性筛选及稳定排序（过滤下架商品）
      */
     default PageResult<ProductSpuDO> selectPage(AppProductSpuPageReqVO pageReqVO, Set<Long> categoryIds) {
         LambdaQueryWrapperX<ProductSpuDO> query = new LambdaQueryWrapperX<ProductSpuDO>()
-                // 关键字匹配，目前只匹配商品名
-                .likeIfPresent(ProductSpuDO::getName, pageReqVO.getKeyword())
                 // 分类
-                .inIfPresent(ProductSpuDO::getCategoryId, categoryIds);
-        // 上架状态 且有库存
+                .inIfPresent(ProductSpuDO::getCategoryId, categoryIds)
+                // 指定 SPU 编号数组
+                .inIfPresent(ProductSpuDO::getId, pageReqVO.getIds());
+        // 严格过滤下架商品，仅展示上架状态
         query.eq(ProductSpuDO::getStatus, ProductSpuStatusEnum.ENABLE.getStatus());
+        // 可选：仅看有货
+        if (Boolean.TRUE.equals(pageReqVO.getOnlyInStock())) {
+            query.gt(ProductSpuDO::getStock, 0);
+        }
+        // 关键字匹配：同时匹配商品名、关键词、简介
+        if (cn.hutool.core.util.StrUtil.isNotBlank(pageReqVO.getKeyword())) {
+            String kw = pageReqVO.getKeyword().trim();
+            query.and(w -> w.like(ProductSpuDO::getName, kw)
+                    .or().like(ProductSpuDO::getKeyword, kw)
+                    .or().like(ProductSpuDO::getIntroduction, kw));
+        }
+        // 酒类风味筛选：基于商品真实关键字/简介/名称匹配，不虚构数据
+        if (cn.hutool.core.util.StrUtil.isNotBlank(pageReqVO.getFlavor())) {
+            String flavor = pageReqVO.getFlavor().trim();
+            query.and(w -> w.like(ProductSpuDO::getKeyword, flavor)
+                    .or().like(ProductSpuDO::getIntroduction, flavor)
+                    .or().like(ProductSpuDO::getName, flavor));
+        }
+        // 酒类产区筛选：基于商品真实关键字/简介/名称匹配，不虚构数据
+        if (cn.hutool.core.util.StrUtil.isNotBlank(pageReqVO.getOrigin())) {
+            String origin = pageReqVO.getOrigin().trim();
+            query.and(w -> w.like(ProductSpuDO::getKeyword, origin)
+                    .or().like(ProductSpuDO::getIntroduction, origin)
+                    .or().like(ProductSpuDO::getName, origin));
+        }
 
-        // 排序逻辑
+        // 稳定排序逻辑：所有分支均以 sort DESC, id DESC 兜底，防止分页重复或遗漏
         Boolean sortAsc = pageReqVO.getSortAsc() != null ? pageReqVO.getSortAsc() : Boolean.TRUE;
         if (Objects.equals(pageReqVO.getSortField(), AppProductSpuPageReqVO.SORT_FIELD_SALES_COUNT)) {
             query.last(String.format(" ORDER BY (sales_count + virtual_sales_count) %s, sort DESC, id DESC",

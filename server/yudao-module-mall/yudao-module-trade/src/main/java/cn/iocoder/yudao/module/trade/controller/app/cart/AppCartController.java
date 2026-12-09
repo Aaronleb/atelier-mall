@@ -76,4 +76,10 @@ public class AppCartController {
         return success(cartService.getCartList(getLoginUserId()));
     }
 
+    @PostMapping("/merge")
+    @Operation(summary = "合并登录前本地购物车商品（去重与超库存提示）")
+    public CommonResult<AppCartMergeRespVO> mergeCart(@Valid @RequestBody AppCartMergeReqVO mergeReqVO) {
+        return success(cartService.mergeCart(getLoginUserId(), mergeReqVO));
+    }
+
 }

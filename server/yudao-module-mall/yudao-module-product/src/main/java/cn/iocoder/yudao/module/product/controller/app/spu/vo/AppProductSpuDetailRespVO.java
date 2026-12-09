@@ -49,6 +49,12 @@ public class AppProductSpuDetailRespVO {
     @Schema(description = "库存", requiredMode = Schema.RequiredMode.REQUIRED, example = "666")
     private Integer stock;
 
+    @Schema(description = "是否已售罄（库存 <= 0）", example = "false")
+    private Boolean soldOut;
+
+    @Schema(description = "真实酒类属性（仅当商品存在真实属性数据时返回，不虚构评分或年份）")
+    private List<WineAttribute> wineAttributes;
+
     /**
      * SKU 数组
      */
@@ -91,6 +97,18 @@ public class AppProductSpuDetailRespVO {
 
         @Schema(description = "商品体积", example = "1024") // 单位：m^3 平米
         private Double volume;
+
+    }
+
+    @Schema(description = "用户 App - 商品真实酒类属性项")
+    @Data
+    public static class WineAttribute {
+
+        @Schema(description = "属性名（如风味、产区、酒精度、容量）", example = "风味")
+        private String label;
+
+        @Schema(description = "真实属性值", example = "花果香、微甜")
+        private String value;
 
     }
 

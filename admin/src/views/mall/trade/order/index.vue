@@ -160,6 +160,15 @@
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
         </el-button>
+        <el-button
+          v-hasPermi="['trade:pay-reconcile:query']"
+          plain
+          type="warning"
+          @click="openPayReconcileDialog"
+        >
+          <Icon class="mr-5px" icon="ep:warning" />
+          支付对账异常
+        </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -224,12 +233,14 @@
   <!-- 各种操作的弹窗 -->
   <OrderDeliveryForm ref="deliveryFormRef" @success="getList" />
   <OrderUpdateRemarkForm ref="updateRemarkForm" @success="getList" />
+  <PayReconcileExceptionDialog ref="payReconcileDialogRef" />
 </template>
 
 <script lang="ts" setup>
 import type { FormInstance } from 'element-plus'
 import OrderDeliveryForm from '@/views/mall/trade/order/form/OrderDeliveryForm.vue'
 import OrderUpdateRemarkForm from '@/views/mall/trade/order/form/OrderUpdateRemarkForm.vue'
+import PayReconcileExceptionDialog from '@/views/mall/trade/order/components/PayReconcileExceptionDialog.vue'
 import * as TradeOrderApi from '@/api/mall/trade/order'
 import * as PickUpStoreApi from '@/api/mall/trade/delivery/pickUpStore'
 import { DICT_TYPE, getIntDictOptions, getStrDictOptions } from '@/utils/dict'
@@ -244,6 +255,10 @@ const loading = ref(true) // 列表的加载中
 const total = ref(2) // 列表的总页数
 const list = ref<TradeOrderApi.OrderVO[]>([]) // 列表的数据
 const queryFormRef = ref<FormInstance>() // 搜索的表单
+const payReconcileDialogRef = ref() // 支付对账异常弹窗 Ref
+const openPayReconcileDialog = () => {
+  payReconcileDialogRef.value?.open()
+}
 // 表单搜索
 const queryParams = ref({
   pageNo: 1, // 页数
