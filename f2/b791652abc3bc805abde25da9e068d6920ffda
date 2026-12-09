@@ -1,0 +1,46 @@
+server/yudao-server/src/main/resources/application-prod-v2.example.yaml
+  s_5c4dd577b9a835::t_e70e756c253253 35-43
+  s_5c4dd577b9a835::t_b25cf7e15d20be 32
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/referral/TradeMemberReferralServiceImpl.java
+  s_5c4dd577b9a835::t_05e85e447f7c90 233-243
+tools/v2/multi_width_audit.js
+  s_5c4dd577b9a835::t_db199f17c3b7ae 24-25
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/wecom/WecomServiceImpl.java
+  s_5c4dd577b9a835::t_8dc369eb15064d 132-136,138
+sql/v2/v2_07_freeze_safe_baseline.sql
+  s_5c4dd577b9a835::t_1b9cd994b37bf7 1-7,9-27
+  s_5c4dd577b9a835::t_ef251ae8805f5c 8
+sql/v2/README.md
+  s_5c4dd577b9a835::t_ff5df9f508f411 33,47-48
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/brokerage/BrokerageRecordServiceImpl.java
+  s_5c4dd577b9a835::t_7a4cd0f3e305cd 89-94
+tools/v2/test_v2_closure.py
+  s_5c4dd577b9a835::t_236548a4273f74 179-207
+  s_5c4dd577b9a835::t_6527f8456de0e0 136-145,153-155,160,297-303
+  s_5c4dd577b9a835::t_47907ea0748571 1-135,148-150,152,157-159,208-209,212,214-216,219-247,249-289,291-296,304-338,340-359,361-367,371-389
+  s_5c4dd577b9a835::t_a7fecb2966cd94 146-147,151,161,164-176
+  s_5c4dd577b9a835::t_ff5e10829fa4d2 162-163,210-211,368-370
+  s_5c4dd577b9a835::t_eb5ae555098200 156,177-178,213,217-218,248,290,339,360
+server/yudao-module-mall/yudao-module-trade/src/main/java/cn/iocoder/yudao/module/trade/service/price/calculator/TradePointUsePriceCalculator.java
+  s_5c4dd577b9a835::t_14c7bbf4675c7a 71-77
+tools/v2/uat_suite.py
+  s_5c4dd577b9a835::t_a82ab8462fe0f2 16,29,97-98,125-126,138-142,166
+sql/v2/v2_00_base_contracts.sql
+  s_5c4dd577b9a835::t_f9dd22c38c49d0 27-30,36,40,44,48,56,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f2b791652abc3bc805abde25da9e068d6920ffda",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
