@@ -401,9 +401,9 @@
         return;
       }
       checkoutGuardRef.value?.releaseSubmitLock(true);
-      // 更新购物车列表，如果来自购物车
-      if (state.orderPayload.items[0].cartId > 0) {
-        sheep.$store('cart').getList();
+      // 更新购物车列表：只要本次订单包含购物车项，就等待刷新完成，避免返回购物车时仍显示旧数据
+      if (state.orderPayload.items.some((item) => Number(item.cartId) > 0)) {
+        await sheep.$store('cart').getList();
       }
 
       // 跳转到支付页面
