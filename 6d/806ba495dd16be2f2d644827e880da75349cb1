@@ -1,0 +1,191 @@
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/auth/MemberConsentServiceImpl.java
+  s_56cfb300fabedc::t_d738b2391013a6 1-59
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/user/MemberUserMapper.java
+  s_56cfb300fabedc::t_96acbf92d1fc80 60-64
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/profile/MemberProfileAnswerMapper.java
+  s_56cfb300fabedc::t_ee692ab6db2ed1 24-33
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthConsentRespVO.java
+  s_56cfb300fabedc::t_21fbd12cc0e13c 1-20
+app/pages/index/login.vue
+  s_56cfb300fabedc::t_88a8c3a2f4c3f9 1,3-53,57,59-60,62-75,80,83-86,88-89,91-177,179-180,182-190,192,194-202,204-333
+admin/src/views/member/thirdPartySync/index.vue
+  s_56cfb300fabedc::t_7892bdb75cf470 1-142
+app/pages/user/profile/index.vue
+  s_56cfb300fabedc::t_f7739486fa0473 5-6,10,14,19-24,26,40-43,45,47-48,62,98,113-119,124,128-148,150,176-178,226-231,241-257,278-290,301-310
+  s_56cfb300fabedc::t_65a0ed5e0ddca1 311
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/user/MemberUserController.java
+  s_56cfb300fabedc::t_8c47277cd3f5b6 4-5,8,10-14,17,20,23,28,35,42-44,48,57-58,69-74,91-92,129-131,157-221,252-309
+  s_56cfb300fabedc::t_f18438713e2c28 310
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthSocialLoginReqVO.java
+  s_56cfb300fabedc::t_694dfd6d57c4ba 37-48
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/productentry/ProductEntryEventMapper.java
+  s_56cfb300fabedc::t_dc56de636c569b 1-35
+admin/src/views/member/profile/index.vue
+  s_56cfb300fabedc::t_82191d099cf614 3-8,11,19-23,26-39,41-42,49,54,57-64,70-83,85,90-98,111-119,124-126,138-139,141,143-150,152,154-161,163-182,184-187,189-198,200-207,209-213,215-217
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/thirdpartysync/MemberThirdPartySyncServiceImpl.java
+  s_56cfb300fabedc::t_4424dd5babd2d8 1-252
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/thirdpartysync/DefaultThirdPartyCrmSyncClient.java
+  s_56cfb300fabedc::t_b55ab1c400d4e7 1-109
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/vo/ProductEntryRespVO.java
+  s_56cfb300fabedc::t_1acbde1d4dd5cc 1-37
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/profile/vo/MemberProfileQuestionRespVO.java
+  s_56cfb300fabedc::t_7d426ae55c2133 8,16-22
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/vo/ProductEntryStatsRespVO.java
+  s_56cfb300fabedc::t_fdf69a01a0f39b 1-60
+tools/v2/test_lane_c_member.py
+  s_56cfb300fabedc::t_27aaf528f3d471 1-258
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/productentry/ProductEntryService.java
+  s_56cfb300fabedc::t_92965591f13869 1-48
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/user/MemberUserServiceImpl.java
+  s_56cfb300fabedc::t_1b5917018ce4b2 145-147
+  s_56cfb300fabedc::t_330db1458e6286 358-361
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthWeixinMiniAppLoginReqVO.java
+  s_56cfb300fabedc::t_df250ee75991b2 30-41
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/source/MemberSourceVisitLogMapper.java
+  s_56cfb300fabedc::t_6d755f3f3e7f8e 1-52
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/source/AppMemberSourceController.java
+  s_56cfb300fabedc::t_705a4864fe8654 6-7,16,22-24,44,50-64,66
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/auth/MemberAuthServiceImpl.java
+  s_56cfb300fabedc::t_646d50f7188ba4 4,13-14
+  s_56cfb300fabedc::t_1967274515d0de 341-348,352-374
+  s_56cfb300fabedc::t_092ebee6343175 66-69,83-93,111-114,126-133,146-149,166-177,186-189,201-209,217-219
+  s_56cfb300fabedc::t_e2b70f5eb200d5 220
+  s_56cfb300fabedc::t_3332ef34a1de4b 375
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/ProductEntryController.java
+  s_56cfb300fabedc::t_d89ae6ba5aa277 1-166
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/source/MemberSourceVisitLogDO.java
+  s_56cfb300fabedc::t_0c0fbc43f08be9 1-86
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthConsentReqVO.java
+  s_56cfb300fabedc::t_28c2390d57e0f7 1-22
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/source/MemberRegisteredSourceListener.java
+  s_56cfb300fabedc::t_1e8aa06629c0db 1-3,5-10,12-18,21-29,31-37
+  s_56cfb300fabedc::t_46767f7922ec43 4,11,19-20,30
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/productentry/AppProductEntryController.java
+  s_56cfb300fabedc::t_a7efc6d2b277bf 1-42
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/auth/MemberConsentLogMapper.java
+  s_56cfb300fabedc::t_85af0ca2ab1d22 1-28
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/source/vo/AppMemberSourceVisitReqVO.java
+  s_56cfb300fabedc::t_70a9dfc6e4a402 1-22
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/source/vo/MemberSourceVisitLogPageReqVO.java
+  s_56cfb300fabedc::t_16e469d55a2d1d 1-27
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/source/MemberSourceService.java
+  s_56cfb300fabedc::t_7cbc10288e4043 6-8,10,15,31-34,43,48-58
+admin/src/api/member/thirdPartySync/index.ts
+  s_56cfb300fabedc::t_f96e2f9a8ca626 1-31
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/thirdpartysync/vo/MemberThirdPartySyncRespVO.java
+  s_56cfb300fabedc::t_e699ce7f321cc8 1-28
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/profile/vo/MemberProfileQuestionSaveReqVO.java
+  s_56cfb300fabedc::t_e7a4e46950d86a 10,17,28-42,56
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/user/vo/MemberUserPageReqVO.java
+  s_56cfb300fabedc::t_7fbbd1f4b8f5a0 53-67
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/thirdpartysync/MemberThirdPartySyncLogDO.java
+  s_56cfb300fabedc::t_0faf78a5acf471 1-91
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/thirdpartysync/ThirdPartyCrmSyncClient.java
+  s_56cfb300fabedc::t_f66d0dd0b0760b 1-41
+admin/src/views/member/user/index.vue
+  s_56cfb300fabedc::t_c03842bb148a0e 71-88,98-100
+  s_56cfb300fabedc::t_2da98c0d294948 271
+  s_56cfb300fabedc::t_7b987100889fd4 141-156
+  s_56cfb300fabedc::t_4248f2af92c331 324-330
+  s_56cfb300fabedc::t_9f8464fd6c1198 290-292
+  s_56cfb300fabedc::t_71a22ad0ab1321 101
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/profile/MemberProfileServiceImpl.java
+  s_56cfb300fabedc::t_e1fc552696d429 5,16,26,29,32-34,48,61-62,65,73-77,91,114-115,125-128,135-138,144,148-152,154-157,160-174,177-184,206-207,217-223,226,247-248,250-255,260,267-271,274-308,310-341,345,347-350,352,356-364,374-377
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/source/vo/MemberSourceVisitLogRespVO.java
+  s_56cfb300fabedc::t_c11ab35cf8edec 1-26
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/vo/ProductEntryPageReqVO.java
+  s_56cfb300fabedc::t_082f0c43670bcf 1-18
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/productentry/ProductEntryEventDO.java
+  s_56cfb300fabedc::t_e79a05ead34843 1-78
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/audit/MemberDataAuditLogDO.java
+  s_56cfb300fabedc::t_f75115eac3e77a 1-66
+sql/v2/v2_03_member_source_crm_entry.sql
+  s_56cfb300fabedc::t_b8eaa1c7574429 1-207
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/AppAuthController.java
+  s_56cfb300fabedc::t_a767416ce69ab7 50-52
+  s_56cfb300fabedc::t_fe0776f5ea702b 8,11,13
+  s_56cfb300fabedc::t_0300eab92558f7 150-167
+  s_56cfb300fabedc::t_7e67d0cf2acf85 30,32
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/vo/ProductEntryStatsExportVO.java
+  s_56cfb300fabedc::t_a405a85e89d044 1-44
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthRegisterReqVO.java
+  s_56cfb300fabedc::t_cf254922b951d8 34-47
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/source/MemberSourceContextHolder.java
+  s_56cfb300fabedc::t_d55a0ecdadf232 1-29
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/auth/MemberConsentService.java
+  s_56cfb300fabedc::t_c8c93958d8f43b 1-29
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/profile/vo/AppMemberProfileQuestionnaireRespVO.java
+  s_56cfb300fabedc::t_57120a8c101dd3 8,29-36
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/vo/ProductEntryStatsReqVO.java
+  s_56cfb300fabedc::t_949cd49ffa484c 1-25
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/thirdpartysync/MemberThirdPartySyncController.java
+  s_56cfb300fabedc::t_db1a6b6bfa90b9 1-56
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthLoginReqVO.java
+  s_56cfb300fabedc::t_ee65b2b0bc13bf 56-69
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/thirdpartysync/MemberThirdPartySyncService.java
+  s_56cfb300fabedc::t_e302fe06cfbcdd 1-43
+admin/src/api/member/user/index.ts
+  s_56cfb300fabedc::t_99d971db446e19 28-35
+  s_56cfb300fabedc::t_2e7a03bcff561a 98-102
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/enums/source/SourceRecognizeStatusEnum.java
+  s_56cfb300fabedc::t_26880370518a1f 1-21
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/thirdpartysync/vo/MemberThirdPartySyncPageReqVO.java
+  s_56cfb300fabedc::t_56eb658ab358f0 1-26
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/audit/MemberDataAuditLogMapper.java
+  s_56cfb300fabedc::t_d34d995832ce2b 1-20
+admin/src/views/member/productEntry/index.vue
+  s_56cfb300fabedc::t_3c14c492893260 1-243
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/user/vo/MemberUserRespVO.java
+  s_56cfb300fabedc::t_ced941a3f134cc 52-77
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/productentry/vo/ProductEntrySaveReqVO.java
+  s_56cfb300fabedc::t_076ab0496c10f5 1-39
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/auth/MemberConsentLogDO.java
+  s_56cfb300fabedc::t_4bc1d7d56d5701 1-66
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/source/vo/AppMemberSourceVisitRespVO.java
+  s_56cfb300fabedc::t_4f852fad4551c3 1-26
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/thirdpartysync/MemberThirdPartySyncLogMapper.java
+  s_56cfb300fabedc::t_523e79bbf81eee 1-27
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/auth/vo/AppAuthSmsLoginReqVO.java
+  s_56cfb300fabedc::t_ab0cce38b49409 58-71
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/mysql/productentry/ProductEntryMapper.java
+  s_56cfb300fabedc::t_6c077333ff5e0d 1-26
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/profile/MemberProfileQuestionDO.java
+  s_56cfb300fabedc::t_30c7ce2458a5ec 10,32-55
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/user/vo/MemberUserExportVO.java
+  s_56cfb300fabedc::t_c654e196c40fd8 1-2,5-9,11-49
+  s_56cfb300fabedc::t_4d36f3443e79bf 3-4,10
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/app/productentry/vo/AppProductEntryResolveRespVO.java
+  s_56cfb300fabedc::t_3111b596696e32 1-31
+admin/src/api/member/productEntry/index.ts
+  s_56cfb300fabedc::t_3fa72496dd66eb 1-46
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/productentry/ProductEntryDO.java
+  s_56cfb300fabedc::t_aa7122751db7eb 1-71
+admin/src/api/member/profile/index.ts
+  s_56cfb300fabedc::t_cb4dd3d386a5c5 16-22
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/source/MemberSourceServiceImpl.java
+  s_56cfb300fabedc::t_e7612b9f705c2b 3,9-11,13,16,18,26,33,41-42,47-48,92-104,113-118,120-126,128-155,157-181,185,187-253,266-327,345-346
+  s_56cfb300fabedc::t_e60a2b8fa76827 347
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/controller/admin/source/MemberSourceController.java
+  s_56cfb300fabedc::t_d389c79c1cc0c9 75-82
+  s_56cfb300fabedc::t_580db0e0c1fabe 9-10,12
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/dal/dataobject/user/MemberUserDO.java
+  s_56cfb300fabedc::t_96649ca3372ac6 158-177
+server/yudao-module-member/src/main/java/cn/iocoder/yudao/module/member/service/productentry/ProductEntryServiceImpl.java
+  s_56cfb300fabedc::t_d38a31ff1b2fe7 1-479
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6d806ba495dd16be2f2d644827e880da75349cb1",
+  "prompts": {},
+  "sessions": {
+    "s_56cfb300fabedc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "0194b039-d769-4d69-8f78-2c7eb2b9a673",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
