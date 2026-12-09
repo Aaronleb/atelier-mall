@@ -79,8 +79,13 @@ def run_cross_module_reconciliation(client: TestClient):
                  f'beforePoint={bal_before}')
 
     # 3. 结算页下单（勾选 pointStatus=true 与 adultConfirmed=true）
+    spu_detail = client.call('GET', '/app-api/product/spu/get-detail', params={'id': 6})
+    available_skus = [sku for sku in ((spu_detail.get('data') or {}).get('skus') or [])
+                      if (sku.get('stock') or 0) > 0]
+    cross_sku_id = available_skus[0]['id'] if available_skus else None
+    client.check('[Cross-4b] 获取当前有效演示 SKU', cross_sku_id is not None, f'skuId={cross_sku_id}')
     create_res = client.call('POST', '/app-api/trade/order/create', token=member_token, body={
-        'items': [{'skuId': 6, 'count': 1}],
+        'items': [{'skuId': cross_sku_id, 'count': 1}],
         'deliveryType': 1,
         'addressId': address_id,
         'pointStatus': True,

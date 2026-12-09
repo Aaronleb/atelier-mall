@@ -381,6 +381,12 @@ def main():
     args = parse_args(default_base='http://127.0.0.1:48080')
     client = TestClient(base_url=args.base_url, tenant_id=args.tenant_id)
     admin_token = client.login_admin()
+    spu_detail = client.call('GET', '/app-api/product/spu/get-detail', params={'id': 6})
+    available_skus = [sku for sku in ((spu_detail.get('data') or {}).get('skus') or [])
+                      if (sku.get('stock') or 0) > 0]
+    if not available_skus:
+        raise RuntimeError('V2 closure UAT requires an in-stock SKU for demo SPU 6')
+    globals()['SKU_ID'] = available_skus[0]['id']
     run_closure(client, admin_token)
     client.summary_and_exit('V2 Business Closure (P0-2 safe baseline + P0-3 positive closure)')
 
