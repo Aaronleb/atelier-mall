@@ -1,0 +1,2116 @@
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/date/DateUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaCanvasMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/session/Ai1SessionService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/kafka/KafkaWebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/keyresolver/impl/UserRateLimiterKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/tongyi/DashScopeVideoTaskClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 64
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/model/Ai1ModelTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/model/BpmModelRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/MiMoChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/session/Ai1SessionTaskRecoveryIntegrationTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 66
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/aop/RateLimiterAspect.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/finance/ErpAccountDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/receivable/CrmReceivablePlanServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiChatUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/util/BpmnModelUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/rabbitmq/config/YudaoRabbitMQAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/agent/Ai1AgentDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/skill/Ai1SkillFileServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/mcp/Ai1McpToolFactoryTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaTaskService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/AiWebSearchPlatformEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockRecordDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-web/src/test/java/cn/iocoder/yudao/framework/web/core/handler/GlobalExceptionHandlerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39,57
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaMotionReferenceDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/interceptor/SqlTokenUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-common/src/test/java/cn/iocoder/yudao/framework/common/util/date/LocalDateTimeUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/enums/BpmnVariableConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/llm/Ai1LlmModelFactory.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/contact/CrmContactMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/finance/ErpFinancePaymentItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmProcessListenerServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/skill/Ai1SkillFileService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/chat/AiChatConversationMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+admin/src/views/mp/material/components/ImageTable.vue
+  s_5c4dd577b9a835::t_eea635533a5119 66
+server/script/sentinel/src/main/java/cn/iocoder/yudao/module/infra/sentineldemo/controller/admin/DemoSentinelController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockCheckItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/banner/core/BannerApplicationRunner.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ppt/AiPptController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/doubao/DouBaoSeedanceVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/config/IdTypeEnvironmentPostProcessorTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23,43,57,71,99-100,116,130,146,160-163,165,168,171
+server/yudao-framework/yudao-spring-boot-starter-monitor/src/main/java/cn/iocoder/yudao/framework/tracer/core/util/TracerFrameworkUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/db/TenantDatabaseInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaCharacterDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/speech/vo/AiSpeechGenerateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10,21
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/type/OracleClobTypeHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/speech/AiSpeechService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiVideoUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/bocha/AiBoChaWebSearchClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/websocket/core/sender/AbstractWebSocketMessageSenderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/reasoning/AiRequestBodyPatcher.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 49
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/rocketmq/RocketMQWebSocketMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/session/Ai1SessionStreamToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 82
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/query/QueryWrapperXTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/OpenAIChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/apilog/core/interceptor/ApiAccessLogInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/filter/CacheRequestBodyWrapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/mysql/oa/BpmOALeaveMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/collection/CollectionUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/tencent/TencentOcrModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/test/java/cn/iocoder/yudao/framework/datapermission/core/rule/dept/DeptDataPermissionRuleTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/speech/AbstractAiSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/skill/Ai1SkillFileMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/config/BpmHttpRequestProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaCanvasServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/video/AiVideoInputRoleEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+app/sheep/components/s-goods-column/s-goods-column.vue
+  s_5c4dd577b9a835::t_765757242da593 994
+  s_5c4dd577b9a835::t_bfddd782d71c59 995
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/service/TenantFrameworkService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/enums/TerminalEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/script/seata/src/main/java/cn/iocoder/yudao/module/system/seatademo/DemoSeataOrderMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/rocketmq/RocketMQWebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaLocationDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/dept/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/test/java/cn/iocoder/yudao/framework/datapermission/core/rule/DataPermissionRuleFactoryImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/message/AbstractRedisMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/skill/Ai1SkillShellTracker.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpSaleOrderDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/mcp/Ai1McpToolFactory.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/tongyi/TongYiWanVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+admin/src/views/mp/components/wx-video-play/main.vue
+  s_5c4dd577b9a835::t_eea635533a5119 5
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/stock/vo/out/ErpStockOutRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31,59,61
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/collection/ArrayUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/model/AiModelServiceImplReasoningTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 50
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/model/Ai1ProviderService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/api/task/BpmProcessInstanceApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/dataobject/performance/CrmPerformanceConfigDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/skill/AiSkillDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/contact/CrmContactService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/definition/BpmProcessDefinitionInfoDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/skill/Ai1SkillMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/redis/RedisSseMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/web/config/BpmWebConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/model/simple/BpmSimpleModelNodeVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/ocr/AiOcrService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/tool/skill/AiSkillToolCallback.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmProcessListenerTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/message/BpmMessageService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/image/AiImageDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 174,199,269,391
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaStoryboardServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 61
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/keyresolver/impl/ExpressionRateLimiterKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/baidu/BaiduOcrModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/dict/core/DictFrameworkUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/session/SseEmitterSessionManager.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/instance/BpmProcessPrintDataRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/video/AiVideoService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/contact/CrmContactServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 48
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/config/BpmFlowableConfigurationTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/banner/config/YudaoBannerAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/rocketmq/RocketMQSseMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/README.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 4,28,38,44,88,107,127,133
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/stepfun/StepFunChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/baidu/BaiduOcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 47
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/model/AiApiKeyService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/doubao/DouBaoSeedanceVideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/form/BpmFormDeleteTriggerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/deepseek/DeepSeekSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/convert/JsonConvert.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/demo/exection/DemoDelegateClassExecutionListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/image/AiImageServiceImplUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 78
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/xss/core/filter/XssFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaCharacterMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/task/BpmReasonEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/test/java/cn/iocoder/yudao/framework/datapermission/core/aop/DataPermissionContextHolderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/stock/vo/move/ErpStockMoveRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 53,55
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/oa/listener/BpmOALeaveStatusListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/script/sharding/src/main/java/cn/iocoder/yudao/module/infra/shardingdemo/DemoShardingOrderMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaDirectorDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/redis/RedisKeyConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/filter/CacheRequestBodyFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16,24
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/followup/vo/CrmFollowUpRecordRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 57
+server/yudao-framework/yudao-spring-boot-starter-job/src/main/java/cn/iocoder/yudao/framework/quartz/core/scheduler/SchedulerManager.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/util/SqlDialectUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 47
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaProjectServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 52
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/purchase/vo/returns/ErpPurchaseReturnRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,81,83
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/mcp/Ai1McpClientToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+admin/src/views/mp/components/wx-msg/main.vue
+  s_5c4dd577b9a835::t_eea635533a5119 4
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/openai/OpenAiDelegateChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/util/AiChatUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/permission/CrmOwnerRecordServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpPurchaseOrderItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/util/SecurityFrameworkUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/enums/performance/CrmPerformanceConfigBizTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/ppt/AiPptService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaCanvasService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/rocketmq/RocketMQSseMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/object/BeanUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/memory/Ai1MemoryMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/annotation/DataPermission.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+admin/src/views/ai/utils/constants.ts
+  s_5c4dd577b9a835::t_eea635533a5119 2,725
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/config/YudaoRedisMQConsumerAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/jimeng/JimengOmniHumanRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/pubsub/AbstractRedisChannelMessageListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/skill/Ai1SkillService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/model/AiModelServiceImplSpeechTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/rocketmq/TenantRocketMQInitializer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-monitor/src/main/java/cn/iocoder/yudao/framework/tracer/config/YudaoMetricsAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaScriptDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/skill/AiSkillService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/GeminiChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/minimax/MiniMaxHailuoVideoApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/api/event/BpmProcessInstanceStatusEvent.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/task/BpmTaskPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaCharacterCostumeTierEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/ppt/AiPptSourceEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-web/src/test/java/cn/iocoder/yudao/framework/apilog/core/ApiAccessLogSanitizeTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmUserTaskAssignStartUserHandlerTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 5
+server/script/sentinel/src/main/java/cn/iocoder/yudao/module/infra/sentineldemo/DemoSentinelConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/speech/AiSpeechServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 52
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/util/FlowableUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/enums/CommonStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/scheduler/SseHeartbeatSchedulerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/script/seata/src/main/java/cn/iocoder/yudao/module/system/seatademo/DemoSeataTradeService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmTaskUpdateService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/group/BpmUserGroupSaveReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15,19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/job/video/AiVideoSyncJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/memory/Ai1MemoryToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/collection/SetUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrException.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/core/ut/BaseDbAndRedisUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/SiliconFlowChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/video/AiVideoServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/memory/Ai1MemoryTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/util/BpmHttpRequestUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoTaskStatus.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/oa/BpmOALeaveController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/dataobject/permission/CrmOwnerRecordDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/type/IntegerBooleanTypeHandlerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/model/BpmModelSaveReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/stock/vo/check/ErpStockCheckRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 54,56
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/video/AiVideoMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaVisualAssetMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/FastGPTChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/task/BpmProcessInstanceFormFieldQueryTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/convert/StringListConvert.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/agent/Ai1AgentServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/ZhiPuAiChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/task/BpmTaskResubmitReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmTaskQueryService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/mcp/Ai1McpServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/image/SiliconFlowImageModelRequestTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/rabbitmq/TenantRabbitMQInitializer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockOutDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/operatelog/CrmOperateLogController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 57
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/followup/CrmFollowUpRecordService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/injector/SelectForUpdateMethod.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/job/RedisPendingMessageResendJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 74,84
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/speech/SpeechMockServer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/skill/Ai1SkillServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaCharacterAppearanceMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/skill/AiSkillFileDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+app/RUNNING.md
+  s_5c4dd577b9a835::t_eea635533a5119 32,36-37,41,59,62
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/jimeng/JimengDreamActorRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpPurchaseReturnItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/agent/Ai1AgentMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/monitor/TracerUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/core/util/AssertUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/form/BpmFormUpdateTrigger.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/mcp/Ai1McpClientTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 47
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoHttpClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+server/.gitee/ISSUE_TEMPLATE.zh-CN.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 1,7
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/ppt/AiPptStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/AiVideoController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/behavior/BpmActivityBehaviorFactory.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/rocketmq/TenantRocketMQSendMessageHook.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaStoryboardDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22,190,385
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/asr/AiAsrServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-module-crm/src/test/java/cn/iocoder/yudao/module/crm/service/permission/CrmPermissionServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 43
+server/script/sharding/src/main/java/cn/iocoder/yudao/module/infra/shardingdemo/DemoShardingOrderDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-job/src/main/java/cn/iocoder/yudao/framework/quartz/core/handler/JobHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+admin/src/components/Pagination/index.vue
+  s_5c4dd577b9a835::t_eea635533a5119 1
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmOperationButtonTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/group/BpmUserGroupRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16,19
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/followup/CrmFollowUpRecordServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/kling/KlingVideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/security/LoginUserHandshakeInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/DataPermissionRuleFactoryImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18,48
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/framework/operatelog/core/CrmContractParseFunction.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/aop/TenantIgnoreAspect.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/video/AiVideoStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/permission/PermissionCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicLyricReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/definition/BpmFormDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/oa/vo/BpmOALeaveCreateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockInItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpSaleReturnItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/rabbitmq/TenantRabbitMQMessagePostProcessor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/write/AiWriteLanguageEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/interceptor/ForUpdateInnerInterceptorTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/session/WebSocketSessionHandlerDecorator.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/write/AiWriteServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 66
+server/yudao-framework/yudao-spring-boot-starter-job/src/main/java/cn/iocoder/yudao/framework/quartz/core/util/CronUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/speech/AiSpeechController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/model/BpmModelMetaInfoVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+app/package.json
+  s_5c4dd577b9a835::t_eea635533a5119 4,6
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/controller/admin/memory/vo/Ai1MemoryRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/memory/Ai1MemoryServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/session/WebSocketSessionManager.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/convert/task/BpmTaskConvert.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/model/Ai1ModelDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+admin/src/views/ai/chat/index/components/message/MessageListEmpty.vue
+  s_5c4dd577b9a835::t_eea635533a5119 6
+admin/src/store/modules/tagsView.ts
+  s_5c4dd577b9a835::t_eea635533a5119 190
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/speech/AiSpeechServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 58,491,509
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/purchase/vo/supplier/ErpSupplierRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/redis/RedisSseMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/interceptor/RedisMessageInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/test/java/cn/iocoder/yudao/framework/datapermission/core/db/DataPermissionRuleHandlerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-crm/src/test/java/cn/iocoder/yudao/module/crm/service/product/CrmProductCategoryServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22,47,60,75,90
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/mcp/Ai1McpMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/filter/ApiRequestFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/session/Ai1SessionMessageStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/util/AiImageUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/speech/vo/AiSpeechPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/mysql/definition/BpmProcessListenerMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/model/Ai1ProviderTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-framework/yudao-spring-boot-starter-web/src/test/java/cn/iocoder/yudao/framework/desensitize/core/DesensitizeTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26,37,39,58,86
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/keyresolver/impl/UserIdempotentKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/db/TenantBaseDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaVisualAssetDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19,106
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/AiModelTestUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/model/Ai1ProviderMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/reasoning/AiRequestBodyPatcherTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 45
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/veo/VertexVeoVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/session/WebSocketSessionManagerImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+admin/README.md
+  s_5c4dd577b9a835::t_eea635533a5119 17-18,22,89,91,103,236,254,260,268,274,282,290,298,306,314,322,332
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/handler/AccessDeniedHandlerImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaAssetServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 66
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/http/BpmAbstractHttpRequestTrigger.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/websearch/AiBoChaWebSearchClientTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicConcatReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/test/resources/application-unit-test.yaml
+  s_5c4dd577b9a835::t_8086c7058e7e78 43,45
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/FileTypeUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-common/src/test/java/cn/iocoder/yudao/framework/common/util/jdbc/JdbcExceptionUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13,22,53,55
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/demo/task/DemoDelegateClassTaskListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/comment/BpmCommentServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/performance/CrmPerformanceConfigServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/script/docker-compose/README.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 23,76,142
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/purchase/vo/supplier/ErpSupplierPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-dependencies/pom.xml
+  s_5c4dd577b9a835::t_8086c7058e7e78 723
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmUserGroupService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaScriptServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 90
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaCanvasDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+admin/src/config/axios/createRequest.ts
+  s_5c4dd577b9a835::t_eea635533a5119 8
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/llm/Ai1LlmChatToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/contract/CrmContractConfigServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaDurationTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/statistics/CrmStatisticsPerformanceTargetService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/skill/AiSkillFileService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/model/AiApiKeyServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/servlet/ServletUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/datasource/core/filter/DruidAdRemoveFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/oa/vo/BpmOALeavePageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiReasoningUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockMoveItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpPurchaseReturnDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/demo/task/DemoSpringExpressionTaskListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/model/bo/Ai1ModelRespBO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/apilog/core/annotation/ApiAccessLog.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/test/resources/application-unit-test.yaml
+  s_5c4dd577b9a835::t_8086c7058e7e78 37,39
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmProcessListenerValueTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaTaskServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+app/SECONDARY-DEV.md
+  s_5c4dd577b9a835::t_eea635533a5119 3,14,113
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/tenant/TenantCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+app/sheep/config/index.js
+  s_5c4dd577b9a835::t_eea635533a5119 30
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/core/ut/BaseDbUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ocr/vo/AiOcrRecognizeReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/session/Ai1SessionStreamTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 87
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/permission/bo/CrmOwnerRecordCreateReqBO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmCategoryService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/statistics/CrmStatisticsPerformanceTargetMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/knowledge/Ai1KnowledgeDocumentMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/convert/task/BpmProcessInstanceConvert.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 53
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/swagger/config/YudaoSwaggerAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 46,48,167
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/redis/TenantRedisMessageInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/statistics/vo/customer/CrmStatisticsCustomerByUserBaseRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/BaiChuanChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/drama/vo/project/AiDramaPublicRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/model/AiModelInputModalityEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/kafka/KafkaWebSocketMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockCheckDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/aop/DataPermissionAnnotationAdvisor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/deepseek/DeepSeekTranscriptionModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpSaleOutDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/websocket/core/security/LoginUserHandshakeInterceptorTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/skill/Ai1SkillServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/product/ErpProductDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/asr/AiAsrMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/config/AiAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 63
+app/sheep/store/app.js
+  s_5c4dd577b9a835::t_eea635533a5119 74-75
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/redis/RedisSseMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/service/definition/BpmModelServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/core/ut/BaseRedisUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/AnthropicChatModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/job/speech/AiSpeechSyncJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-monitor/src/main/java/cn/iocoder/yudao/framework/tracer/core/filter/TraceFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+admin/src/views/infra/codegen/components/GenerateInfoForm.vue
+  s_5c4dd577b9a835::t_eea635533a5119 66
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/AiWebSearchClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 7
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaScriptService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/asr/vo/AiAsrRecognizeReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/framework/web/config/CrmWebConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/aop/IdempotentAspect.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/requestlog/AiRequestLogBizTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/volcengine/VolcEngineOcrModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/job/music/AiMusicSyncJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/util/WebSocketFrameworkUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/yiyan/YiYanChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/util/Ai1Utils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/memory/Ai1MemoryDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/mysql/definition/BpmUserGroupMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/enums/performance/CrmPerformanceConfigObjectTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/WebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/knowledge/Ai1KnowledgeBaseMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/codec/SseResponseHeaderSupport.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/SseMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ppt/vo/AiPptSlideImageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/oa/vo/BpmOALeaveUpdateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/pom.xml
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/knowledge/splitter/MarkdownQaSplitterTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/controller/SseController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/image/AiImageModeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/kafka/KafkaWebSocketMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/io/IoUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/oauth2/dto/OAuth2AccessTokenCreateReqDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/stream/AbstractRedisStreamMessageListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/RedisMQTemplate.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/service/TenantFrameworkServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/task/BpmTaskRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20,107
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/moonshot/MoonshotChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/model/AiToolService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-crm/src/test/java/cn/iocoder/yudao/module/crm/service/product/CrmProductServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26,59,72,87,101
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/statistics/CrmStatisticsPerformanceTargetServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/swagger/config/SwaggerProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+admin/src/views/im/home/index.vue
+  s_5c4dd577b9a835::t_eea635533a5119 278
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/kafka/TenantKafkaProducerInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/json/JsonUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/home/Ai1HomeServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/music/AiMusicServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 45
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/contact/CrmContactBusinessServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/object/ObjectUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/util/CaseInsensitiveResultMapTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/tencent/api/TencentTtsApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/vo/AiVideoPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+admin/src/components/DocAlert/index.vue
+  s_5c4dd577b9a835::t_6bdd89dca2e2d2 2
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/injector/YudaoSqlInjector.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/deepseek/DeepSeekTranscriptionModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/job/drama/AiDramaSyncJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/tongyi/DashScopeVideoApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/skill/Ai1SkillShellTrackerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/exception/enums/GlobalErrorCodeConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/chat/AiChatMessageServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 112
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/knowledge/Ai1KnowledgeDocumentStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/core/util/RandomUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/script/seata/src/main/java/cn/iocoder/yudao/module/infra/seatademo/DemoSeataAccountService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/instance/BpmProcessInstanceRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21,74
+admin/src/components/Table/src/Table.vue
+  s_5c4dd577b9a835::t_eea635533a5119 34,36,63,69,242,611
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/baidu/BaiduSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/finance/vo/payment/ErpFinancePaymentRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 72,74
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/oa/BpmOALeaveServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/session/Ai1SessionMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/config/SseProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/BpmCallActivityListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaScriptServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 58
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/config/AuthorizeRequestsCustomizer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/tongyi/TongYiOcrModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaCharacterAppearanceDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/framework/operatelog/core/SysAdminUserParseFunction.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/product/ErpProductUnitDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/ocr/AiOcrStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+"server/yudao-framework/yudao-spring-boot-starter-security/《芋道 Spring Boot 安全框架 Spring Security 入门》.md"
+  s_5c4dd577b9a835::t_8086c7058e7e78 1
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/home/Ai1HomeMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaProjectMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/requestlog/AiRequestLogServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmProcessInstanceQueryServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 88
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/keyresolver/impl/DefaultIdempotentKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/type/IntegerBooleanTypeHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/job/TenantJobAspect.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/util/AiUsageUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/framework/web/config/Ai1WebConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/event/BpmProcessInstanceEventPublisher.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/speech/AiSpeechLiveSmokeTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 56,61,65
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/skill/Ai1SkillDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/jimeng/JimengVisualApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 66
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/encrypt/core/filter/ApiEncryptResponseWrapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/drama/vo/project/AiDramaProjectRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/form/BpmFormSaveReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/session/RecordingSseEmitter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/validation/ValidationUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiFfmpegUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/skill/Ai1SkillFileDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaScriptCreationModeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/rocketmq/TenantRocketMQConsumeMessageHook.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/model/Ai1ModelService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/vo/AiVideoMyPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/string/StrUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/statistics/vo/customer/CrmStatisticsCustomerContractSummaryRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14,34
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/util/CaseInsensitiveResultMap.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/websearch/AiBaiduWebSearchClientTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20,43-44,48,53,55,66
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/mysql/category/BpmCategoryMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+admin/src/config/axios/service.ts
+  s_5c4dd577b9a835::t_4d46750159a803 236
+  s_5c4dd577b9a835::t_ada3e33e146bb0 282
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/infra/logger/dto/ApiAccessLogCreateReqDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/BpmModelController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 143
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/config/YudaoMybatisAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/tongyi/TongYiSpeechModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/annotation/Idempotent.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/config/IdTypeEnvironmentPostProcessor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaTaskServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/encrypt/core/filter/ApiEncryptFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/util/PoiExcelUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/jimeng/JimengVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+admin/.gitignore
+  s_5c4dd577b9a835::t_eea635533a5119 20
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/customer/CrmCustomerController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 252
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/db/DataPermissionRuleHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/tongyi/TongYiTranscriptionModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/mysql/finance/ErpFinanceReceiptItemMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/config/YudaoSecurityAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31,80
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/vo/AiVideoGenerateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/LoginUser.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/rag/Ai1RagTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 56
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/knowledge/Ai1KnowledgeDocumentServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiUsageUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 45
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiDocumentUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+admin/src/views/Login/components/MobileForm.vue
+  s_5c4dd577b9a835::t_eea635533a5119 127
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/home/Ai1HomeService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/dataobject/followup/CrmFollowUpRecordDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/oauth2/dto/OAuth2AccessTokenCheckRespDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/rabbitmq/RabbitMQWebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/config/TenantProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicExtendReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmUserTaskApproveTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/framework/ai/config/YudaoAi1Properties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 7,9
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/spring/SpringUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ppt/vo/AiPptRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10,22
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/util/TenantUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/number/MoneyUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+docs/v1/本地联调环境与演示数据.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 3,10,24,139,143,190,263,367-368
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/controller/admin/skill/AiSkillControllerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/mysql/finance/ErpFinanceReceiptMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/minimax/MiniMaxSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/video/AiVideoTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/skill/AiSkillFileTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/framework/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/util/JdbcUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/handler/SelectSheetWriteHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 64,136
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/operatelog/core/service/LogRecordServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 64
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/dataobject/BaseDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/deepseek/DeepSeekOcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ocr/AiOcrController.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ppt/vo/AiPptRedrawReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/minimax/MiniMaxH3VideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-framework/yudao-spring-boot-starter-biz-ip/src/test/java/cn/iocoder/yudao/framework/ip/core/utils/AreaUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/banner/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/agent/Ai1AgentServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/rabbitmq/RabbitMQSseMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/mcp/Ai1McpService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/BpmTaskCandidateInvokerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 44
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/model/Ai1ModelServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ocr/vo/AiOcrRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9,45
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/enums/BpmnModelConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/encrypt/config/ApiEncryptProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/llm/Ai1LlmChatTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/knowledge/Ai1KnowledgeDocumentServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/dataobject/receivable/CrmReceivablePlanDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/DataPermissionRuleFactory.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-framework/yudao-spring-boot-starter-redis/src/main/java/cn/iocoder/yudao/framework/redis/core/TimeoutRedisCacheManager.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoHttpClientTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/util/DataPermissionUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+admin/src/views/ai/drama/project/index.vue
+  s_5c4dd577b9a835::t_eea635533a5119 3,10
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/service/SecurityFrameworkService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/speech/AiSpeechDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaStyleEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/midjourney/api/MidjourneyApiUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 49
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/behavior/BpmSequentialMultiInstanceBehavior.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27,36
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaAudioTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/redis/RedisWebSocketMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/interceptor/ForUpdateInnerInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/speech/AiSpeechMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/comment/BpmCommentService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/util/AiFfmpegUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaLocationMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpWarehouseDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/message/JsonWebSocketMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/message/BpmMessageEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/vo/AiVideoRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12,24
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/statistics/CrmStatisticsProductMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/minimax/MiniMaxHailuoVideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/keyresolver/RateLimiterKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/script/seata/src/main/java/cn/iocoder/yudao/module/system/seatademo/DemoSeataOrderService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/config/YudaoWebSecurityConfigurerAdapter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 44
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaVideoSubmissionMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/util/WebFrameworkUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/convert/DictConvert.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/handler/GlobalExceptionHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 61,340
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrResult.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/keyresolver/impl/ClientIpRateLimiterKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/jimeng/JimengVisualApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/deepseek/AiDeepSeekWebSearchClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+docs/v1/品牌直营小程序商城-实施方案.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 48,50
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/product/ErpProductCategoryDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/deepseek/DeepSeekOcrModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/number/NumberUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoTaskResult.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/websocket/core/sender/RedisWebSocketMessageSenderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+app/pages/goods/index.vue
+  s_5c4dd577b9a835::t_0eef33a34619b3 492,494-495,498,502-552,556,561,567,571
+  s_5c4dd577b9a835::t_a47c8791350c35 489-491
+  s_5c4dd577b9a835::t_42e4542689c919 493
+  s_5c4dd577b9a835::t_da55a04f69ca91 496-497
+  s_5c4dd577b9a835::t_b60a8edc0ddfa6 499-501
+  s_5c4dd577b9a835::t_306f6de6fb1dd4 553-555
+  s_5c4dd577b9a835::t_51dddbab3724a4 557-560
+  s_5c4dd577b9a835::t_c45ec0142673c3 562-566
+  s_5c4dd577b9a835::t_34106548964dc6 568-570
+  s_5c4dd577b9a835::t_b5dc1a5bff484a 572
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoOutput.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/keyresolver/impl/ServerNodeRateLimiterKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+admin/src/layout/components/ContextMenu/src/types/index.ts
+  s_5c4dd577b9a835::t_eea635533a5119 10
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/controller/SseControllerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+app/pages/goods/components/detail/detail-content-card.vue
+  s_5c4dd577b9a835::t_765757242da593 26-29,33-38,43
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/doubao/DouBaoSeedanceVideoApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/io/FileUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/logger/OperateLogCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/http/BpmSyncHttpRequestTrigger.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/model/Ai1ModelMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaSceneTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmCategoryServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/memory/Ai1MemoryArchiveToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/job/Ai1MemoryArchiveJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/session/Ai1SessionServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+admin/src/layout/components/Logo/src/Logo.vue
+  s_5c4dd577b9a835::t_eea635533a5119 19
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/expression/BpmTaskAssignStartUserExpression.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/rabbitmq/RabbitMQWebSocketMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/mcp/Ai1McpServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/AiAsrUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/model/Ai1ProviderServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/config/YudaoSseAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/oauth2/dto/OAuth2AccessTokenRespDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/framework/ai/config/Ai1AutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 7,11
+server/script/sharding/README.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicUploadReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/skill/Ai1SkillFileServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicGenerateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/demo/task/DemoDelegateExpressionTaskListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/session/Ai1SessionMessageDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/websearch/AiDeepSeekWebSearchClientTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/context/TransmittableThreadLocalSecurityContextHolderStrategy.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmProcessDefinitionService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/mapper/BaseMapperXTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24,134
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/BpmTrigger.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/doubao/DouBaoSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaStoryboardServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 66
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/sale/vo/returns/ErpSaleReturnRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,84,86
+server/yudao-framework/yudao-spring-boot-starter-job/src/main/java/cn/iocoder/yudao/framework/quartz/core/handler/JobHandlerInvoker.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/kling/KlingVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/AiModelFactoryImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 72
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/finance/ErpFinancePaymentDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/mysql/session/Ai1SessionMessageMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaChatTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/task/BpmProcessInstanceStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/video/AiVideoModeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/DictTypeConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/session/Ai1SessionMessageServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 46
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/video/AiVideoServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 78
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/tongyi/HappyHorseVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/model/AiToolMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/drama/vo/project/AiDramaComposeReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 47
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/skill/AiSkillServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/asr/AiAsrDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/tongyi/HappyHorseVideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/local/LocalWebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/filter/TokenAuthenticationFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaVisualAssetKindEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/speech/AiSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/model/AiModelServiceImplOcrTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/lock4j/core/Lock4jRedisKeyConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/mysql/finance/ErpAccountMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-job/src/main/java/cn/iocoder/yudao/framework/quartz/config/YudaoAsyncAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/home/Ai1HomeServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/minimax/MiniMaxHailuoVideoRequest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/script/seata/src/main/java/cn/iocoder/yudao/module/infra/seatademo/DemoSeataAccountMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpPurchaseOrderDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+app/.env.development
+  s_5c4dd577b9a835::t_c21e4d828c7d58 1-11
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmProcessInstanceQueryService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicLyricRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/script/sharding/src/main/java/cn/iocoder/yudao/module/infra/shardingdemo/DemoShardingOrderService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/scheduler/SseHeartbeatScheduler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-framework/yudao-spring-boot-starter-web/src/test/java/cn/iocoder/yudao/framework/web/core/handler/GlobalExceptionContentTypeResolverTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 54
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/tencent/TencentTranscriptionModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/infra/logger/ApiAccessLogCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ppt/vo/AiPptGenerateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/definition/BpmCategoryDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/MoonshotChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/stream/AbstractRedisStreamMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrPrompt.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-crm/src/test/resources/application-unit-test.yaml
+  s_5c4dd577b9a835::t_8086c7058e7e78 44,46
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaProjectDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25,151
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/purchase/vo/supplier/ErpSupplierSaveReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/sql/tools/README.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 114,122,143,160,171,176,188,192,204,210,215,229,232,276,285,301,323
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/apilog/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/minimax/MiniMaxH3VideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaAudioDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/redis/RateLimiterRedisDAO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/veo/VertexVeoVideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 45
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/BpmTaskCandidateInvoker.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/knowledge/Ai1KnowledgeBaseDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/tencent/TencentSpeechModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/purchase/vo/in/ErpPurchaseInRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,81,83
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/ppt/AiPptServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 61
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/dict/dto/DictDataRespDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/redis/IdempotentRedisDAO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/dept/DeptDataPermissionRuleCustomizer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/baidu/BaiduTranscriptionModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/instance/BpmProcessInstanceCopyPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/mcp/Ai1McpClientToolConcurrencyTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/dataobject/contact/CrmContactBusinessDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-common/src/test/java/cn/iocoder/yudao/framework/common/util/json/databind/TimestampLocalDateTimeDeserializerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/rag/Ai1RagToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaProjectServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 45,196,227
+server/yudao-framework/yudao-spring-boot-starter-biz-ip/src/main/java/cn/iocoder/yudao/framework/ip/core/Area.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpSupplierDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/VideoMockServer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/skill/AiSkillServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoException.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/redis/Ai1RedisKeyConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaScriptSourceEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/dict/DictDataCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/annotation/RateLimiter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/group/BpmUserGroupPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/stock/vo/in/ErpStockInRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31,59,61
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/framework/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/kafka/KafkaSseMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/finance/ErpFinanceReceiptDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/http/BpmHttpCallbackTrigger.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/keenable/AiKeenableWebSearchClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/util/ExcelUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/tongyi/TongYiWanVideoApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/image/AiImageInputRoleEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/permission/CrmOwnerRecordMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/finance/ErpFinanceReceiptItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+admin/src/views/ai/utils/utils.ts
+  s_5c4dd577b9a835::t_eea635533a5119 2
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/oa/BpmOALeaveService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/finance/vo/receipt/ErpFinanceReceiptRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 72,74
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/config/SqlInitializationTestConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/requestlog/AiRequestLogDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoTaskRef.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/mcp/Ai1McpClientToolRecoveryTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/AzureOpenAIChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+admin/src/views/mp/components/wx-reply/main.vue
+  s_5c4dd577b9a835::t_eea635533a5119 4
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/permission/CrmOwnerRecordService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/task/vo/instance/BpmProcessInstancePageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/service/definition/BpmUserGroupServiceTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27,104,110
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/websocket/core/sender/MQWebSocketMessageSenderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/permission/dto/DeptDataPermissionRespDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/model/AiApiKeyMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/config/YudaoAiProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/MiniMaxChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/datasource/config/YudaoDataSourceAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-security/src/main/java/cn/iocoder/yudao/framework/security/core/service/SecurityFrameworkServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+admin/src/views/mp/components/wx-voice-play/main.vue
+  s_5c4dd577b9a835::t_eea635533a5119 5
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/enums/RpcConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/knowledge/bo/AiKnowledgeSegmentSearchReqBO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/oa/vo/BpmOALeaveRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/ocr/AiOcrServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40,68,84
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockMoveDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-job/src/main/java/cn/iocoder/yudao/framework/quartz/core/service/JobLogFrameworkService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/infra/logger/ApiErrorLogCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaDirectorMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpPurchaseInDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/vo/AiVideoUpdateReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/mindmap/AiMindMapServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 55
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/knowledge/Ai1KnowledgeBaseServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/speech/vo/AiSpeechRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9,33
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/exception/enums/ServiceErrorCodeRange.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/knowledge/Ai1KnowledgeDocumentDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/test/resources/application-unit-test.yaml
+  s_5c4dd577b9a835::t_8086c7058e7e78 44,46
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/aop/DataPermissionContextHolder.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-monitor/src/main/java/cn/iocoder/yudao/framework/tracer/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/framework/permission/core/aop/CrmPermissionAspect.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 48
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ocr/vo/AiOcrPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/memory/Ai1MemoryArchiveTool.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 44
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/apilog/core/filter/ApiAccessLogFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 48
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/ppt/AiPptExportFormatEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/speech/AiSpeechUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/session/Ai1SessionStreamEventEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/oa/BpmOALeaveDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/config/RedisTestConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/object/PageUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/expression/BpmTaskAssignLeaderExpression.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/knowledge/Ai1KnowledgeBaseService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/session/SseEmitterSessionManagerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/util/FlowableUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 48
+admin/src/views/mp/components/wx-news/main.vue
+  s_5c4dd577b9a835::t_eea635533a5119 5
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpSaleOrderItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/definition/BpmProcessListenerDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+admin/src/views/Login/SocialLogin.vue
+  s_5c4dd577b9a835::t_eea635533a5119 211
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/util/MyBatisUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 264
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaMotionReferenceMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/openai/OpenAiDelegateChatModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/job/image/AiImageTimeoutJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/memory/Ai1MemoryService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/minimax/MiniMaxH3VideoApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/ppt/AiPptModeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/AiModelFactoryImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 138
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/kling/KlingVideoApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/mcp/Ai1McpDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/siliconflow/SiliconFlowOcrModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/logger/dto/OperateLogCreateReqDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 53
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/ocr/AiOcrMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/suno/SunoApiUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/gemini/GeminiChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-common/src/test/java/cn/iocoder/yudao/framework/common/util/json/JsonUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11,22,24
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/business/vo/business/CrmBusinessRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 97
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/minimax/MiniMaxSpeechModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/rabbitmq/RabbitMQSseMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/performance/CrmPerformanceConfigMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/speech/AiSpeechStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/definition/BpmUserGroupDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/filter/DemoFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaTaskTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/tencent/api/TencentTtsApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 44
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/memory/Ai1MemoryServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/aop/TenantIgnore.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/websocket/core/sender/LocalWebSocketMessageSenderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/util/AiImageUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/util/JdbcUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/music/vo/AiMusicPublicPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai1-springai/pom.xml
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/ppt/AiPptMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/script/seata/src/main/java/cn/iocoder/yudao/module/system/seatademo/DemoSeataOrderDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/knowledge/vo/knowledge/AiKnowledgeRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaCanvasServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/type/LongSetTypeHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/http/HttpUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/tool/function/WeatherQueryToolFunction.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/asr/AiAsrStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/script/seata/README.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/sale/vo/out/ErpSaleOutRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,84,86
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/sender/MQSseMessageSenderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/job/ppt/AiPptTimeoutJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/util/AiDocumentUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/customer/vo/customer/CrmCustomerRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 123
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/DifyChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/rabbitmq/RabbitMQWebSocketMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/enums/DbTypeEnumTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+admin/src/components/Echart/src/Echart.vue
+  s_5c4dd577b9a835::t_eea635533a5119 21
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/receivable/CrmReceivablePlanService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/product/vo/product/CrmProductRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 64,72
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/BpmTaskPageFlowableTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/service/definition/BpmFormServiceTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,194,201
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/baichuan/BaiChuanChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/message/BpmMessageServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/knowledge/Ai1KnowledgeBaseServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/model/AiToolServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/keyresolver/IdempotentKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/BpmUserTaskListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/DeepSeekChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmModelTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/baidu/BaiduSpeechModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/script/seata/src/main/java/cn/iocoder/yudao/module/infra/seatademo/DemoSeataAccountDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+admin/src/hooks/web/useCrud.ts
+  s_5c4dd577b9a835::t_eea635533a5119 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/behavior/BpmUserTaskActivityBehavior.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/clue/vo/CrmClueRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 117
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/statistics/CrmStatisticsProductServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 30
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/contact/CrmContactBusinessMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/speech/AiSpeechUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmUserGroupServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/json/databind/TimestampLocalDateTimeSerializer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36,44
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/ocr/AiOcrDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaTransitionTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/form/BpmFormUpdateTriggerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+app/README.md
+  s_5c4dd577b9a835::t_eea635533a5119 12-14,18,33,35
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/mcp/Ai1McpTransportEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-biz-ip/src/main/java/cn/iocoder/yudao/framework/ip/core/enums/AreaTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/AbstractWebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/performance/CrmPerformanceConfigService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-crm/src/test/java/cn/iocoder/yudao/module/crm/service/contract/CrmContractServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 57
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/veo/VertexVeoVideoApiTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/job/customer/CrmCustomerAutoPutPoolJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/session/Ai1SessionMessageRoleEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/ocr/AiOcrServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/mq/kafka/TenantKafkaEnvironmentPostProcessor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/api/task/dto/BpmProcessInstanceCreateReqDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+app/pages/goods/components/detail/detail-comment-card.vue
+  s_5c4dd577b9a835::t_765757242da593 69-72,76-81,86
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/DataPermissionRule.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/harness/skill/Ai1SkillToolFactory.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 52
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmProcessInstanceUpdateService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/idempotent/core/keyresolver/impl/ExpressionIdempotentKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/tongyi/TongYiOcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/form/BpmFormPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+admin/src/utils/constants.ts
+  s_5c4dd577b9a835::t_eea635533a5119 2
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/asr/vo/AiAsrRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+admin/src/views/mp/components/wx-material-select/main.vue
+  s_5c4dd577b9a835::t_eea635533a5119 4
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaProjectStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrStubServer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/AiWebFetchResponse.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/parallel/AiParallelWebSearchClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 50
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/security/TenantSecurityWebFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/ppt/AiPptServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 83
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/requestlog/dto/AiRequestLogCreateReqDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/api/task/BpmProcessInstanceApiImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-common/src/test/java/cn/iocoder/yudao/framework/common/util/string/StrUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/enums/skill/Ai1SkillFileTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/context/TenantContextHolder.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-crm/src/test/java/cn/iocoder/yudao/module/crm/service/receivable/CrmReceivableServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 52
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmProcessDefinitionServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 42
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/contact/CrmContactBusinessService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/tencent/TencentSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/dto/BpmFormFieldRespDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/tencent/TencentTranscriptionModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/mysql/definition/BpmProcessExpressionMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/model/AiApiKeyDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaScriptMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaAspectRatioEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/model/AiModelServiceImplImageTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaProjectService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-biz-ip/src/main/java/cn/iocoder/yudao/framework/ip/core/utils/AreaUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaAssetService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpSaleOutItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/pubsub/AbstractRedisChannelMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/model/Ai1ProviderServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/collection/MapUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/session/Ai1SessionMessageService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/system/oauth2/OAuth2TokenCommonApi.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockOutItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaStoryboardMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/BpmTaskEventListenerTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/swagger/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 4
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/tongyi/TongYiSpeechModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 44
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/form/BpmFormRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/xss/core/filter/XssRequestWrapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/enums/WebFilterOrderEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/tencent/TencentOcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 34
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/mimo/MiMoChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/web/core/handler/GlobalExceptionContentTypeResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/contract/CrmContractConfigService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/enums/BpmTaskCandidateStrategyEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/service/model/Ai1ModelServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 45
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/query/LambdaQueryWrapperXTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/requestlog/AiRequestLogStatusEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/video/AiVideoDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/dataobject/contact/CrmContactDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/minimax/MiniMaxChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/date/LocalDateTimeUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 33
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/GrokChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+app/.env.production
+  s_5c4dd577b9a835::t_c21e4d828c7d58 1-11
+server/script/docker-compose/docker-compose.yml
+  s_5c4dd577b9a835::t_8086c7058e7e78 1
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/local/LocalSseMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/drama/AiDramaAudioMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpSaleReturnDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/session/Ai1RedisBlockingReadIntegrationTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/purchase/ErpPurchaseInItemDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/sale/vo/order/ErpSaleOrderRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,77,79
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/video/vo/AiVideoPublicPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/session/Ai1SessionDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/doubao/DouBaoSpeechModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/websocket/core/session/WebSocketSessionHandlerDecoratorTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/zhipu/ZhiPuChatModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/asr/AiAsrServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/deepseek/DeepSeekSpeechModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/sale/ErpCustomerDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/HunYuanChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/config/YudaoRedisMQProducerAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/config/YudaoDataPermissionAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/skill/AiSkillMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/requestlog/AiRequestLogMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+admin/src/components/bpmnProcessDesigner/package/designer/ProcessDesigner.vue
+  s_5c4dd577b9a835::t_eea635533a5119 647
+server/script/sentinel/README.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/encrypt/core/filter/ApiDecryptRequestWrapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/rocketmq/RocketMQWebSocketMessageConsumer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+admin/src/components/Table/src/types.ts
+  s_5c4dd577b9a835::t_eea635533a5119 89
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaCharacterRoleLevelEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/core/KeyValue.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/session/Ai1SessionServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/BpmTaskCandidateStrategy.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/drama/AiDramaVideoSubmissionDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18,99
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/service/statistics/CrmStatisticsProductService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/controller/admin/definition/vo/process/BpmProcessDefinitionRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/followup/CrmFollowUpRecordMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/baidu/BaiduTranscriptionModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmTaskUpdateServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 81,1026,1031
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/asr/AiAsrService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/dal/dataobject/definition/BpmProcessExpressionDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/sender/kafka/KafkaSseMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/message/SseMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+admin/index.html
+  s_5c4dd577b9a835::t_eea635533a5119 9,13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmReturnApproveModeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-protection/src/main/java/cn/iocoder/yudao/framework/ratelimiter/core/keyresolver/impl/DefaultRateLimiterKeyResolver.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmUserTaskAssignEmptyHandlerTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/rule/dept/DeptDataPermissionRule.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 48
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/skill/AiSkillFileServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmTaskQueryServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 48,413
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/config/YudaoDeptDataPermissionAutoConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/ppt/vo/AiPptPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/agent/Ai1AgentService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/service/category/BpmCategoryServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 29
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/model/AiModelTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/asr/tongyi/TongYiTranscriptionModelTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/asr/vo/AiAsrPageReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/handler/JsonWebSocketMessageHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 28
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaStoryboardService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/siliconflow/SiliconFlowOcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/type/LongListTypeHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/codec/SseEventEncoder.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmProcessListenerService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/strategy/dept/BpmTaskCandidateStartUserSelectStrategy.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/api/event/BpmProcessInstanceStatusEventListener.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/skill/Ai1SkillToolFactoryTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/biz/infra/logger/dto/ApiErrorLogCreateReqDTO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/model/AiToolDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/tool/function/DirectoryListToolFunction.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/model/AiModelDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 121,143
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/mysql/finance/ErpFinancePaymentItemMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/test/java/cn/iocoder/yudao/framework/datapermission/core/aop/DataPermissionAnnotationInterceptorTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/mybatis/core/type/EncryptTypeHandler.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/task/BpmProcessInstanceUpdateServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 55,103,320
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/util/AiReasoningUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/LlamaChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/AiDramaAssetServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 83
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmProcessExpressionServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/redis/RedisKeyConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/OllamaChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/session/Ai1SessionMessageServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 38
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/dal/mysql/receivable/CrmReceivablePlanMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/mysql/skill/AiSkillFileMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-test/src/main/java/cn/iocoder/yudao/framework/test/core/ut/BaseMockitoUnitTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/OcrResponse.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/enums/definition/BpmModelFormTypeEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/util/SqlDialectUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 63,1672-1673,1682-1683,1685-1687
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/dataobject/stock/ErpStockInDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/enums/drama/AiDramaComposeStaleReasonEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/websearch/AiKeenableWebSearchClientTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 27,31
+server/yudao-framework/yudao-spring-boot-starter-biz-ip/src/main/java/cn/iocoder/yudao/framework/ip/package-info.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/image/MidjourneyApiTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/WebSocketPushMessage.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 10
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/jdbc/JdbcExceptionUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/ocr/volcengine/VolcEngineOcrModel.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 47
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/drama/bo/AiDramaStoryboardPlanRespBO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/dal/mysql/finance/ErpFinancePaymentMapper.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-framework/yudao-spring-boot-starter-biz-data-permission/src/main/java/cn/iocoder/yudao/framework/datapermission/core/aop/DataPermissionAnnotationInterceptor.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/service/knowledge/Ai1KnowledgeDocumentService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/.github/ISSUE_TEMPLATE/question.md
+  s_5c4dd577b9a835::t_8086c7058e7e78 10,16
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/session/SseCloseReasonEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9
+server/yudao-framework/yudao-spring-boot-starter-biz-tenant/src/main/java/cn/iocoder/yudao/framework/tenant/core/web/TenantContextWebFilter.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/enums/DocumentEnum.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 9,15
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/behavior/BpmParallelMultiInstanceBehavior.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 40
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/sender/redis/RedisWebSocketMessageSender.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 14
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/websocket/core/security/WebSocketAuthorizeRequestsCustomizer.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-erp/src/main/java/cn/iocoder/yudao/module/erp/controller/admin/purchase/vo/order/ErpPurchaseOrderRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 32,74,76
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/knowledge/bo/AiKnowledgeSegmentSearchRespBO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 8
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/test/java/cn/iocoder/yudao/framework/mybatis/core/query/LambdaUpdateWrapperXTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-framework/yudao-spring-boot-starter-web/src/main/java/cn/iocoder/yudao/framework/xss/config/XssProperties.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/trigger/form/BpmFormDeleteTrigger.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 25
+server/yudao-framework/yudao-spring-boot-starter-web/src/test/java/cn/iocoder/yudao/framework/encrypt/ApiEncryptTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 21
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/AiVideoLiveSmokeTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 77
+server/yudao-framework/yudao-common/src/main/java/cn/iocoder/yudao/framework/common/util/cache/CacheUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 13
+server/yudao-framework/yudao-spring-boot-starter-excel/src/test/java/cn/iocoder/yudao/framework/excel/core/handler/ColumnWidthMatchStyleStrategyTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/websearch/AiParallelWebSearchClientTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/codec/SseEventEncoderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 16
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/model/Ai1ProviderToolTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmProcessExpressionService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-framework/yudao-spring-boot-starter-excel/src/test/java/cn/iocoder/yudao/framework/excel/core/util/ExcelUtilsTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 41
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/requestlog/AiRequestLogService.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 15
+server/yudao-framework/yudao-spring-boot-starter-excel/src/main/java/cn/iocoder/yudao/framework/excel/core/convert/MoneyConvert.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/service/skill/AiSkillFileServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 31
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/enums/DictTypeConstants.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 6
+server/yudao-module-bpm/src/test/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/listener/BpmTriggerTaskDelegateTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 23
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/service/definition/BpmModelServiceImpl.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 64
+admin/src/components/DiyEditor/components/mobile/UserCard/index.vue
+  s_5c4dd577b9a835::t_eea635533a5119 8
+server/yudao-framework/yudao-spring-boot-starter-mybatis/src/main/java/cn/iocoder/yudao/framework/translate/core/TranslateUtils.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 12
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/controller/admin/knowledge/vo/knowledge/AiKnowledgeSaveReqVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 17,21
+server/yudao-framework/yudao-spring-boot-starter-mq/src/main/java/cn/iocoder/yudao/framework/mq/redis/core/job/RedisStreamMessageCleanupJob.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/DouBaoChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-crm/src/main/java/cn/iocoder/yudao/module/crm/controller/admin/receivable/vo/plan/CrmReceivablePlanRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 87
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/service/model/AiModelServiceImplTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 39
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/StepFunChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 26
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/redis/memory/Ai1MemoryLockRedisDAO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 18
+server/yudao-framework/yudao-spring-boot-starter-mq/src/test/java/cn/iocoder/yudao/framework/mq/redis/core/job/RedisPendingMessageResendJobTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 35
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/test/java/cn/iocoder/yudao/framework/sse/core/sender/SseMessageSenderTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/web/config/AiWebConfiguration.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 11
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/video/kling/KlingCredentials.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai1-springai/src/test/java/cn/iocoder/yudao/module/ai1/harness/rag/Ai1RagToolConcurrencyTest.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 37
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/dal/dataobject/model/Ai1ProviderDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 19
+server/yudao-module-ai/src/test/java/cn/iocoder/yudao/module/ai/framework/ai/core/model/chat/CozeChatModelTests.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-bpm/src/main/java/cn/iocoder/yudao/module/bpm/framework/flowable/core/candidate/strategy/other/BpmTaskCandidateExpressionStrategy.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 22
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/framework/ai/core/webserch/baidu/AiBaiduWebSearchClient.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 36
+server/yudao-framework/yudao-spring-boot-starter-websocket/src/main/java/cn/iocoder/yudao/framework/sse/core/session/SseConnection.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 20
+server/yudao-module-ai/src/main/java/cn/iocoder/yudao/module/ai/dal/dataobject/ppt/AiPptDO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+server/yudao-module-ai1-springai/src/main/java/cn/iocoder/yudao/module/ai1/controller/admin/session/vo/session/Ai1SessionRespVO.java
+  s_5c4dd577b9a835::t_8086c7058e7e78 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "06901778634cf0ec289c46ccf93ed1653a36fbb1",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
