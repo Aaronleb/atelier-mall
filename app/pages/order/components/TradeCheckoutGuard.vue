@@ -2,11 +2,9 @@
   <view class="v2-checkout-guard ss-p-24 ss-r-12 bg-white ss-m-y-16">
     <view class="guard-title ss-m-b-12">合规与交易确认</view>
     <label class="ss-flex ss-col-top" @tap="toggleAdultConfirm">
-      <checkbox
-        :checked="adultConfirmed"
-        color="#6b2d3c"
-        style="transform: scale(0.85); margin-top: 2rpx"
-      />
+      <view class="guard-checkbox" :class="{ 'guard-checkbox-checked': adultConfirmed }">
+        <text v-if="adultConfirmed" class="guard-checkbox-mark">✓</text>
+      </view>
       <view class="guard-text ss-m-l-8">
         我已年满 18 周岁，确认本次购买的酒类商品仅供成年人饮用，并已阅读同意
         <text class="guard-link" @tap.stop="goDoc('/pages/public/agreement')">《用户协议》</text>
@@ -119,6 +117,30 @@
     font-size: 28rpx;
     font-weight: 600;
     color: #2b2623;
+  }
+
+  .guard-checkbox {
+    width: 32rpx;
+    height: 32rpx;
+    flex-shrink: 0;
+    margin-top: 2rpx;
+    border: 2rpx solid #b9b1a6;
+    border-radius: 6rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .guard-checkbox-checked {
+    background: #6b2d3c;
+    border-color: #6b2d3c;
+  }
+
+  .guard-checkbox-mark {
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 1;
   }
 
   .guard-text {
