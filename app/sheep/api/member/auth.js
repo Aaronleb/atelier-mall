@@ -1,4 +1,5 @@
 import request from '@/sheep/request';
+import { getOrCreateVisitorId } from '@/sheep/helper/visitor';
 
 const AuthUtil = {
   // 使用手机 + 密码登录
@@ -6,7 +7,7 @@ const AuthUtil = {
     return request({
       url: '/member/auth/login',
       method: 'POST',
-      data,
+      data: { ...data, visitorId: getOrCreateVisitorId() },
       custom: {
         showSuccess: true,
         loadingMsg: '登录中',
@@ -19,7 +20,7 @@ const AuthUtil = {
     return request({
       url: '/member/auth/sms-login',
       method: 'POST',
-      data,
+      data: { ...data, visitorId: getOrCreateVisitorId() },
       custom: {
         showSuccess: true,
         loadingMsg: '登录中',
@@ -88,6 +89,7 @@ const AuthUtil = {
         type,
         code,
         state,
+        visitorId: getOrCreateVisitorId(),
       },
       custom: {
         showSuccess: true,
@@ -104,6 +106,7 @@ const AuthUtil = {
         phoneCode,
         loginCode,
         state,
+        visitorId: getOrCreateVisitorId(),
       },
       custom: {
         showSuccess: true,

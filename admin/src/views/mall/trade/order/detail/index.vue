@@ -34,6 +34,13 @@
         >
           调整价格
         </el-button>
+        <el-button
+          v-if="formData.status === TradeOrderStatusEnum.UNPAID.status"
+          type="danger"
+          @click="cancelOrder"
+        >
+          取消订单
+        </el-button>
         <el-button type="primary" @click="remark">备注</el-button>
         <!-- 待发货 -->
         <template v-if="formData.status! === TradeOrderStatusEnum.UNDELIVERED.status">
@@ -238,6 +245,7 @@ import { useTagsViewStore } from '@/store/modules/tagsView'
 import { DeliveryTypeEnum, TradeOrderStatusEnum } from '@/utils/constants'
 import * as DeliveryPickUpStoreApi from '@/api/mall/trade/delivery/pickUpStore'
 import { propTypes } from '@/utils/propTypes'
+import { ElMessageBox } from 'element-plus'
 
 defineOptions({ name: 'TradeOrderDetail' })
 
@@ -270,6 +278,13 @@ const updateRemarkForm = ref() // 订单备注表单 Ref
 const remark = () => {
   updateRemarkForm.value?.open(formData.value)
 }
+const cancelOrder = async () => {
+  await ElMessageBox.confirm('确认取消该待支付订单？取消后不可恢复。', '提示', { type: 'warning' })
+  await TradeOrderApi.cancelOrder(formData.value.id!)
+  message.success('订单已取消')
+  await getDetail()
+}
+
 const deliveryFormRef = ref() // 发货表单 Ref
 const delivery = () => {
   deliveryFormRef.value?.open(formData.value)

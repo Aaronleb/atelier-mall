@@ -37,6 +37,16 @@ public interface MemberSourceVisitLogMapper extends BaseMapperX<MemberSourceVisi
                 .orderByDesc(MemberSourceVisitLogDO::getId));
     }
 
+    default MemberSourceVisitLogDO selectLatestProductEntryByUserIdAndSpuId(Long userId, Long spuId) {
+        return selectOne(new LambdaQueryWrapperX<MemberSourceVisitLogDO>()
+                .eq(MemberSourceVisitLogDO::getUserId, userId)
+                .eq(MemberSourceVisitLogDO::getSpuId, spuId)
+                .eq(MemberSourceVisitLogDO::getEntryType, "PRODUCT_ENTRY")
+                .orderByDesc(MemberSourceVisitLogDO::getVisitTime)
+                .orderByDesc(MemberSourceVisitLogDO::getId)
+                .last("LIMIT 1"));
+    }
+
     default PageResult<MemberSourceVisitLogDO> selectPage(MemberSourceVisitLogPageReqVO reqVO) {
         return selectPage(reqVO, new LambdaQueryWrapperX<MemberSourceVisitLogDO>()
                 .eqIfPresent(MemberSourceVisitLogDO::getUserId, reqVO.getUserId())

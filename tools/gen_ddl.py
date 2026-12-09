@@ -2,7 +2,9 @@
 """从 MyBatis-Plus 实体类生成 MySQL DDL（用于本地/交付环境建表）。"""
 import re, os, glob, sys
 
-ROOT = '/Users/aaron/Documents/project/mall/ruoyi-vue-pro'
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(REPO_ROOT, 'server')
+OUT_FILE = os.path.join(REPO_ROOT, 'sql', 'mall-ddl.sql')
 MODULES = ['member', 'pay', 'mall']
 BT = chr(96)
 
@@ -109,5 +111,6 @@ for mod in MODULES:
         tables[table] = parent
         out.append(gen(table, parent, fields, path))
 out.insert(0, "-- generated %d tables\n" % len(tables))
-open('/Users/aaron/Documents/project/mall/sql/mall-ddl.sql', 'w', encoding='utf-8').write('\n'.join(out))
+os.makedirs(os.path.dirname(OUT_FILE), exist_ok=True)
+open(OUT_FILE, 'w', encoding='utf-8').write('\n'.join(out))
 print('tables:', len(tables))

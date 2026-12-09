@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception0;
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertList;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertSet;
@@ -112,6 +113,20 @@ public class TradeOrderController {
     @PreAuthorize("@ss.hasPermission('trade:order:update')")
     public CommonResult<Boolean> deliveryOrder(@RequestBody TradeOrderDeliveryReqVO deliveryReqVO) {
         tradeOrderUpdateService.deliveryOrder(deliveryReqVO);
+        return success(true);
+    }
+
+    @PutMapping("/cancel")
+    @Operation(summary = "管理员取消待支付订单")
+    @Parameter(name = "id", description = "订单编号", required = true)
+    @PreAuthorize("@ss.hasPermission('trade:order:update')")
+    public CommonResult<Boolean> cancelOrder(@RequestParam("id") Long id) {
+        TradeOrderDO order = tradeOrderQueryService.getOrder(id);
+        if (order == null) {
+            throw exception0(400, "订单不存在");
+        }
+        // 已支付订单请走售后/退款，不允许直接取消资金单
+        tradeOrderUpdateService.cancelOrderByMember(order.getUserId(), id);
         return success(true);
     }
 

@@ -82,6 +82,24 @@
       <el-form-item label="可跨场景叠加">
         <el-switch v-model="formData.stackable" />
       </el-form-item>
+      <el-form-item label="生效开始">
+        <el-date-picker
+          v-model="formData.effectiveStartTime"
+          type="datetime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          placeholder="留空表示立即生效"
+          class="!w-full"
+        />
+      </el-form-item>
+      <el-form-item label="生效结束">
+        <el-date-picker
+          v-model="formData.effectiveEndTime"
+          type="datetime"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          placeholder="留空表示长期有效"
+          class="!w-full"
+        />
+      </el-form-item>
       <el-form-item label="变更审计说明">
         <el-input v-model="formData.changeAuditRemark" type="textarea" :rows="2" placeholder="记录本次规则变更原因" />
       </el-form-item>
@@ -120,6 +138,8 @@ const formData = reactive<PointRewardRuleVO>({
   rewardPoint: 20,
   perUserLimit: 1,
   stackable: false,
+  effectiveStartTime: undefined,
+  effectiveEndTime: undefined,
   status: 0,
   changeAuditRemark: ''
 })
@@ -151,6 +171,8 @@ const openForm = (row?: PointRewardRuleVO) => {
       rewardPoint: 20,
       perUserLimit: 1,
       stackable: false,
+      effectiveStartTime: undefined,
+      effectiveEndTime: undefined,
       status: 0,
       changeAuditRemark: ''
     })

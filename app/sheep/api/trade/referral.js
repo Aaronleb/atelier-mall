@@ -22,6 +22,11 @@ const ReferralApi = {
       url: '/trade/referral/bind',
       method: 'POST',
       data,
+      custom: {
+        showError: false,
+        showLoading: false,
+        showSuccess: false,
+      },
     });
   },
 };

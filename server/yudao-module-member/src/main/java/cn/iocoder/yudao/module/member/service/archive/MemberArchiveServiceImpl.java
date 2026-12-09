@@ -234,6 +234,7 @@ public class MemberArchiveServiceImpl implements MemberArchiveService {
             export.setSourceName(vo.getSourceName());
             export.setCreateTime(vo.getCreateTime());
             export.setTagNames(CollUtil.isEmpty(vo.getTagNames()) ? "" : StrUtil.join(",", vo.getTagNames()));
+            export.setProfileAnswers(buildProfileAnswerSummary(user.getId()));
             list.add(export);
         }
         return list;
@@ -327,6 +328,37 @@ public class MemberArchiveServiceImpl implements MemberArchiveService {
         result.put("bySource", bySource);
         result.put("tagCount", memberTagMapper.selectList().size());
         return result;
+    }
+
+    /**
+     * 将会员画像答案拼成可导出的文本，如：口味偏好:干型、果香型；饮酒频次:偶尔
+     */
+    private String buildProfileAnswerSummary(Long userId) {
+        List<MemberProfileAnswerDO> answers = answerMapper.selectListByUserId(userId);
+        if (CollUtil.isEmpty(answers)) {
+            return "";
+        }
+        Map<Long, MemberProfileQuestionDO> questionMap = questionMapper.selectListAll().stream()
+                .collect(Collectors.toMap(MemberProfileQuestionDO::getId, q -> q, (a, b) -> a));
+        Map<Long, MemberProfileOptionDO> optionMap = optionMapper.selectListByQuestionIds(
+                        questionMap.keySet()).stream()
+                .collect(Collectors.toMap(MemberProfileOptionDO::getId, o -> o, (a, b) -> a));
+        List<String> parts = new ArrayList<>();
+        for (MemberProfileAnswerDO answer : answers) {
+            MemberProfileQuestionDO question = questionMap.get(answer.getQuestionId());
+            if (question == null) {
+                continue;
+            }
+            List<String> labels = new ArrayList<>();
+            for (Long optionId : parseIds(answer.getOptionIds())) {
+                MemberProfileOptionDO option = optionMap.get(optionId);
+                if (option != null) {
+                    labels.add(option.getLabel());
+                }
+            }
+            parts.add(question.getTitle() + ":" + StrUtil.join("、", labels));
+        }
+        return StrUtil.join("；", parts);
     }
 
     private List<Long> parseIds(String text) {

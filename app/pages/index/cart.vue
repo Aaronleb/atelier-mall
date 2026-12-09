@@ -65,6 +65,11 @@
                 />
               </template>
             </s-goods-item>
+            <view v-if="!state.editMode" class="sku-edit-row">
+              <button class="ss-reset-button sku-edit-btn" @tap="openSkuEditor(item)">
+                修改规格
+              </button>
+            </view>
           </view>
         </view>
       </view>
@@ -106,6 +111,42 @@
         </view>
       </su-fixed>
     </view>
+
+    <!-- 修改规格 -->
+    <su-popup
+      :show="state.skuEditor.show"
+      round="16"
+      :showClose="true"
+      @close="state.skuEditor.show = false"
+    >
+      <view class="sku-editor">
+        <view class="sku-editor-title">选择规格</view>
+        <view v-if="state.skuEditor.loading" class="sku-editor-empty">加载中...</view>
+        <view v-else-if="!state.skuEditor.skus.length" class="sku-editor-empty">
+          暂无可选规格
+        </view>
+        <scroll-view v-else scroll-y class="sku-editor-list">
+          <view
+            v-for="sku in state.skuEditor.skus"
+            :key="sku.id"
+            class="sku-option"
+            :class="{
+              'sku-option-active': state.skuEditor.selectedId === sku.id,
+              'sku-option-disabled': Number(sku.stock || 0) <= 0,
+            }"
+            @tap="chooseSku(sku)"
+          >
+            <view class="sku-option-name">
+              {{ sku.properties?.length ? sku.properties.map((p) => p.valueName).join(' ') : '默认规格' }}
+            </view>
+            <view class="sku-option-meta">
+              <text>￥{{ fen2yuan(sku.price) }}</text>
+              <text>{{ Number(sku.stock || 0) > 0 ? `库存 ${sku.stock}` : '已售罄' }}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </su-popup>
   </s-layout>
 </template>
 
@@ -132,6 +173,13 @@
     selectedIds: computed(() => cart.selectedIds),
     isAllSelected: computed(() => cart.isAllSelected),
     totalPriceSelected: computed(() => cart.totalPriceSelected),
+    skuEditor: {
+      show: false,
+      loading: false,
+      item: null,
+      skus: [],
+      selectedId: null,
+    },
   });
 
   // V2：失效/下架/库存不足独立判定，不阻塞其他有效商品结算
@@ -273,6 +321,36 @@
     cart.delete(state.selectedIds);
   }
 
+  async function openSkuEditor(item) {
+    state.skuEditor.item = item;
+    state.skuEditor.selectedId = item.sku?.id;
+    state.skuEditor.skus = [];
+    state.skuEditor.loading = true;
+    state.skuEditor.show = true;
+    try {
+      const res = await SpuApi.getSpuDetail(item.spu.id);
+      state.skuEditor.skus = res?.data?.skus || [];
+    } finally {
+      state.skuEditor.loading = false;
+    }
+  }
+
+  async function chooseSku(sku) {
+    if (Number(sku.stock || 0) <= 0) {
+      sheep.$helper.toast('该规格已售罄');
+      return;
+    }
+    if (sku.id === state.skuEditor.selectedId) {
+      state.skuEditor.show = false;
+      return;
+    }
+    const ok = await cart.replaceSku(state.skuEditor.item, sku);
+    if (ok) {
+      state.skuEditor.show = false;
+      sheep.$helper.toast('规格已更新');
+    }
+  }
+
   function getCartList() {
     cart.getList();
   }
@@ -337,6 +415,74 @@
         color: #999;
         font-size: 32rpx;
       }
+    }
+  }
+
+  .sku-edit-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 24rpx 16rpx;
+
+    .sku-edit-btn {
+      font-size: 24rpx;
+      color: #70776b;
+      border: 1rpx solid #d8d2c8;
+      border-radius: 24rpx;
+      padding: 6rpx 18rpx;
+      background: #fff;
+    }
+  }
+
+  .sku-editor {
+    padding: 32rpx 28rpx 40rpx;
+    background: #fff;
+
+    .sku-editor-title {
+      font-size: 34rpx;
+      font-weight: 600;
+      color: #16312b;
+      margin-bottom: 24rpx;
+    }
+
+    .sku-editor-empty {
+      padding: 40rpx 0;
+      text-align: center;
+      color: #999;
+      font-size: 26rpx;
+    }
+
+    .sku-editor-list {
+      max-height: 60vh;
+    }
+
+    .sku-option {
+      padding: 20rpx 24rpx;
+      margin-bottom: 16rpx;
+      border: 1rpx solid #e6e1d8;
+      border-radius: 16rpx;
+      background: #faf9f6;
+    }
+
+    .sku-option-active {
+      border-color: #70776b;
+      background: #f1f3ee;
+    }
+
+    .sku-option-disabled {
+      opacity: 0.45;
+    }
+
+    .sku-option-name {
+      font-size: 28rpx;
+      color: #333;
+    }
+
+    .sku-option-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8rpx;
+      font-size: 24rpx;
+      color: #999;
     }
   }
 </style>

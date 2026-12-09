@@ -43,6 +43,35 @@
           class="!w-240px"
         />
       </el-form-item>
+      <el-form-item label="会员编号" prop="userId">
+        <el-input-number
+          v-model="queryParams.userId"
+          placeholder="会员编号"
+          :min="1"
+          controls-position="right"
+          class="!w-180px"
+        />
+      </el-form-item>
+      <el-form-item label="业务编码" prop="bizId">
+        <el-input
+          v-model="queryParams.bizId"
+          placeholder="订单号/业务事件号"
+          clearable
+          @keyup.enter="handleQuery"
+          class="!w-220px"
+        />
+      </el-form-item>
+      <el-form-item label="发生时间" prop="createTime">
+        <el-date-picker
+          v-model="queryParams.createTime"
+          type="daterange"
+          value-format="YYYY-MM-DD HH:mm:ss"
+          :default-time="[new Date('1 00:00:00'), new Date('1 23:59:59')]"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          class="!w-340px"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon icon="ep:search" class="mr-5px" />
@@ -62,6 +91,14 @@
         </el-button>
         <el-button type="success" plain @click="reconcileRef?.open()">
           对账核查
+        </el-button>
+        <el-button
+          type="success"
+          plain
+          v-hasPermi="['point:record:query']"
+          @click="handleExport"
+        >
+          <Icon icon="ep:download" class="mr-5px" />导出流水
         </el-button>
       </el-form-item>
     </el-form>
@@ -115,6 +152,7 @@
 <script lang="ts" setup>
 import { DICT_TYPE, getIntDictOptions } from '@/utils/dict'
 import { dateFormatter } from '@/utils/formatTime'
+import download from '@/utils/download'
 import * as RecordApi from '@/api/member/point/record'
 import ManualAdjustDialog from '../components/ManualAdjustDialog.vue'
 import ReconcileDialog from '../components/ReconcileDialog.vue'
@@ -132,7 +170,10 @@ const queryParams = reactive({
   pageSize: 10,
   nickname: null,
   bizType: null,
-  title: null
+  title: null,
+  userId: undefined as number | undefined,
+  bizId: null,
+  createTime: undefined as string[] | undefined
 })
 const queryFormRef = ref() // 搜索的表单
 
@@ -158,6 +199,12 @@ const handleQuery = () => {
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
+}
+
+/** 导出积分流水 */
+const handleExport = async () => {
+  const data = await RecordApi.exportRecordExcel(queryParams)
+  download.excel(data, '会员积分流水.xlsx')
 }
 
 /** 初始化 **/

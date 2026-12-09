@@ -13,6 +13,7 @@ import cn.iocoder.yudao.module.member.dal.dataobject.profile.MemberProfileQuesti
 import cn.iocoder.yudao.module.member.dal.mysql.profile.MemberProfileAnswerMapper;
 import cn.iocoder.yudao.module.member.dal.mysql.profile.MemberProfileOptionMapper;
 import cn.iocoder.yudao.module.member.dal.mysql.profile.MemberProfileQuestionMapper;
+import cn.iocoder.yudao.module.member.service.point.MemberPointRewardRuleService;
 import cn.iocoder.yudao.module.member.service.thirdpartysync.MemberThirdPartySyncService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -46,6 +47,8 @@ public class MemberProfileServiceImpl implements MemberProfileService {
     private MemberProfileAnswerMapper answerMapper;
     @Resource
     private MemberThirdPartySyncService thirdPartySyncService;
+    @Resource
+    private MemberPointRewardRuleService pointRewardRuleService;
 
     @Override
     public AppMemberProfileQuestionnaireRespVO getQuestionnaire(Long userId) {
@@ -183,6 +186,25 @@ public class MemberProfileServiceImpl implements MemberProfileService {
             } catch (Exception ex) {
                 log.warn("[submitAnswers] 触发第三方同步失败（不影响商城资料保存）userId={}", userId, ex);
             }
+        }
+
+        // FR-040: 完善资料场景奖励。规则不存在/已停用/已发放时由规则服务内部幂等跳过；
+        // 奖励失败不得影响资料保存与购物主流程。
+        try {
+            List<MemberProfileQuestionDO> enabledQuestions = questionMapper.selectEnabledList();
+            if (!enabledQuestions.isEmpty()) {
+                Set<Long> answeredQuestionIds = answerMapper.selectListByUserId(userId).stream()
+                        .map(MemberProfileAnswerDO::getQuestionId)
+                        .collect(Collectors.toSet());
+                boolean completed = enabledQuestions.stream()
+                        .allMatch(question -> answeredQuestionIds.contains(question.getId()));
+                if (completed) {
+                    pointRewardRuleService.grantRewardByScene(userId, "TASK_PROFILE_COMPLETE",
+                            "profile:" + userId);
+                }
+            }
+        } catch (Exception ex) {
+            log.warn("[submitAnswers] 触发完善资料积分奖励失败（不影响资料保存）userId={}", userId, ex);
         }
     }
 

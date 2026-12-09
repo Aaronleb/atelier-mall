@@ -24,4 +24,10 @@ public class MemberPointRecordPageReqVO extends PageParam {
     @Schema(description = "积分标题", example = "呵呵")
     private String title;
 
+    @Schema(description = "业务编码（订单号/业务事件号）", example = "22706")
+    private String bizId;
+
+    @Schema(description = "发生时间范围")
+    private java.time.LocalDateTime[] createTime;
+
 }

@@ -16,3 +16,8 @@ export interface RecordVO {
 export const getRecordPage = async (params) => {
   return await request.get({ url: `/member/point/record/page`, params })
 }
+
+// 导出用户积分流水
+export const exportRecordExcel = async (params) => {
+  return await request.download({ url: `/member/point/record/export-excel`, params })
+}

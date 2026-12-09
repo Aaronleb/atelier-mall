@@ -63,6 +63,26 @@ const cart = defineStore('cart', {
       }
     },
 
+    // 修改购物车商品规格：删除旧 SKU 行后按原数量加入新 SKU
+    async replaceSku(oldItem, newSku) {
+      if (!oldItem || !newSku) {
+        return false;
+      }
+      const delRes = await CartApi.deleteCart(oldItem.id);
+      if (delRes.code !== 0) {
+        return false;
+      }
+      const addRes = await CartApi.addCart({
+        skuId: newSku.id,
+        count: oldItem.count || 1,
+      });
+      if (addRes.code === 0) {
+        await this.getList();
+        return true;
+      }
+      return false;
+    },
+
     // 移除购物车
     async delete(ids) {
       let idsTemp = '';

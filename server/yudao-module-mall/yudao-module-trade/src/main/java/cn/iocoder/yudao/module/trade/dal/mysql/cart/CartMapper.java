@@ -2,7 +2,10 @@ package cn.iocoder.yudao.module.trade.dal.mysql.cart;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.map.MapUtil;
+import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.mybatis.core.mapper.BaseMapperX;
+import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
+import cn.iocoder.yudao.module.trade.controller.admin.cart.vo.TradeCartPageReqVO;
 import cn.iocoder.yudao.module.trade.dal.dataobject.cart.CartDO;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -51,6 +54,16 @@ public interface CartMapper extends BaseMapperX<CartDO> {
         return selectList(new LambdaQueryWrapper<CartDO>()
                 .eq(CartDO::getUserId, userId)
                 .in(CartDO::getId, ids));
+    }
+
+    default PageResult<CartDO> selectPage(TradeCartPageReqVO reqVO) {
+        return selectPage(reqVO, new LambdaQueryWrapperX<CartDO>()
+                .eqIfPresent(CartDO::getUserId, reqVO.getUserId())
+                .eqIfPresent(CartDO::getSpuId, reqVO.getSpuId())
+                .eqIfPresent(CartDO::getSkuId, reqVO.getSkuId())
+                .eqIfPresent(CartDO::getSelected, reqVO.getSelected())
+                .betweenIfPresent(CartDO::getCreateTime, reqVO.getCreateTime())
+                .orderByDesc(CartDO::getId));
     }
 
     default void updateByIds(Collection<Long> ids, Long userId, CartDO updateObj) {

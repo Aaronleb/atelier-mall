@@ -92,7 +92,7 @@
 
 <script setup>
   import { reactive } from 'vue';
-  import { onShow } from '@dcloudio/uni-app';
+  import { onShow, onShareAppMessage, onShareTimeline } from '@dcloudio/uni-app';
   import ReferralApi from '@/sheep/api/trade/referral';
 
   const state = reactive({
@@ -142,13 +142,33 @@
     });
   };
 
+  const buildShareLink = () => {
+    const path = state.entry.sharePath || '';
+    if (!path) return '';
+    // #ifdef H5
+    return `${window.location.origin}${path}`;
+    // #endif
+    return path;
+  };
+
   const copyShareLink = () => {
-    if (!state.entry.sharePath) return;
+    const link = buildShareLink();
+    if (!link) return;
     uni.setClipboardData({
-      data: state.entry.sharePath,
+      data: link,
       success: () => uni.showToast({ title: '推荐链接已复制', icon: 'success' }),
     });
   };
+
+  onShareAppMessage(() => ({
+    title: '邀请你加入杯间酒里，新客首购得积分',
+    path: state.entry.sharePath || '/pages/index/index',
+  }));
+
+  onShareTimeline(() => ({
+    title: '邀请你加入杯间酒里，新客首购得积分',
+    query: (state.entry.sharePath || '').split('?')[1] || '',
+  }));
 
   onShow(() => {
     loadData();

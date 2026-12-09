@@ -22,5 +22,7 @@ public class MemberExportVO {
     private LocalDateTime createTime;
     @ExcelProperty("标签")
     private String tagNames;
+    @ExcelProperty("画像答案")
+    private String profileAnswers;
 
 }

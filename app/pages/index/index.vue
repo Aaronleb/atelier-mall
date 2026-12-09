@@ -68,6 +68,7 @@
   import $share from '@/sheep/platform/share';
   import ShopConfigApi from '@/sheep/api/trade/shopConfig';
   import SStateView from '@/sheep/components/s-state-view/s-state-view.vue';
+  import { rememberRefCode, bindPendingReferral } from '@/sheep/helper/referral';
 
   // 隐藏原生tabBar
   uni.hideTabBar({
@@ -150,12 +151,25 @@
   onLoad((options) => {
     loadSplash();
     // #ifdef MP
-    // 小程序识别二维码
+    // 小程序识别二维码（scene 支持 code=xxx&refCode=xxx）
     if (options.scene) {
-      const sceneParams = decodeURIComponent(options.scene).split('=');
-      options[sceneParams[0]] = sceneParams[1];
+      const scene = decodeURIComponent(options.scene);
+      scene.split('&').forEach((pair) => {
+        const index = pair.indexOf('=');
+        if (index > 0) {
+          options[pair.slice(0, index)] = pair.slice(index + 1);
+        }
+      });
     }
     // #endif
+
+    // 推荐入口：登录前先缓存推荐码，登录成功后由 user store 自动补绑
+    if (options.refCode) {
+      rememberRefCode(options.refCode);
+      if (sheep.$store('user').isLogin) {
+        bindPendingReferral();
+      }
+    }
 
     // 预览模板或首次加载模板
     if (options.templateId) {

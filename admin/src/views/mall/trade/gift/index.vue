@@ -127,12 +127,15 @@
             <div class="text-xs text-gray-500">{{ row.payerNickname || '-' }}</div>
           </template>
         </el-table-column>
-        <el-table-column align="center" label="收礼人（收礼方）" min-width="160">
+        <el-table-column align="center" label="收礼人（收礼方）" min-width="220">
           <template #default="{ row }">
             <template v-if="row.receiverUserId || row.receiverName">
               <div>ID: {{ row.receiverUserId || '免登领取' }}</div>
               <div class="text-xs text-gray-500">
                 {{ row.receiverName || row.receiverNickname || '-' }} {{ row.receiverMobile || '' }}
+              </div>
+              <div v-if="row.receiverDetailAddress" class="text-xs text-gray-500 mt-2px">
+                收货地址：{{ row.receiverDetailAddress }}
               </div>
             </template>
             <span v-else class="text-gray-400">待领取</span>

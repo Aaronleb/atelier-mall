@@ -154,6 +154,10 @@ export const deliveryOrder = async (data: DeliveryVO) => {
 }
 
 // 订单备注
+export const cancelOrder = async (id: number) => {
+  return await request.put({ url: '/trade/order/cancel', params: { id } })
+}
+
 export const updateOrderRemark = async (data: any) => {
   return await request.put({ url: `/trade/order/update-remark`, data })
 }

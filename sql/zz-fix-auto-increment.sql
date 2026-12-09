@@ -1,0 +1,13 @@
+-- 修复 tools/gen_ddl.py 早期产物中核心交易/支付表缺失 AUTO_INCREMENT 的问题
+-- 幂等：重复执行 ALTER 不会改变已有数据
+SET NAMES utf8mb4;
+
+ALTER TABLE `trade_order` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `trade_order_item` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `trade_after_sale` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `trade_cart` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `pay_order` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `pay_order_extension` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `pay_channel` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `pay_notify_log` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';
+ALTER TABLE `promotion_banner` MODIFY COLUMN `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id';

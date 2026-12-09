@@ -28,6 +28,8 @@ public interface MemberPointRecordMapper extends BaseMapperX<MemberPointRecordDO
                 .eqIfPresent(MemberPointRecordDO::getUserId, reqVO.getUserId())
                 .eqIfPresent(MemberPointRecordDO::getBizType, reqVO.getBizType())
                 .likeIfPresent(MemberPointRecordDO::getTitle, reqVO.getTitle())
+                .eqIfPresent(MemberPointRecordDO::getBizId, reqVO.getBizId())
+                .betweenIfPresent(MemberPointRecordDO::getCreateTime, reqVO.getCreateTime())
                 .orderByDesc(MemberPointRecordDO::getId));
     }
 

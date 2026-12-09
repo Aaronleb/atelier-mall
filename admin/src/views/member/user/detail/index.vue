@@ -70,7 +70,17 @@
     <template #header>
       <div class="card-header">
         <CardTitle title="会员档案" />
-        <el-button size="small" type="primary" @click="openTagDialog">人工打标</el-button>
+        <div>
+          <el-button size="small" type="primary" @click="openTagDialog">人工打标</el-button>
+          <el-button
+            size="small"
+            type="success"
+            v-hasPermi="['member:profile:update']"
+            @click="openProfileDialog"
+          >
+            编辑画像
+          </el-button>
+        </div>
       </div>
     </template>
     <el-descriptions :column="3" border>
@@ -123,6 +133,31 @@
     </template>
   </el-dialog>
 
+  <el-dialog v-model="profileVisible" title="编辑会员画像答案" width="640px">
+    <el-form v-loading="profileLoading" label-width="110px">
+      <el-empty v-if="profileQuestions.length === 0" description="暂无启用中的资料题目" />
+      <el-form-item v-for="question in profileQuestions" :key="question.id" :label="question.title">
+        <el-checkbox-group v-if="question.type === 2" v-model="profileAnswers[question.id]">
+          <el-checkbox
+            v-for="option in question.options"
+            :key="option.id"
+            :value="option.id"
+            :label="option.label"
+          />
+        </el-checkbox-group>
+        <el-radio-group v-else v-model="profileAnswers[question.id]">
+          <el-radio v-for="option in question.options" :key="option.id" :value="option.id">
+            {{ option.label }}
+          </el-radio>
+        </el-radio-group>
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="profileVisible = false">取消</el-button>
+      <el-button type="primary" :loading="profileSaving" @click="submitProfile">保存</el-button>
+    </template>
+  </el-dialog>
+
   <!-- 表单弹窗：添加/修改 -->
   <UserForm ref="formRef" @success="getUserData(id)" />
 </template>
@@ -148,6 +183,7 @@ import UserBalanceList from './UserBalanceList.vue'
 import { CardTitle } from '@/components/Card/index'
 import * as ArchiveApi from '@/api/member/archive'
 import * as TagApi from '@/api/member/tag'
+import * as ProfileApi from '@/api/member/profile'
 import { ElMessage } from 'element-plus'
 import { formatDate } from '@/utils/formatTime'
 
@@ -207,6 +243,52 @@ const addFollowRecord = async () => {
   ElMessage.success('已添加跟进记录')
   followContent.value = ''
   await loadArchive()
+}
+
+// 编辑会员画像答案
+const profileVisible = ref(false)
+const profileLoading = ref(false)
+const profileSaving = ref(false)
+const profileQuestions = ref<any[]>([])
+const profileAnswers = ref<Record<number, any>>({})
+
+const openProfileDialog = async () => {
+  profileVisible.value = true
+  profileLoading.value = true
+  try {
+    const [questions, answers] = await Promise.all([
+      ProfileApi.getQuestionList(),
+      ProfileApi.getMemberProfileAnswers(id),
+    ])
+    profileQuestions.value = questions || []
+    const nextAnswers: Record<number, any> = {}
+    for (const question of profileQuestions.value) {
+      const selected = (answers || {})[question.id] || []
+      nextAnswers[question.id] = question.type === 2 ? [...selected] : selected[0]
+    }
+    profileAnswers.value = nextAnswers
+  } finally {
+    profileLoading.value = false
+  }
+}
+
+const submitProfile = async () => {
+  const answers = profileQuestions.value
+    .map((question) => {
+      const value = profileAnswers.value[question.id]
+      const optionIds = Array.isArray(value) ? value : value ? [value] : []
+      return { questionId: question.id, optionIds }
+    })
+    .filter((item) => item.optionIds.length > 0)
+  profileSaving.value = true
+  try {
+    await ProfileApi.updateMemberProfileAnswers(id, answers)
+    ElMessage.success('画像答案已更新')
+    profileVisible.value = false
+    await loadArchive()
+  } finally {
+    profileSaving.value = false
+  }
 }
 
 /** 初始化 */

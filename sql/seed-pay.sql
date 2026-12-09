@@ -5,4 +5,4 @@ VALUES (1, 'mall', '商城', 0, 'http://127.0.0.1:48080/app-api/trade/order/upda
 
 DELETE FROM pay_channel WHERE code = 'mock';
 INSERT INTO pay_channel (id, app_id, code, status, config, fee_rate, remark, creator, create_time, updater, update_time, deleted, tenant_id)
-VALUES (1, 1, 'mock', 0, '{}', 0, '模拟支付', 'system', NOW(), 'system', NOW(), 0, 1);
+VALUES (1, 1, 'mock', 0, '{"@class":"cn.iocoder.yudao.module.pay.framework.pay.core.client.impl.NonePayClientConfig","name":"none-config"}', 0, '模拟支付', 'system', NOW(), 'system', NOW(), 0, 1);

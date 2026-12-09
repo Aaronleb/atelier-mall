@@ -11,8 +11,10 @@ import cn.iocoder.yudao.module.member.controller.app.productentry.vo.AppProductE
 import cn.iocoder.yudao.module.member.controller.app.source.vo.AppMemberSourceVisitReqVO;
 import cn.iocoder.yudao.module.member.dal.dataobject.productentry.ProductEntryDO;
 import cn.iocoder.yudao.module.member.dal.dataobject.productentry.ProductEntryEventDO;
+import cn.iocoder.yudao.module.member.dal.dataobject.source.MemberSourceVisitLogDO;
 import cn.iocoder.yudao.module.member.dal.mysql.productentry.ProductEntryEventMapper;
 import cn.iocoder.yudao.module.member.dal.mysql.productentry.ProductEntryMapper;
+import cn.iocoder.yudao.module.member.dal.mysql.source.MemberSourceVisitLogMapper;
 import cn.iocoder.yudao.module.member.service.source.MemberSourceService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -47,6 +49,8 @@ public class ProductEntryServiceImpl implements ProductEntryService {
     private ProductEntryEventMapper productEntryEventMapper;
     @Resource
     private MemberSourceService memberSourceService;
+    @Resource
+    private MemberSourceVisitLogMapper memberSourceVisitLogMapper;
     @Resource
     private JdbcTemplate jdbcTemplate;
 
@@ -267,6 +271,33 @@ public class ProductEntryServiceImpl implements ProductEntryService {
                     .build());
         } catch (Exception ex) {
             log.warn("[recordRegisterByVisitorIfPresent] 记录商品专属入口注册归因异常 visitorId={}", visitorId, ex);
+        }
+    }
+
+    @Override
+    public void recordOrderPaidByUser(Long userId, Long orderId, Integer payPrice, Collection<Long> spuIds) {
+        if (userId == null || orderId == null || CollUtil.isEmpty(spuIds)) {
+            return;
+        }
+        try {
+            for (Long spuId : new LinkedHashSet<>(spuIds)) {
+                if (spuId == null) {
+                    continue;
+                }
+                MemberSourceVisitLogDO visit = memberSourceVisitLogMapper
+                        .selectLatestProductEntryByUserIdAndSpuId(userId, spuId);
+                if (visit == null || StrUtil.isBlank(visit.getSourceCode())) {
+                    continue;
+                }
+                ProductEntryDO entry = productEntryMapper.selectByChannelCode(visit.getSourceCode());
+                if (entry == null || productEntryEventMapper.existsOrderPaid(entry.getId(), orderId)) {
+                    continue;
+                }
+                recordAttributionEvent(entry.getId(), entry.getChannelCode(), spuId, "ORDER_PAID",
+                        visit.getVisitorId(), userId, orderId, payPrice);
+            }
+        } catch (Exception ex) {
+            log.warn("[recordOrderPaidByUser] 订单支付入口归因异常 userId={} orderId={}", userId, orderId, ex);
         }
     }
 

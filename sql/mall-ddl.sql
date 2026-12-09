@@ -1,4 +1,4 @@
--- generated 74 tables
+-- generated 112 tables
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -12,6 +12,61 @@ CREATE TABLE `member_address` (
   `area_id` bigint COMMENT 'areaId',
   `detail_address` varchar(4096) COMMENT 'detailAddress',
   `default_status` bit(1) COMMENT 'defaultStatus',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_follow_record`;
+CREATE TABLE `member_follow_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `content` varchar(4096) COMMENT 'content',
+  `operator_id` bigint COMMENT 'operatorId',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_data_audit_log`;
+CREATE TABLE `member_data_audit_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `action_type` varchar(255) COMMENT 'actionType',
+  `operator_id` bigint COMMENT 'operatorId',
+  `query_params_json` varchar(4096) COMMENT 'queryParamsJson',
+  `field_scope` varchar(255) COMMENT 'fieldScope',
+  `record_count` int COMMENT 'recordCount',
+  `result_status` varchar(255) COMMENT 'resultStatus',
+  `remark` varchar(4096) COMMENT 'remark',
+  `operate_time` datetime COMMENT 'operateTime',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_consent_log`;
+CREATE TABLE `member_consent_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `agreement_version` varchar(255) COMMENT 'agreementVersion',
+  `privacy_version` varchar(255) COMMENT 'privacyVersion',
+  `adult_confirmed` bit(1) COMMENT 'adultConfirmed',
+  `consent_scene` varchar(255) COMMENT 'consentScene',
+  `consent_time` datetime COMMENT 'consentTime',
+  `ip` varchar(255) COMMENT 'ip',
+  `terminal` int COMMENT 'terminal',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -110,6 +165,121 @@ CREATE TABLE `member_level_record` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
 
+DROP TABLE IF EXISTS `trade_marketing_plan`;
+CREATE TABLE `trade_marketing_plan` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `name` varchar(255) COMMENT 'name',
+  `plan_date` date COMMENT 'planDate',
+  `theme` varchar(255) COMMENT 'theme',
+  `channel` varchar(255) COMMENT 'channel',
+  `target_tag_ids` varchar(1024) COMMENT 'targetTagIds',
+  `exclude_tag_ids` varchar(1024) COMMENT 'excludeTagIds',
+  `goods` varchar(255) COMMENT 'goods',
+  `benefit` varchar(255) COMMENT 'benefit',
+  `owner` varchar(255) COMMENT 'owner',
+  `status` int COMMENT 'status',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_marketing_record`;
+CREATE TABLE `trade_marketing_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `plan_id` bigint COMMENT 'planId',
+  `audience_count` int COMMENT 'audienceCount',
+  `audience_user_ids` varchar(1024) COMMENT 'audienceUserIds',
+  `sent_count` int COMMENT 'sentCount',
+  `feedback_count` int COMMENT 'feedbackCount',
+  `coupon_take_count` int COMMENT 'couponTakeCount',
+  `order_count` int COMMENT 'orderCount',
+  `executed_at` datetime COMMENT 'executedAt',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_point_budget`;
+CREATE TABLE `member_point_budget` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `budget_name` varchar(255) COMMENT 'budgetName',
+  `period_type` varchar(255) COMMENT 'periodType',
+  `period_key` varchar(255) COMMENT 'periodKey',
+  `start_time` datetime COMMENT 'startTime',
+  `end_time` datetime COMMENT 'endTime',
+  `total_budget` int COMMENT 'totalBudget',
+  `used_budget` int COMMENT 'usedBudget',
+  `warn_threshold_percent` int COMMENT 'warnThresholdPercent',
+  `exceed_policy` varchar(255) COMMENT 'exceedPolicy',
+  `status` int COMMENT 'status',
+  `warn_triggered` bit(1) COMMENT 'warnTriggered',
+  `exceed_count` int COMMENT 'exceedCount',
+  `last_warn_time` datetime COMMENT 'lastWarnTime',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_point_deficit_log`;
+CREATE TABLE `member_point_deficit_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `order_id` bigint COMMENT 'orderId',
+  `after_sale_id` bigint COMMENT 'afterSaleId',
+  `biz_type` int COMMENT 'bizType',
+  `idempotent_key` varchar(255) COMMENT 'idempotentKey',
+  `expected_deduct_point` int COMMENT 'expectedDeductPoint',
+  `actual_deduct_point` int COMMENT 'actualDeductPoint',
+  `deficit_point` int COMMENT 'deficitPoint',
+  `status` int COMMENT 'status',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_point_manual_adjust_log`;
+CREATE TABLE `member_point_manual_adjust_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `adjust_point` int COMMENT 'adjustPoint',
+  `before_point` int COMMENT 'beforePoint',
+  `after_point` int COMMENT 'afterPoint',
+  `reason` varchar(255) COMMENT 'reason',
+  `voucher_desc` varchar(255) COMMENT 'voucherDesc',
+  `operator_id` bigint COMMENT 'operatorId',
+  `operator_name` varchar(255) COMMENT 'operatorName',
+  `point_record_id` bigint COMMENT 'pointRecordId',
+  `status` int COMMENT 'status',
+  `fail_reason` varchar(255) COMMENT 'failReason',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
 DROP TABLE IF EXISTS `member_point_record`;
 CREATE TABLE `member_point_record` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
@@ -120,6 +290,149 @@ CREATE TABLE `member_point_record` (
   `description` varchar(4096) COMMENT 'description',
   `point` int COMMENT 'point',
   `total_point` int COMMENT 'totalPoint',
+  `idempotent_key` varchar(255) COMMENT 'idempotentKey',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_point_reward_rule`;
+CREATE TABLE `member_point_reward_rule` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `scene_code` varchar(255) COMMENT 'sceneCode',
+  `scene_name` varchar(255) COMMENT 'sceneName',
+  `reward_point` int COMMENT 'rewardPoint',
+  `per_user_limit` int COMMENT 'perUserLimit',
+  `stackable` bit(1) COMMENT 'stackable',
+  `effective_start_time` datetime COMMENT 'effectiveStartTime',
+  `effective_end_time` datetime COMMENT 'effectiveEndTime',
+  `status` int COMMENT 'status',
+  `version` int COMMENT 'version',
+  `change_audit_remark` varchar(4096) COMMENT 'changeAuditRemark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `mall_product_entry`;
+CREATE TABLE `mall_product_entry` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `name` varchar(255) COMMENT 'name',
+  `channel_code` varchar(255) COMMENT 'channelCode',
+  `spu_id` bigint COMMENT 'spuId',
+  `spu_name` varchar(255) COMMENT 'spuName',
+  `status` int COMMENT 'status',
+  `start_time` datetime COMMENT 'startTime',
+  `end_time` datetime COMMENT 'endTime',
+  `remark` varchar(4096) COMMENT 'remark',
+  `change_history_json` varchar(4096) COMMENT 'changeHistoryJson',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `mall_product_entry_event`;
+CREATE TABLE `mall_product_entry_event` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `entry_id` bigint COMMENT 'entryId',
+  `channel_code` varchar(255) COMMENT 'channelCode',
+  `spu_id` bigint COMMENT 'spuId',
+  `event_type` varchar(255) COMMENT 'eventType',
+  `visitor_id` varchar(255) COMMENT 'visitorId',
+  `user_id` bigint COMMENT 'userId',
+  `order_id` bigint COMMENT 'orderId',
+  `pay_price` int COMMENT 'payPrice',
+  `recognize_status` varchar(255) COMMENT 'recognizeStatus',
+  `event_time` datetime COMMENT 'eventTime',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_profile_answer`;
+CREATE TABLE `member_profile_answer` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `question_id` bigint COMMENT 'questionId',
+  `option_ids` varchar(1024) COMMENT 'optionIds',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_profile_option`;
+CREATE TABLE `member_profile_option` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `question_id` bigint COMMENT 'questionId',
+  `label` varchar(255) COMMENT 'label',
+  `value` varchar(255) COMMENT 'value',
+  `tag_id` bigint COMMENT 'tagId',
+  `sort` int COMMENT 'sort',
+  `status` int COMMENT 'status',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_profile_question`;
+CREATE TABLE `member_profile_question` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `title` varchar(255) COMMENT 'title',
+  `type` int COMMENT 'type',
+  `stage` int COMMENT 'stage',
+  `purpose` varchar(255) COMMENT 'purpose',
+  `collect_entry` varchar(255) COMMENT 'collectEntry',
+  `required` bit(1) COMMENT 'required',
+  `allow_third_party_sync` bit(1) COMMENT 'allowThirdPartySync',
+  `third_party_field_key` varchar(255) COMMENT 'thirdPartyFieldKey',
+  `field_version` int COMMENT 'fieldVersion',
+  `sort` int COMMENT 'sort',
+  `status` int COMMENT 'status',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `mall_v2_rule_config`;
+CREATE TABLE `mall_v2_rule_config` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `rule_key` varchar(255) COMMENT 'ruleKey',
+  `oq_code` varchar(255) COMMENT 'oqCode',
+  `module_name` varchar(255) COMMENT 'moduleName',
+  `rule_name` varchar(255) COMMENT 'ruleName',
+  `rule_value_json` varchar(4096) COMMENT 'ruleValueJson',
+  `frozen` bit(1) COMMENT 'frozen',
+  `public_visible` bit(1) COMMENT 'publicVisible',
+  `version` int COMMENT 'version',
+  `remark` varchar(4096) COMMENT 'remark',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -161,10 +474,114 @@ CREATE TABLE `member_sign_in_record` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
 
+DROP TABLE IF EXISTS `member_source`;
+CREATE TABLE `member_source` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `name` varchar(255) COMMENT 'name',
+  `code` varchar(255) COMMENT 'code',
+  `type` int COMMENT 'type',
+  `description` varchar(4096) COMMENT 'description',
+  `start_time` datetime COMMENT 'startTime',
+  `end_time` datetime COMMENT 'endTime',
+  `sort` int COMMENT 'sort',
+  `status` int COMMENT 'status',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_source_visit_log`;
+CREATE TABLE `member_source_visit_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `visitor_id` varchar(255) COMMENT 'visitorId',
+  `user_id` bigint COMMENT 'userId',
+  `source_id` bigint COMMENT 'sourceId',
+  `source_code` varchar(255) COMMENT 'sourceCode',
+  `entry_type` varchar(255) COMMENT 'entryType',
+  `spu_id` bigint COMMENT 'spuId',
+  `recognize_status` varchar(255) COMMENT 'recognizeStatus',
+  `unknown_reason` varchar(255) COMMENT 'unknownReason',
+  `bind_status` int COMMENT 'bindStatus',
+  `visit_time` datetime COMMENT 'visitTime',
+  `ip` varchar(255) COMMENT 'ip',
+  `terminal` int COMMENT 'terminal',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
 DROP TABLE IF EXISTS `member_tag`;
 CREATE TABLE `member_tag` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `name` varchar(255) COMMENT 'name',
+  `group_id` bigint COMMENT 'groupId',
+  `source_type` int COMMENT 'sourceType',
+  `status` int COMMENT 'status',
+  `sort` int COMMENT 'sort',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_tag_group`;
+CREATE TABLE `member_tag_group` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `name` varchar(255) COMMENT 'name',
+  `source_type` int COMMENT 'sourceType',
+  `sort` int COMMENT 'sort',
+  `status` int COMMENT 'status',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_user_tag`;
+CREATE TABLE `member_user_tag` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `tag_id` bigint COMMENT 'tagId',
+  `source_type` int COMMENT 'sourceType',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_third_party_sync_log`;
+CREATE TABLE `member_third_party_sync_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `masked_user_key` varchar(255) COMMENT 'maskedUserKey',
+  `biz_event` varchar(255) COMMENT 'bizEvent',
+  `field_version` int COMMENT 'fieldVersion',
+  `payload_summary` varchar(255) COMMENT 'payloadSummary',
+  `sync_status` varchar(255) COMMENT 'syncStatus',
+  `retryable` bit(1) COMMENT 'retryable',
+  `retry_count` int COMMENT 'retryCount',
+  `error_code` varchar(255) COMMENT 'errorCode',
+  `error_msg` varchar(255) COMMENT 'errorMsg',
+  `external_id` varchar(255) COMMENT 'externalId',
+  `idempotent_key` varchar(255) COMMENT 'idempotentKey',
+  `last_sync_time` datetime COMMENT 'lastSyncTime',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -198,6 +615,65 @@ CREATE TABLE `member_user` (
   `level_id` bigint COMMENT 'levelId',
   `experience` int COMMENT 'experience',
   `group_id` bigint COMMENT 'groupId',
+  `source_id` bigint COMMENT 'sourceId',
+  `first_source_code` varchar(255) COMMENT 'firstSourceCode',
+  `last_source_id` bigint COMMENT 'lastSourceId',
+  `last_source_code` varchar(255) COMMENT 'lastSourceCode',
+  `last_source_time` datetime COMMENT 'lastSourceTime',
+  `source_unknown_reason` varchar(255) COMMENT 'sourceUnknownReason',
+  `source_type` int COMMENT 'sourceType',
+  `source_scene` varchar(255) COMMENT 'sourceScene',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_wecom_config`;
+CREATE TABLE `member_wecom_config` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `enabled` bit(1) COMMENT 'enabled',
+  `corpid` varchar(255) COMMENT 'corpid',
+  `agent_id` varchar(255) COMMENT 'agentId',
+  `secret` varchar(255) COMMENT 'secret',
+  `sync_tags` bit(1) COMMENT 'syncTags',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_wecom_contact`;
+CREATE TABLE `member_wecom_contact` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `external_userid` varchar(255) COMMENT 'externalUserid',
+  `follow_user_id` varchar(255) COMMENT 'followUserId',
+  `status` int COMMENT 'status',
+  `last_sync_time` datetime COMMENT 'lastSyncTime',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `member_wecom_sync_log`;
+CREATE TABLE `member_wecom_sync_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `type` int COMMENT 'type',
+  `user_id` bigint COMMENT 'userId',
+  `detail` varchar(4096) COMMENT 'detail',
+  `status` int COMMENT 'status',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -228,7 +704,7 @@ CREATE TABLE `pay_app` (
 
 DROP TABLE IF EXISTS `pay_channel`;
 CREATE TABLE `pay_channel` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `code` varchar(255) COMMENT 'code',
   `status` int COMMENT 'status',
   `fee_rate` double COMMENT 'feeRate',
@@ -291,7 +767,7 @@ CREATE TABLE `pay_demo_withdraw` (
 
 DROP TABLE IF EXISTS `pay_notify_log`;
 CREATE TABLE `pay_notify_log` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `task_id` bigint COMMENT 'taskId',
   `notify_times` int COMMENT 'notifyTimes',
   `response` varchar(255) COMMENT 'response',
@@ -331,7 +807,7 @@ CREATE TABLE `pay_notify_task` (
 
 DROP TABLE IF EXISTS `pay_order`;
 CREATE TABLE `pay_order` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `app_id` bigint COMMENT 'appId',
   `channel_id` bigint COMMENT 'channelId',
   `channel_code` varchar(255) COMMENT 'channelCode',
@@ -364,7 +840,7 @@ CREATE TABLE `pay_order` (
 
 DROP TABLE IF EXISTS `pay_order_extension`;
 CREATE TABLE `pay_order_extension` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `no` varchar(255) COMMENT 'no',
   `order_id` bigint COMMENT 'orderId',
   `channel_id` bigint COMMENT 'channelId',
@@ -761,7 +1237,7 @@ CREATE TABLE `promotion_article` (
 
 DROP TABLE IF EXISTS `promotion_banner`;
 CREATE TABLE `promotion_banner` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `title` varchar(255) COMMENT 'title',
   `url` varchar(1024) COMMENT 'url',
   `pic_url` varchar(1024) COMMENT 'picUrl',
@@ -943,6 +1419,25 @@ CREATE TABLE `promotion_coupon` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
 
+DROP TABLE IF EXISTS `promotion_coupon_share`;
+CREATE TABLE `promotion_coupon_share` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `template_id` bigint COMMENT 'templateId',
+  `user_id` bigint COMMENT 'userId',
+  `token` varchar(255) COMMENT 'token',
+  `max_count` int COMMENT 'maxCount',
+  `taken_count` int COMMENT 'takenCount',
+  `expire_time` datetime COMMENT 'expireTime',
+  `status` int COMMENT 'status',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
 DROP TABLE IF EXISTS `promotion_coupon_template`;
 CREATE TABLE `promotion_coupon_template` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
@@ -1022,6 +1517,35 @@ CREATE TABLE `promotion_diy_page` (
   `remark` varchar(4096) COMMENT 'remark',
   `preview_pic_urls` varchar(1024) COMMENT 'previewPicUrls',
   `property` varchar(4096) COMMENT 'property',
+  `draft_property` varchar(4096) COMMENT 'draftProperty',
+  `published_version` int COMMENT 'publishedVersion',
+  `last_publish_time` datetime COMMENT 'lastPublishTime',
+  `last_publisher` varchar(255) COMMENT 'lastPublisher',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `promotion_diy_publish_log`;
+CREATE TABLE `promotion_diy_publish_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `page_id` bigint COMMENT 'pageId',
+  `page_name` varchar(255) COMMENT 'pageName',
+  `template_id` bigint COMMENT 'templateId',
+  `action_type` varchar(255) COMMENT 'actionType',
+  `operator_id` bigint COMMENT 'operatorId',
+  `operator_name` varchar(255) COMMENT 'operatorName',
+  `before_summary` varchar(255) COMMENT 'beforeSummary',
+  `after_summary` varchar(255) COMMENT 'afterSummary',
+  `target_check_passed` bit(1) COMMENT 'targetCheckPassed',
+  `target_check_detail` varchar(4096) COMMENT 'targetCheckDetail',
+  `publish_status` varchar(255) COMMENT 'publishStatus',
+  `fail_reason` varchar(255) COMMENT 'failReason',
+  `published_version` int COMMENT 'publishedVersion',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -1118,6 +1642,41 @@ CREATE TABLE `promotion_point_product` (
   `price` int COMMENT 'price',
   `stock` int COMMENT 'stock',
   `activity_status` int COMMENT 'activityStatus',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `promotion_point_exchange_record`;
+CREATE TABLE `promotion_point_exchange_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `rule_id` bigint COMMENT 'ruleId',
+  `coupon_id` bigint COMMENT 'couponId',
+  `coupon_template_id` bigint COMMENT 'couponTemplateId',
+  `point_cost` int COMMENT 'pointCost',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `promotion_point_exchange_rule`;
+CREATE TABLE `promotion_point_exchange_rule` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `coupon_template_id` bigint COMMENT 'couponTemplateId',
+  `coupon_name` varchar(255) COMMENT 'couponName',
+  `point_cost` int COMMENT 'pointCost',
+  `per_user_limit` int COMMENT 'perUserLimit',
+  `sort` int COMMENT 'sort',
+  `status` int COMMENT 'status',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -1265,7 +1824,7 @@ CREATE TABLE `trade_statistics` (
 
 DROP TABLE IF EXISTS `trade_after_sale`;
 CREATE TABLE `trade_after_sale` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `no` varchar(255) COMMENT 'no',
   `status` int COMMENT 'status',
   `way` int COMMENT 'way',
@@ -1289,6 +1848,8 @@ CREATE TABLE `trade_after_sale` (
   `refund_price` int COMMENT 'refundPrice',
   `pay_refund_id` bigint COMMENT 'payRefundId',
   `refund_time` datetime COMMENT 'refundTime',
+  `refund_fail_reason` varchar(255) COMMENT 'refundFailReason',
+  `refund_retry_count` int COMMENT 'refundRetryCount',
   `logistics_id` bigint COMMENT 'logisticsId',
   `logistics_no` varchar(255) COMMENT 'logisticsNo',
   `delivery_time` datetime COMMENT 'deliveryTime',
@@ -1385,6 +1946,53 @@ CREATE TABLE `trade_brokerage_withdraw` (
   `transfer_channel_code` varchar(255) COMMENT 'transferChannelCode',
   `transfer_time` datetime COMMENT 'transferTime',
   `transfer_error_msg` varchar(255) COMMENT 'transferErrorMsg',
+  `settle_batch_no` varchar(255) COMMENT 'settleBatchNo',
+  `settle_receipt_no` varchar(255) COMMENT 'settleReceiptNo',
+  `auditor` varchar(255) COMMENT 'auditor',
+  `settler` varchar(255) COMMENT 'settler',
+  `settle_time` datetime COMMENT 'settleTime',
+  `settle_fail_reason` varchar(255) COMMENT 'settleFailReason',
+  `balance_restored` bit(1) COMMENT 'balanceRestored',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_captain_apply`;
+CREATE TABLE `trade_captain_apply` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `apply_status` varchar(255) COMMENT 'applyStatus',
+  `real_name` varchar(255) COMMENT 'realName',
+  `contact_info` varchar(255) COMMENT 'contactInfo',
+  `apply_reason` varchar(255) COMMENT 'applyReason',
+  `agreement_version` varchar(255) COMMENT 'agreementVersion',
+  `audit_reason` varchar(255) COMMENT 'auditReason',
+  `auditor` varchar(255) COMMENT 'auditor',
+  `audit_time` datetime COMMENT 'auditTime',
+  `version` int COMMENT 'version',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_captain_apply_log`;
+CREATE TABLE `trade_captain_apply_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `apply_id` bigint COMMENT 'applyId',
+  `user_id` bigint COMMENT 'userId',
+  `before_status` varchar(255) COMMENT 'beforeStatus',
+  `after_status` varchar(255) COMMENT 'afterStatus',
+  `reason` varchar(255) COMMENT 'reason',
+  `operator` varchar(255) COMMENT 'operator',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -1396,7 +2004,7 @@ CREATE TABLE `trade_brokerage_withdraw` (
 
 DROP TABLE IF EXISTS `trade_cart`;
 CREATE TABLE `trade_cart` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `user_id` bigint COMMENT 'userId',
   `spu_id` bigint COMMENT 'spuId',
   `sku_id` bigint COMMENT 'skuId',
@@ -1429,6 +2037,25 @@ CREATE TABLE `trade_config` (
   `brokerage_withdraw_fee_percent` int COMMENT 'brokerageWithdrawFeePercent',
   `brokerage_frozen_days` int COMMENT 'brokerageFrozenDays',
   `brokerage_withdraw_types` varchar(1024) COMMENT 'brokerageWithdrawTypes',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_shop_config`;
+CREATE TABLE `trade_shop_config` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `splash_enabled` bit(1) COMMENT 'splashEnabled',
+  `splash_image` varchar(1024) COMMENT 'splashImage',
+  `splash_story` varchar(255) COMMENT 'splashStory',
+  `brand_story` varchar(255) COMMENT 'brandStory',
+  `search_hot_words` varchar(255) COMMENT 'searchHotWords',
+  `kefu_qrcode` varchar(255) COMMENT 'kefuQrcode',
+  `kefu_wecom` varchar(255) COMMENT 'kefuWecom',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -1529,9 +2156,86 @@ CREATE TABLE `trade_delivery_pick_up_store` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
 
+DROP TABLE IF EXISTS `trade_gift_audit_log`;
+CREATE TABLE `trade_gift_audit_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `gift_record_id` bigint COMMENT 'giftRecordId',
+  `order_id` bigint COMMENT 'orderId',
+  `action_type` varchar(255) COMMENT 'actionType',
+  `operator_id` bigint COMMENT 'operatorId',
+  `operator_type` varchar(255) COMMENT 'operatorType',
+  `before_status` varchar(255) COMMENT 'beforeStatus',
+  `after_status` varchar(255) COMMENT 'afterStatus',
+  `reason` varchar(255) COMMENT 'reason',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_gift_record`;
+CREATE TABLE `trade_gift_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `order_id` bigint COMMENT 'orderId',
+  `order_no` varchar(255) COMMENT 'orderNo',
+  `gift_token` varchar(255) COMMENT 'giftToken',
+  `payer_user_id` bigint COMMENT 'payerUserId',
+  `receiver_user_id` bigint COMMENT 'receiverUserId',
+  `gift_status` varchar(255) COMMENT 'giftStatus',
+  `gift_message` varchar(255) COMMENT 'giftMessage',
+  `expire_time` datetime COMMENT 'expireTime',
+  `claim_time` datetime COMMENT 'claimTime',
+  `receiver_name` varchar(255) COMMENT 'receiverName',
+  `receiver_mobile` varchar(255) COMMENT 'receiverMobile',
+  `receiver_area_id` int COMMENT 'receiverAreaId',
+  `receiver_detail_address` varchar(4096) COMMENT 'receiverDetailAddress',
+  `point_grant_status` varchar(255) COMMENT 'pointGrantStatus',
+  `point_owner` varchar(255) COMMENT 'pointOwner',
+  `point_amount` int COMMENT 'pointAmount',
+  `point_payer_granted` int COMMENT 'pointPayerGranted',
+  `point_receiver_granted` int COMMENT 'pointReceiverGranted',
+  `version` int COMMENT 'version',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_invoice`;
+CREATE TABLE `trade_invoice` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `order_id` bigint COMMENT 'orderId',
+  `type` int COMMENT 'type',
+  `title` varchar(255) COMMENT 'title',
+  `tax_no` varchar(255) COMMENT 'taxNo',
+  `content` varchar(4096) COMMENT 'content',
+  `amount` int COMMENT 'amount',
+  `email` varchar(255) COMMENT 'email',
+  `mobile` varchar(255) COMMENT 'mobile',
+  `status` int COMMENT 'status',
+  `file_url` varchar(1024) COMMENT 'fileUrl',
+  `remark` varchar(4096) COMMENT 'remark',
+  `audit_time` datetime COMMENT 'auditTime',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
 DROP TABLE IF EXISTS `trade_order`;
 CREATE TABLE `trade_order` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `no` varchar(255) COMMENT 'no',
   `type` int COMMENT 'type',
   `terminal` int COMMENT 'terminal',
@@ -1584,6 +2288,13 @@ CREATE TABLE `trade_order` (
   `combination_head_id` bigint COMMENT 'combinationHeadId',
   `combination_record_id` bigint COMMENT 'combinationRecordId',
   `point_activity_id` bigint COMMENT 'pointActivityId',
+  `adult_confirmed` bit(1) COMMENT 'adultConfirmed',
+  `gift_flag` bit(1) COMMENT 'giftFlag',
+  `gift_message` varchar(255) COMMENT 'giftMessage',
+  `gift_claim_token` varchar(255) COMMENT 'giftClaimToken',
+  `gift_claim_status` int COMMENT 'giftClaimStatus',
+  `gift_claim_time` datetime COMMENT 'giftClaimTime',
+  `gift_recipient_mobile` varchar(255) COMMENT 'giftRecipientMobile',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',
@@ -1595,7 +2306,7 @@ CREATE TABLE `trade_order` (
 
 DROP TABLE IF EXISTS `trade_order_item`;
 CREATE TABLE `trade_order_item` (
-  `id` bigint COMMENT 'id',
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
   `user_id` bigint COMMENT 'userId',
   `order_id` bigint COMMENT 'orderId',
   `cart_id` bigint COMMENT 'cartId',
@@ -1641,6 +2352,110 @@ CREATE TABLE `trade_order_log` (
   `after_status` int COMMENT 'afterStatus',
   `operate_type` int COMMENT 'operateType',
   `content` varchar(4096) COMMENT 'content',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_pay_reconcile_exception`;
+CREATE TABLE `trade_pay_reconcile_exception` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `order_id` bigint COMMENT 'orderId',
+  `order_no` varchar(255) COMMENT 'orderNo',
+  `pay_order_id` bigint COMMENT 'payOrderId',
+  `exception_type` varchar(255) COMMENT 'exceptionType',
+  `order_pay_price` int COMMENT 'orderPayPrice',
+  `actual_pay_price` int COMMENT 'actualPayPrice',
+  `handle_status` int COMMENT 'handleStatus',
+  `handle_remark` varchar(4096) COMMENT 'handleRemark',
+  `handler_user_id` bigint COMMENT 'handlerUserId',
+  `handle_time` datetime COMMENT 'handleTime',
+  `detail_message` varchar(4096) COMMENT 'detailMessage',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_member_referral_audit`;
+CREATE TABLE `trade_member_referral_audit` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `referral_id` bigint COMMENT 'referralId',
+  `invitee_user_id` bigint COMMENT 'inviteeUserId',
+  `old_referrer_user_id` bigint COMMENT 'oldReferrerUserId',
+  `new_referrer_user_id` bigint COMMENT 'newReferrerUserId',
+  `old_status` varchar(255) COMMENT 'oldStatus',
+  `new_status` varchar(255) COMMENT 'newStatus',
+  `reason` varchar(255) COMMENT 'reason',
+  `operator` varchar(255) COMMENT 'operator',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_member_referral`;
+CREATE TABLE `trade_member_referral` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `referrer_user_id` bigint COMMENT 'referrerUserId',
+  `invitee_user_id` bigint COMMENT 'inviteeUserId',
+  `entry_code` varchar(255) COMMENT 'entryCode',
+  `status` varchar(255) COMMENT 'status',
+  `first_order_id` bigint COMMENT 'firstOrderId',
+  `first_order_pay_price` int COMMENT 'firstOrderPayPrice',
+  `reward_point` int COMMENT 'rewardPoint',
+  `reward_time` datetime COMMENT 'rewardTime',
+  `revoke_time` datetime COMMENT 'revokeTime',
+  `rule_version` int COMMENT 'ruleVersion',
+  `remark` varchar(4096) COMMENT 'remark',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_task_config`;
+CREATE TABLE `trade_task_config` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `type` int COMMENT 'type',
+  `name` varchar(255) COMMENT 'name',
+  `description` varchar(4096) COMMENT 'description',
+  `weight` int COMMENT 'weight',
+  `status` int COMMENT 'status',
+  `condition_value` int COMMENT 'conditionValue',
+  `reward_coupon_template_ids` varchar(1024) COMMENT 'rewardCouponTemplateIds',
+  `reward_point` int COMMENT 'rewardPoint',
+  `creator` varchar(64) DEFAULT '' COMMENT '创建者',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updater` varchar(64) DEFAULT '' COMMENT '更新者',
+  `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `deleted` bit(1) NOT NULL DEFAULT b'0' COMMENT '是否删除',
+  `tenant_id` bigint NOT NULL DEFAULT 0 COMMENT '租户编号',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='auto-generated';
+
+DROP TABLE IF EXISTS `trade_task_record`;
+CREATE TABLE `trade_task_record` (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `user_id` bigint COMMENT 'userId',
+  `task_id` bigint COMMENT 'taskId',
+  `task_type` int COMMENT 'taskType',
+  `reward_coupon_ids` varchar(1024) COMMENT 'rewardCouponIds',
+  `reward_point` int COMMENT 'rewardPoint',
+  `claim_time` datetime COMMENT 'claimTime',
   `creator` varchar(64) DEFAULT '' COMMENT '创建者',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updater` varchar(64) DEFAULT '' COMMENT '更新者',

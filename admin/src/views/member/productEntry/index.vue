@@ -39,7 +39,7 @@
       </el-table-column>
       <el-table-column label="落地路径" min-width="220">
         <template #default="{ row }">
-          <span class="text-12px text-gray-500">{{ row.entryPath }}</span>
+          <span class="text-12px text-gray-500">{{ fullEntryUrl(row.entryPath) }}</span>
           <el-button link type="primary" class="ml-6px" @click="copyPath(row.entryPath)">复制</el-button>
         </template>
       </el-table-column>
@@ -169,10 +169,18 @@ const handleQuery = () => {
   getList()
 }
 
+const H5_BASE = String(import.meta.env.VITE_MALL_H5_DOMAIN || '').replace(/\/$/, '')
+
+const fullEntryUrl = (path?: string) => {
+  if (!path) return ''
+  if (/^https?:\/\//i.test(path)) return path
+  return `${H5_BASE}${path.startsWith('/') ? path : `/${path}`}`
+}
+
 const copyPath = (path?: string) => {
   if (!path) return
-  navigator.clipboard?.writeText(path)
-  ElMessage.success('落地路径已复制')
+  navigator.clipboard?.writeText(fullEntryUrl(path))
+  ElMessage.success('入口链接已复制')
 }
 
 const submitting = ref(false)

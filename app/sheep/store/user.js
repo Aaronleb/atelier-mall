@@ -9,6 +9,7 @@ import PayWalletApi from '@/sheep/api/pay/wallet';
 import OrderApi from '@/sheep/api/trade/order';
 import CouponApi from '@/sheep/api/promotion/coupon';
 import SourceApi from '@/sheep/api/member/source';
+import { bindPendingReferral } from '@/sheep/helper/referral';
 
 // 默认用户信息
 const defaultUserInfo = {
@@ -196,6 +197,9 @@ const user = defineStore('user', {
 
       // 绑定推广员
       $share.bindBrokerageUser();
+
+      // 补绑普通会员推荐关系（V2 FR-070）：登录前缓存的 refCode 在此消费
+      bindPendingReferral();
 
       // 补录来源（PRD B01 / V2 FR-021）：扫码/分享进入后先缓存 code，登录成功后写入首次/最近来源
       const pendingSourceCode =

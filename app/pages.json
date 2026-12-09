@@ -556,6 +556,17 @@
 					}
 				},
 				{
+					"path": "entry",
+					"style": {
+						"navigationBarTitleText": "商品入口"
+					},
+					"meta": {
+						"auth": false,
+						"title": "商品入口",
+						"group": "通用"
+					}
+				},
+				{
 					"path": "entry-invalid",
 					"style": {
 						"navigationBarTitleText": "入口提示"

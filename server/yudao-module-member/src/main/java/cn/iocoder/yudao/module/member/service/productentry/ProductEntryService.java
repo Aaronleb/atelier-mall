@@ -38,6 +38,12 @@ public interface ProductEntryService {
      */
     void recordRegisterByVisitorIfPresent(String visitorId, Long userId);
 
+    /**
+     * 订单支付成功后，按订单商品匹配用户最近一次商品入口访问并记录 ORDER_PAID 归因。
+     */
+    void recordOrderPaidByUser(Long userId, Long orderId, Integer payPrice,
+                               java.util.Collection<Long> spuIds);
+
     // ========== 前台解析 ==========
 
     /**

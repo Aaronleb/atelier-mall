@@ -22,6 +22,13 @@ public interface ProductEntryEventMapper extends BaseMapperX<ProductEntryEventDO
                 .orderByAsc(ProductEntryEventDO::getId));
     }
 
+    default boolean existsOrderPaid(Long entryId, Long orderId) {
+        return selectCount(new LambdaQueryWrapperX<ProductEntryEventDO>()
+                .eq(ProductEntryEventDO::getEntryId, entryId)
+                .eq(ProductEntryEventDO::getOrderId, orderId)
+                .eq(ProductEntryEventDO::getEventType, "ORDER_PAID")) > 0;
+    }
+
     default ProductEntryEventDO selectLatestVisitByVisitorId(String visitorId) {
         return selectOne(new LambdaQueryWrapperX<ProductEntryEventDO>()
                 .eq(ProductEntryEventDO::getVisitorId, visitorId)

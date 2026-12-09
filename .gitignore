@@ -40,3 +40,10 @@ server/yudao-server/src/main/resources/application-local.yaml.bak
 
 # 客户端商务材料（不公开）
 docs/品牌小程序商城_PRD*.docx
+
+# Python
+__pycache__/
+*.pyc
+
+# Redis 本地快照
+dump.rdb

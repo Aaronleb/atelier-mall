@@ -40,3 +40,15 @@ export const updateQuestion = async (data: ProfileQuestionVO) => {
 export const deleteQuestion = async (id: number) => {
   return await request.delete({ url: '/member/profile/question/delete', params: { id } })
 }
+
+export const getMemberProfileAnswers = async (userId: number) => {
+  return await request.get({ url: '/member/profile/answer/get', params: { userId } })
+}
+
+export const updateMemberProfileAnswers = async (userId: number, answers: any[]) => {
+  return await request.put({
+    url: '/member/profile/answer/update',
+    params: { userId },
+    data: { answers },
+  })
+}

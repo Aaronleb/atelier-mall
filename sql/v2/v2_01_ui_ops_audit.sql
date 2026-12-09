@@ -163,7 +163,7 @@ WHERE deleted = b'0' AND (
   OR permission LIKE 'system:role:%'
   OR permission LIKE 'system:menu:%'
   OR permission LIKE 'system:operate-log:query'
-  OR permission LIKE 'member:rule-config:%'
+  OR permission LIKE 'member:config:%'
 );
 
 -- 6.6 mall_ops_editor（5106）：仅装修查询/创建/更新草稿，严禁 5101 发布权限
