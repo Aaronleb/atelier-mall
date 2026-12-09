@@ -1,0 +1,22 @@
+admin/src/locales/zh-CN.ts
+  s_5c4dd577b9a835::t_9310f79868adbb 151
+  s_5c4dd577b9a835::t_570b4b9fc5a824 411
+admin/src/config/axios/service.ts
+  s_5c4dd577b9a835::t_f6ce1fb99e801a 69,78-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "24ff15313cec715838612ce3d605635ea76de679",
+  "prompts": {},
+  "sessions": {
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
