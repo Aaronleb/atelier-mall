@@ -1,0 +1,50 @@
+# ==============================================================================
+# 杯间酒里微信小程序商城 V2 — Wave 3 生产环境外部依赖切换配置模板
+# 使用方式：复制为 application-prod-v2.yaml 或通过环境变量/配置中心注入
+# 红线原则：
+#   1. 生产环境严禁启用 mock 支付通道；
+#   2. 第三方标签/私域平台未配置真实 URL 时，系统如实记录 EXTERNAL_NOT_CONFIGURED，严禁伪造成功；
+#   3. 所有密钥与证书必须由甲方密钥管理/挂载卷注入，禁止明文提交至 Git 仓库。
+# ==============================================================================
+
+spring:
+  profiles:
+    active: prod
+
+# 1. 微信小程序正式主体凭据（甲方提供：已认证企业主体 + 酒类经营类目）
+wx:
+  miniapp:
+    configs:
+      - appid: ${WX_MINIAPP_APPID:REPLACE_WITH_OFFICIAL_MINIAPP_APPID}
+        secret: ${WX_MINIAPP_SECRET:REPLACE_WITH_OFFICIAL_MINIAPP_SECRET}
+        msgDataFormat: JSON
+
+# 2. 微信支付 API v3 正式商户凭据（通过后台 pay_channel 同步配置 wx_lite，同时关闭 mock 渠道）
+#    正式 pay_channel.config 需填写：
+#      - appId:          ${WX_MINIAPP_APPID}
+#      - mchId:          ${WX_PAY_MCH_ID}
+#      - apiVersion:     v3
+#      - apiV3Key:       ${WX_PAY_API_V3_KEY}
+#      - privateKeyContent / certSerialNo / publicKeyContent (通过安全配置注入)
+yudao:
+  pay:
+    order-notify-url: https://${MALL_PROD_DOMAIN:api.example.com}/app-api/trade/order/update-paid
+    refund-notify-url: https://${MALL_PROD_DOMAIN:api.example.com}/app-api/trade/after-sale/update-refunded
+    disable-mock-channel: true
+
+  # 3. 第三方标签/私域平台真实对接配置（模块 04 · FR-032）
+  #    enabled=false 或 endpoint 为空时，ThirdPartyCrmSyncClient 明确返回 EXTERNAL_NOT_CONFIGURED
+  member:
+    crm-sync:
+      enabled: ${THIRD_PARTY_CRM_ENABLED:false}
+      endpoint: ${THIRD_PARTY_CRM_ENDPOINT:}
+      app-key: ${THIRD_PARTY_CRM_APP_KEY:}
+      app-secret: ${THIRD_PARTY_CRM_APP_SECRET:}
+      connect-timeout-ms: 3000
+      read-timeout-ms: 5000
+      max-retry-count: 3
+
+  # 4. 社交礼赠默认超时兜底（当 mall_v2_rule_config 未配置 expireHours 时生效）
+  trade:
+    gift:
+      claim-timeout-days: 3
