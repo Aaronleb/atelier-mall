@@ -57,6 +57,11 @@ public interface MemberUserMapper extends BaseMapperX<MemberUserDO> {
                 .betweenIfPresent(MemberUserDO::getCreateTime, reqVO.getCreateTime())
                 .eqIfPresent(MemberUserDO::getLevelId, reqVO.getLevelId())
                 .eqIfPresent(MemberUserDO::getGroupId, reqVO.getGroupId())
+                .eqIfPresent(MemberUserDO::getSourceId, reqVO.getFirstSourceId())
+                .eqIfPresent(MemberUserDO::getFirstSourceCode, reqVO.getFirstSourceCode())
+                .eqIfPresent(MemberUserDO::getLastSourceId, reqVO.getLastSourceId())
+                .eqIfPresent(MemberUserDO::getLastSourceCode, reqVO.getLastSourceCode())
+                .isNotNull(Boolean.TRUE.equals(reqVO.getSourceUnknownOnly()), MemberUserDO::getSourceUnknownReason)
                 .apply(CollUtil.isNotEmpty(reqVO.getTagIds()), tagIdSql, tagIdParams)
                 .orderByDesc(MemberUserDO::getId));
     }

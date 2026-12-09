@@ -142,6 +142,9 @@ public class MemberUserServiceImpl implements MemberUserService {
         memberUserMapper.insert(user);
 
         sendUserCreateMessageAfterCommit(user.getId());
+        // Wave 0 领域事件：注册路径同步触发来源归因与推荐绑定
+        applicationEventPublisher.publishEvent(
+                new MemberRegisteredEvent(this, user.getId(), mobile, registerIp, terminal));
         return user;
     }
 
@@ -352,6 +355,10 @@ public class MemberUserServiceImpl implements MemberUserService {
             throw new IllegalArgumentException("会员状态不正确");
         }
         memberUserMapper.updateById(MemberUserDO.builder().id(id).status(status).build());
+        // FR-020: 禁用账号立即失效其已有令牌，防止通过已有会话绕过限制
+        if (CommonStatusEnum.isDisable(status)) {
+            oauth2TokenApi.removeAccessToken(id, UserTypeEnum.MEMBER.getValue());
+        }
     }
 
     @Override

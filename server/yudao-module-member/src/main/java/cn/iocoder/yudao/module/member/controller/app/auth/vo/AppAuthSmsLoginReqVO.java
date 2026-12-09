@@ -55,4 +55,18 @@ public class AppAuthSmsLoginReqVO {
         return socialType == null || StrUtil.isNotEmpty(socialState);
     }
 
+    // ========== V2 协议留痕与访客来源关联（可选） ==========
+
+    @Schema(description = "用户协议版本号", example = "V2.0")
+    private String agreementVersion;
+
+    @Schema(description = "隐私政策版本号", example = "V2.0")
+    private String privacyVersion;
+
+    @Schema(description = "是否确认年满 18 周岁", example = "true")
+    private Boolean adultConfirmed;
+
+    @Schema(description = "访客标识（用于关联注册前访问来源）")
+    private String visitorId;
+
 }

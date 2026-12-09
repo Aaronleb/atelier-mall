@@ -2,6 +2,7 @@ package cn.iocoder.yudao.module.member.service.profile;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
 import cn.iocoder.yudao.module.member.controller.admin.profile.vo.MemberProfileQuestionRespVO;
 import cn.iocoder.yudao.module.member.controller.admin.profile.vo.MemberProfileQuestionSaveReqVO;
 import cn.iocoder.yudao.module.member.controller.app.profile.vo.AppMemberProfileQuestionnaireRespVO;
@@ -9,17 +10,10 @@ import cn.iocoder.yudao.module.member.controller.app.profile.vo.AppMemberProfile
 import cn.iocoder.yudao.module.member.dal.dataobject.profile.MemberProfileAnswerDO;
 import cn.iocoder.yudao.module.member.dal.dataobject.profile.MemberProfileOptionDO;
 import cn.iocoder.yudao.module.member.dal.dataobject.profile.MemberProfileQuestionDO;
-import cn.iocoder.yudao.module.member.dal.dataobject.tag.MemberTagDO;
-import cn.iocoder.yudao.module.member.dal.dataobject.tag.MemberTagGroupDO;
-import cn.iocoder.yudao.module.member.dal.dataobject.tag.MemberUserTagDO;
-import cn.iocoder.yudao.module.member.dal.dataobject.user.MemberUserDO;
 import cn.iocoder.yudao.module.member.dal.mysql.profile.MemberProfileAnswerMapper;
 import cn.iocoder.yudao.module.member.dal.mysql.profile.MemberProfileOptionMapper;
 import cn.iocoder.yudao.module.member.dal.mysql.profile.MemberProfileQuestionMapper;
-import cn.iocoder.yudao.module.member.dal.mysql.tag.MemberTagGroupMapper;
-import cn.iocoder.yudao.module.member.dal.mysql.tag.MemberTagMapper;
-import cn.iocoder.yudao.module.member.dal.mysql.tag.MemberUserTagMapper;
-import cn.iocoder.yudao.module.member.dal.mysql.user.MemberUserMapper;
+import cn.iocoder.yudao.module.member.service.thirdpartysync.MemberThirdPartySyncService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,20 +23,20 @@ import org.springframework.validation.annotation.Validated;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception;
 import static cn.iocoder.yudao.framework.common.exception.util.ServiceExceptionUtil.exception0;
-import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertList;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertSet;
+import static cn.iocoder.yudao.module.member.enums.ErrorCodeConstants.PROFILE_FIELD_IN_USE_CANNOT_DELETE;
 
 /**
- * 动态画像 Service 实现类（PRD B02）
+ * 会员原始资料采集与字段配置 Service 实现类（V2 FR-030 ~ FR-032）
+ * <p>
+ * 遵守 V2 Out of Scope：商城仅维护原始资料字段与第三方同步队列，不另建独立标签运营平台。
  */
 @Service
 @Validated
 @Slf4j
 public class MemberProfileServiceImpl implements MemberProfileService {
-
-    private static final Integer SOURCE_TYPE_PROFILE = 1;
-    private static final String PROFILE_TAG_GROUP_NAME = "画像标签";
 
     @Resource
     private MemberProfileQuestionMapper questionMapper;
@@ -51,13 +45,7 @@ public class MemberProfileServiceImpl implements MemberProfileService {
     @Resource
     private MemberProfileAnswerMapper answerMapper;
     @Resource
-    private MemberTagMapper tagMapper;
-    @Resource
-    private MemberTagGroupMapper tagGroupMapper;
-    @Resource
-    private MemberUserTagMapper userTagMapper;
-    @Resource
-    private MemberUserMapper userMapper;
+    private MemberThirdPartySyncService thirdPartySyncService;
 
     @Override
     public AppMemberProfileQuestionnaireRespVO getQuestionnaire(Long userId) {
@@ -70,10 +58,11 @@ public class MemberProfileServiceImpl implements MemberProfileService {
             resp.setTotalCount(0);
             return resp;
         }
-        List<MemberProfileOptionDO> options = optionMapper.selectListByQuestionIds(convertSet(questions, MemberProfileQuestionDO::getId));
+        List<MemberProfileOptionDO> options = optionMapper.selectListByQuestionIds(
+                convertSet(questions, MemberProfileQuestionDO::getId));
         Map<Long, List<MemberProfileOptionDO>> optionMap = options.stream()
                 .collect(Collectors.groupingBy(MemberProfileOptionDO::getQuestionId));
-        // 题目
+
         List<AppMemberProfileQuestionnaireRespVO.Question> questionVOs = new ArrayList<>();
         for (MemberProfileQuestionDO question : questions) {
             AppMemberProfileQuestionnaireRespVO.Question vo = new AppMemberProfileQuestionnaireRespVO.Question();
@@ -81,6 +70,11 @@ public class MemberProfileServiceImpl implements MemberProfileService {
             vo.setTitle(question.getTitle());
             vo.setType(question.getType());
             vo.setStage(question.getStage());
+            vo.setPurpose(StrUtil.blankToDefault(question.getPurpose(), "用于了解您的偏好，提供更合适的商品与服务推荐"));
+            vo.setCollectEntry(StrUtil.blankToDefault(question.getCollectEntry(), "PROFILE_PAGE"));
+            vo.setRequired(Boolean.TRUE.equals(question.getRequired()));
+            vo.setAllowThirdPartySync(Boolean.TRUE.equals(question.getAllowThirdPartySync()));
+
             List<AppMemberProfileQuestionnaireRespVO.Option> optionVOs = new ArrayList<>();
             for (MemberProfileOptionDO option : optionMap.getOrDefault(question.getId(), Collections.emptyList())) {
                 if (!Objects.equals(0, option.getStatus())) {
@@ -94,7 +88,7 @@ public class MemberProfileServiceImpl implements MemberProfileService {
             vo.setOptions(optionVOs);
             questionVOs.add(vo);
         }
-        // 答案
+
         List<MemberProfileAnswerDO> answers = answerMapper.selectListByUserId(userId);
         Set<Long> questionIds = convertSet(questions, MemberProfileQuestionDO::getId);
         List<AppMemberProfileQuestionnaireRespVO.Answer> answerVOs = new ArrayList<>();
@@ -117,7 +111,8 @@ public class MemberProfileServiceImpl implements MemberProfileService {
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void submitAnswers(Long userId, AppMemberProfileSubmitReqVO reqVO) {
-        if (CollUtil.isEmpty(reqVO.getAnswers())) {
+        if (reqVO == null || CollUtil.isEmpty(reqVO.getAnswers())) {
+            // FR-030: 非必要资料允许跳过，空提交不报错
             return;
         }
         List<MemberProfileQuestionDO> questions = questionMapper.selectEnabledList();
@@ -127,81 +122,68 @@ public class MemberProfileServiceImpl implements MemberProfileService {
         Map<Long, List<MemberProfileOptionDO>> optionMap = allOptions.stream()
                 .collect(Collectors.groupingBy(MemberProfileOptionDO::getQuestionId));
 
+        Map<String, Object> syncFields = new LinkedHashMap<>();
+        List<String> missingMappingKeys = new ArrayList<>();
+        int maxVersion = 1;
+
         for (AppMemberProfileSubmitReqVO.Item item : reqVO.getAnswers()) {
             MemberProfileQuestionDO question = questionMap.get(item.getQuestionId());
             if (question == null) {
                 continue;
             }
             List<Long> newOptionIds = item.getOptionIds() == null ? Collections.emptyList() : item.getOptionIds();
-            // 校验选项归属
-            Set<Long> validOptionIds = convertSet(optionMap.getOrDefault(question.getId(), Collections.emptyList()),
-                    MemberProfileOptionDO::getId);
-            if (!validOptionIds.containsAll(newOptionIds)) {
+            List<MemberProfileOptionDO> qOptions = optionMap.getOrDefault(question.getId(), Collections.emptyList());
+            Map<Long, MemberProfileOptionDO> validOptionMap = qOptions.stream()
+                    .collect(Collectors.toMap(MemberProfileOptionDO::getId, o -> o, (a, b) -> a));
+            if (!validOptionMap.keySet().containsAll(newOptionIds)) {
                 throw exception0(400, "选项不正确：" + question.getTitle());
             }
             if (Objects.equals(1, question.getType()) && newOptionIds.size() > 1) {
                 throw exception0(400, "单选题只能选择一个选项：" + question.getTitle());
             }
-            // 旧答案
+            // 保存原始资料答案
             MemberProfileAnswerDO oldAnswer = answerMapper.selectByUserIdAndQuestionId(userId, question.getId());
-            List<Long> oldOptionIds = oldAnswer != null ? parseIds(oldAnswer.getOptionIds()) : Collections.emptyList();
-            // 同步标签
-            syncQuestionTags(userId, questionMap, optionMap, question.getId(), oldOptionIds, newOptionIds);
-            // 保存答案
             String optionIdsText = StrUtil.join(",", newOptionIds);
             if (oldAnswer == null) {
-                answerMapper.insert(MemberProfileAnswerDO.builder().userId(userId)
-                        .questionId(question.getId()).optionIds(optionIdsText).build());
+                answerMapper.insert(MemberProfileAnswerDO.builder()
+                        .userId(userId)
+                        .questionId(question.getId())
+                        .optionIds(optionIdsText)
+                        .build());
             } else {
-                answerMapper.updateById(MemberProfileAnswerDO.builder().id(oldAnswer.getId())
-                        .optionIds(optionIdsText).build());
+                answerMapper.updateById(MemberProfileAnswerDO.builder()
+                        .id(oldAnswer.getId())
+                        .optionIds(optionIdsText)
+                        .build());
             }
-        }
-    }
 
-    /**
-     * 同步某道题的标签：移除旧选项中不再选中的标签，添加新选中的标签
-     */
-    private void syncQuestionTags(Long userId, Map<Long, MemberProfileQuestionDO> questionMap,
-                                  Map<Long, List<MemberProfileOptionDO>> optionMap, Long questionId,
-                                  List<Long> oldOptionIds, List<Long> newOptionIds) {
-        Map<Long, MemberProfileOptionDO> options = optionMap.getOrDefault(questionId, Collections.emptyList())
-                .stream().collect(Collectors.toMap(MemberProfileOptionDO::getId, o -> o, (a, b) -> a));
-        List<Long> oldTagIds = oldOptionIds.stream().map(options::get).filter(Objects::nonNull)
-                .map(MemberProfileOptionDO::getTagId).filter(Objects::nonNull).collect(Collectors.toList());
-        List<Long> newTagIds = newOptionIds.stream().map(options::get).filter(Objects::nonNull)
-                .map(MemberProfileOptionDO::getTagId).filter(Objects::nonNull).collect(Collectors.toList());
-        // 需要移除的：旧标签中不在新集合
-        List<Long> removeTagIds = oldTagIds.stream().filter(tagId -> !newTagIds.contains(tagId)).collect(Collectors.toList());
-        // 需要新增的：新标签中不在旧集合
-        List<Long> addTagIds = newTagIds.stream().filter(tagId -> !oldTagIds.contains(tagId)).collect(Collectors.toList());
-        if (!removeTagIds.isEmpty()) {
-            userTagMapper.deleteByUserIdAndTagIds(userId, removeTagIds);
-        }
-        for (Long tagId : addTagIds) {
-            if (userTagMapper.selectByUserIdAndTagId(userId, tagId) != null) {
-                continue;
-            }
-            // 优先恢复软删除的关联，避免 uk_user_tag 唯一键冲突
-            if (userTagMapper.restoreTag(userId, tagId) > 0) {
-                continue;
-            }
-            userTagMapper.insert(MemberUserTagDO.builder().userId(userId).tagId(tagId)
-                    .sourceType(SOURCE_TYPE_PROFILE).build());
-        }
-        // 同步 member_user.tag_ids 聚合字段
-        MemberUserDO user = userMapper.selectById(userId);
-        if (user == null) {
-            return;
-        }
-        List<Long> tagIds = user.getTagIds() == null ? new ArrayList<>() : new ArrayList<>(user.getTagIds());
-        tagIds.removeAll(removeTagIds);
-        for (Long tagId : addTagIds) {
-            if (!tagIds.contains(tagId)) {
-                tagIds.add(tagId);
+            // 收集允许同步第三方的授权字段
+            if (Boolean.TRUE.equals(question.getAllowThirdPartySync())) {
+                if (question.getFieldVersion() != null && question.getFieldVersion() > maxVersion) {
+                    maxVersion = question.getFieldVersion();
+                }
+                if (StrUtil.isBlank(question.getThirdPartyFieldKey())) {
+                    missingMappingKeys.add(question.getTitle());
+                } else {
+                    List<String> labels = newOptionIds.stream()
+                            .map(validOptionMap::get)
+                            .filter(Objects::nonNull)
+                            .map(MemberProfileOptionDO::getLabel)
+                            .collect(Collectors.toList());
+                    syncFields.put(question.getThirdPartyFieldKey().trim(), labels);
+                }
             }
         }
-        userMapper.updateById(MemberUserDO.builder().id(userId).tagIds(tagIds).build());
+
+        // FR-032: 商城原始资料保存成功后，隔离触发第三方同步队列（失败绝不回滚资料保存，不阻断购物）
+        if (!syncFields.isEmpty() || !missingMappingKeys.isEmpty()) {
+            try {
+                thirdPartySyncService.enqueueProfileSync(userId, "PROFILE_SAVED", maxVersion,
+                        syncFields, missingMappingKeys);
+            } catch (Exception ex) {
+                log.warn("[submitAnswers] 触发第三方同步失败（不影响商城资料保存）userId={}", userId, ex);
+            }
+        }
     }
 
     @Override
@@ -221,7 +203,8 @@ public class MemberProfileServiceImpl implements MemberProfileService {
         if (questions.isEmpty()) {
             return Collections.emptyList();
         }
-        List<MemberProfileOptionDO> options = optionMapper.selectListByQuestionIds(convertSet(questions, MemberProfileQuestionDO::getId));
+        List<MemberProfileOptionDO> options = optionMapper.selectListByQuestionIds(
+                convertSet(questions, MemberProfileQuestionDO::getId));
         Map<Long, List<MemberProfileOptionDO>> optionMap = options.stream()
                 .collect(Collectors.groupingBy(MemberProfileOptionDO::getQuestionId));
         List<MemberProfileQuestionRespVO> result = new ArrayList<>();
@@ -231,8 +214,16 @@ public class MemberProfileServiceImpl implements MemberProfileService {
             vo.setTitle(question.getTitle());
             vo.setType(question.getType());
             vo.setStage(question.getStage());
+            vo.setPurpose(question.getPurpose());
+            vo.setCollectEntry(StrUtil.blankToDefault(question.getCollectEntry(), "PROFILE_PAGE"));
+            vo.setRequired(Boolean.TRUE.equals(question.getRequired()));
+            vo.setAllowThirdPartySync(Boolean.TRUE.equals(question.getAllowThirdPartySync()));
+            vo.setThirdPartyFieldKey(question.getThirdPartyFieldKey());
+            vo.setFieldVersion(question.getFieldVersion() != null ? question.getFieldVersion() : 1);
+            vo.setAnswerCount(answerMapper.selectCountByQuestionId(question.getId()));
             vo.setSort(question.getSort());
             vo.setStatus(question.getStatus());
+
             List<MemberProfileQuestionRespVO.Option> optionVOs = new ArrayList<>();
             for (MemberProfileOptionDO option : optionMap.getOrDefault(question.getId(), Collections.emptyList())) {
                 MemberProfileQuestionRespVO.Option o = new MemberProfileQuestionRespVO.Option();
@@ -253,40 +244,124 @@ public class MemberProfileServiceImpl implements MemberProfileService {
     @Transactional(rollbackFor = Exception.class)
     public Long createQuestion(MemberProfileQuestionSaveReqVO reqVO) {
         MemberProfileQuestionDO question = MemberProfileQuestionDO.builder()
-                .title(reqVO.getTitle()).type(reqVO.getType())
+                .title(reqVO.getTitle())
+                .type(reqVO.getType())
                 .stage(reqVO.getStage() != null ? reqVO.getStage() : 1)
+                .purpose(reqVO.getPurpose())
+                .collectEntry(StrUtil.blankToDefault(reqVO.getCollectEntry(), "PROFILE_PAGE"))
+                .required(Boolean.TRUE.equals(reqVO.getRequired()))
+                .allowThirdPartySync(Boolean.TRUE.equals(reqVO.getAllowThirdPartySync()))
+                .thirdPartyFieldKey(StrUtil.trimToNull(reqVO.getThirdPartyFieldKey()))
+                .fieldVersion(1)
                 .sort(reqVO.getSort() != null ? reqVO.getSort() : 0)
                 .status(reqVO.getStatus() != null ? reqVO.getStatus() : 0)
                 .build();
         questionMapper.insert(question);
-        saveOptions(question.getId(), reqVO.getOptions());
+        insertNewOptions(question.getId(), reqVO.getOptions());
         return question.getId();
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void updateQuestion(MemberProfileQuestionSaveReqVO reqVO) {
-        if (reqVO.getId() == null || questionMapper.selectById(reqVO.getId()) == null) {
+        if (reqVO.getId() == null) {
+            throw exception0(400, "题目编号不能为空");
+        }
+        MemberProfileQuestionDO existing = questionMapper.selectById(reqVO.getId());
+        if (existing == null) {
             throw exception0(400, "题目不存在");
         }
-        questionMapper.updateById(MemberProfileQuestionDO.builder().id(reqVO.getId())
-                .title(reqVO.getTitle()).type(reqVO.getType())
-                .stage(reqVO.getStage()).sort(reqVO.getSort()).status(reqVO.getStatus())
+
+        long answerCount = answerMapper.selectCountByQuestionId(reqVO.getId());
+        if (answerCount > 0) {
+            // FR-031 历史兼容保护：已有会员答案时禁止改变题型或删除已有答案引用的选项
+            if (reqVO.getType() != null && !Objects.equals(existing.getType(), reqVO.getType())) {
+                throw exception(PROFILE_FIELD_IN_USE_CANNOT_DELETE);
+            }
+            Set<Long> referencedOptionIds = collectReferencedOptionIds(reqVO.getId());
+            if (reqVO.getOptions() != null && !referencedOptionIds.isEmpty()) {
+                Set<Long> retainedIds = reqVO.getOptions().stream()
+                        .map(MemberProfileQuestionSaveReqVO.Option::getId)
+                        .filter(Objects::nonNull)
+                        .collect(Collectors.toSet());
+                if (!retainedIds.containsAll(referencedOptionIds)) {
+                    throw exception(PROFILE_FIELD_IN_USE_CANNOT_DELETE);
+                }
+            }
+        }
+
+        int nextVersion = (existing.getFieldVersion() != null ? existing.getFieldVersion() : 1) + 1;
+        questionMapper.updateById(MemberProfileQuestionDO.builder()
+                .id(reqVO.getId())
+                .title(reqVO.getTitle())
+                .type(reqVO.getType())
+                .stage(reqVO.getStage() != null ? reqVO.getStage() : existing.getStage())
+                .purpose(reqVO.getPurpose())
+                .collectEntry(StrUtil.blankToDefault(reqVO.getCollectEntry(), existing.getCollectEntry()))
+                .required(reqVO.getRequired() != null ? reqVO.getRequired() : existing.getRequired())
+                .allowThirdPartySync(reqVO.getAllowThirdPartySync() != null
+                        ? reqVO.getAllowThirdPartySync() : existing.getAllowThirdPartySync())
+                .thirdPartyFieldKey(reqVO.getThirdPartyFieldKey() != null
+                        ? StrUtil.trimToNull(reqVO.getThirdPartyFieldKey()) : existing.getThirdPartyFieldKey())
+                .fieldVersion(nextVersion)
+                .sort(reqVO.getSort() != null ? reqVO.getSort() : existing.getSort())
+                .status(reqVO.getStatus() != null ? reqVO.getStatus() : existing.getStatus())
                 .build());
-        // 先清理旧选项，再重建（题目选项变化不再保留旧选项）
-        optionMapper.delete(new cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX<MemberProfileOptionDO>()
-                .eq(MemberProfileOptionDO::getQuestionId, reqVO.getId()));
-        saveOptions(reqVO.getId(), reqVO.getOptions());
+
+        if (answerCount == 0) {
+            optionMapper.delete(new LambdaQueryWrapperX<MemberProfileOptionDO>()
+                    .eq(MemberProfileOptionDO::getQuestionId, reqVO.getId()));
+            insertNewOptions(reqVO.getId(), reqVO.getOptions());
+        } else if (reqVO.getOptions() != null) {
+            // 安全变更：保留已有选项 ID 并更新，追加新选项
+            int sort = 0;
+            for (MemberProfileQuestionSaveReqVO.Option opt : reqVO.getOptions()) {
+                if (StrUtil.isBlank(opt.getLabel())) {
+                    continue;
+                }
+                ++sort;
+                if (opt.getId() != null) {
+                    optionMapper.updateById(MemberProfileOptionDO.builder()
+                            .id(opt.getId())
+                            .label(opt.getLabel())
+                            .value(opt.getLabel())
+                            .sort(opt.getSort() != null ? opt.getSort() : sort)
+                            .status(opt.getStatus() != null ? opt.getStatus() : 0)
+                            .build());
+                } else {
+                    optionMapper.insert(MemberProfileOptionDO.builder()
+                            .questionId(reqVO.getId())
+                            .label(opt.getLabel())
+                            .value(opt.getLabel())
+                            .sort(opt.getSort() != null ? opt.getSort() : sort)
+                            .status(opt.getStatus() != null ? opt.getStatus() : 0)
+                            .build());
+                }
+            }
+        }
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void deleteQuestion(Long id) {
+        // FR-031 历史兼容保护：已有会员答案时禁止物理删除，强制改用停用方式
+        if (answerMapper.selectCountByQuestionId(id) > 0) {
+            throw exception(PROFILE_FIELD_IN_USE_CANNOT_DELETE);
+        }
         questionMapper.deleteById(id);
-        optionMapper.delete(new cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX<MemberProfileOptionDO>()
+        optionMapper.delete(new LambdaQueryWrapperX<MemberProfileOptionDO>()
                 .eq(MemberProfileOptionDO::getQuestionId, id));
     }
 
-    private void saveOptions(Long questionId, List<MemberProfileQuestionSaveReqVO.Option> options) {
+    private Set<Long> collectReferencedOptionIds(Long questionId) {
+        Set<Long> ids = new HashSet<>();
+        for (MemberProfileAnswerDO answer : answerMapper.selectListByQuestionId(questionId)) {
+            ids.addAll(parseIds(answer.getOptionIds()));
+        }
+        return ids;
+    }
+
+    private void insertNewOptions(Long questionId, List<MemberProfileQuestionSaveReqVO.Option> options) {
         if (CollUtil.isEmpty(options)) {
             return;
         }
@@ -295,29 +370,14 @@ public class MemberProfileServiceImpl implements MemberProfileService {
             if (StrUtil.isBlank(option.getLabel())) {
                 continue;
             }
-            Long tagId = findOrCreateTag(option.getLabel());
             optionMapper.insert(MemberProfileOptionDO.builder()
-                    .questionId(questionId).label(option.getLabel()).value(option.getLabel())
-                    .tagId(tagId).sort(option.getSort() != null ? option.getSort() : ++sort)
+                    .questionId(questionId)
+                    .label(option.getLabel())
+                    .value(option.getLabel())
+                    .sort(option.getSort() != null ? option.getSort() : ++sort)
                     .status(option.getStatus() != null ? option.getStatus() : 0)
                     .build());
         }
-    }
-
-    /**
-     * 根据选项文案获取/创建画像标签
-     */
-    private Long findOrCreateTag(String label) {
-        MemberTagDO tag = tagMapper.selectOne(MemberTagDO::getName, label);
-        if (tag != null) {
-            return tag.getId();
-        }
-        MemberTagGroupDO group = tagGroupMapper.selectOne(MemberTagGroupDO::getName, PROFILE_TAG_GROUP_NAME);
-        MemberTagDO newTag = MemberTagDO.builder().name(label)
-                .groupId(group != null ? group.getId() : null)
-                .sourceType(SOURCE_TYPE_PROFILE).status(0).sort(0).build();
-        tagMapper.insert(newTag);
-        return newTag.getId();
     }
 
     private List<Long> parseIds(String text) {

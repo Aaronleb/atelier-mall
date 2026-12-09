@@ -21,4 +21,14 @@ public interface MemberProfileAnswerMapper extends BaseMapperX<MemberProfileAnsw
                 .eq(MemberProfileAnswerDO::getQuestionId, questionId));
     }
 
+    default Long selectCountByQuestionId(Long questionId) {
+        return selectCount(new LambdaQueryWrapperX<MemberProfileAnswerDO>()
+                .eq(MemberProfileAnswerDO::getQuestionId, questionId));
+    }
+
+    default List<MemberProfileAnswerDO> selectListByQuestionId(Long questionId) {
+        return selectList(new LambdaQueryWrapperX<MemberProfileAnswerDO>()
+                .eq(MemberProfileAnswerDO::getQuestionId, questionId));
+    }
+
 }

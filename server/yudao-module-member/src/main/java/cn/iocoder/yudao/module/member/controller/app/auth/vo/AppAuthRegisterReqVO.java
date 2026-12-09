@@ -31,4 +31,18 @@ public class AppAuthRegisterReqVO {
     @Length(min = 4, max = 16, message = "密码长度为 4-16 位")
     private String password;
 
+    // ========== V2 协议留痕与注册前来源关联（可选） ==========
+
+    @Schema(description = "用户协议版本号", example = "V2.0")
+    private String agreementVersion;
+
+    @Schema(description = "隐私政策版本号", example = "V2.0")
+    private String privacyVersion;
+
+    @Schema(description = "是否确认年满 18 周岁", example = "true")
+    private Boolean adultConfirmed;
+
+    @Schema(description = "注册前访客标识（用于补关联来源）")
+    private String visitorId;
+
 }

@@ -13,6 +13,13 @@ export interface ProfileQuestionVO {
   title?: string
   type?: number
   stage?: number
+  purpose?: string
+  collectEntry?: string
+  required?: boolean
+  allowThirdPartySync?: boolean
+  thirdPartyFieldKey?: string
+  fieldVersion?: number
+  answerCount?: number
   sort?: number
   status?: number
   options?: ProfileOptionVO[]

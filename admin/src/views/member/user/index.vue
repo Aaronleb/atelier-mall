@@ -68,6 +68,24 @@
       <el-form-item label="用户分组" prop="groupId">
         <MemberGroupSelect v-model="queryParams.groupId" />
       </el-form-item>
+      <el-form-item label="首次来源" prop="firstSourceCode">
+        <el-input
+          v-model="queryParams.firstSourceCode"
+          class="!w-180px"
+          clearable
+          placeholder="首次来源码"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
+      <el-form-item label="最近来源" prop="lastSourceCode">
+        <el-input
+          v-model="queryParams.lastSourceCode"
+          class="!w-180px"
+          clearable
+          placeholder="最近来源码"
+          @keyup.enter="handleQuery"
+        />
+      </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">
           <Icon class="mr-5px" icon="ep:search" />
@@ -76,6 +94,10 @@
         <el-button @click="resetQuery">
           <Icon class="mr-5px" icon="ep:refresh" />
           重置
+        </el-button>
+        <el-button v-hasPermi="['member:user:export']" type="success" plain @click="handleExport">
+          <Icon class="mr-5px" icon="ep:download" />
+          导出
         </el-button>
         <el-button v-hasPermi="['promotion:coupon:send']" @click="openCoupon">发送优惠券</el-button>
       </el-form-item>
@@ -116,6 +138,22 @@
         </template>
       </el-table-column>
       <el-table-column align="center" label="积分" prop="point" width="100px" />
+      <el-table-column align="center" label="首次来源" min-width="130px">
+        <template #default="scope">
+          <span v-if="scope.row.firstSourceName || scope.row.firstSourceCode">
+            {{ scope.row.firstSourceName || scope.row.firstSourceCode }}
+          </span>
+          <el-tag v-else-if="scope.row.sourceUnknownReason" type="warning" size="small">
+            无法识别({{ scope.row.sourceUnknownReason }})
+          </el-tag>
+          <span v-else>-</span>
+        </template>
+      </el-table-column>
+      <el-table-column align="center" label="最近来源" min-width="120px">
+        <template #default="scope">
+          {{ scope.row.lastSourceName || scope.row.lastSourceCode || '-' }}
+        </template>
+      </el-table-column>
       <el-table-column align="center" label="状态" prop="status" width="100px">
         <template #default="scope">
           <dict-tag :type="DICT_TYPE.COMMON_STATUS" :value="scope.row.status" />
@@ -230,6 +268,7 @@ import UserPointUpdateForm from './components/UserPointUpdateForm.vue'
 import UserBalanceUpdateForm from './components/UserBalanceUpdateForm.vue'
 import { CouponSendForm } from '@/views/mall/promotion/coupon/components'
 import { checkPermi } from '@/utils/permission'
+import download from '@/utils/download'
 
 defineOptions({ name: 'MemberUser' })
 
@@ -248,7 +287,9 @@ const queryParams = reactive({
   createTime: [],
   tagIds: [],
   levelId: undefined as number | undefined,
-  groupId: undefined as number | undefined
+  groupId: undefined as number | undefined,
+  firstSourceCode: undefined as string | undefined,
+  lastSourceCode: undefined as string | undefined
 })
 const queryFormRef = ref() // 搜索的表单
 const updateLevelFormRef = ref() // 修改会员等级表单
@@ -278,6 +319,13 @@ const handleQuery = () => {
 const resetQuery = () => {
   queryFormRef.value.resetFields()
   handleQuery()
+}
+
+/** 授权导出会员列表 */
+const handleExport = async () => {
+  await message.confirm('确认按当前筛选条件与字段权限导出会员数据？（本次导出将记录审计日志）')
+  const data = await UserApi.exportUserExcel(queryParams)
+  download.excel(data, '会员列表.xls')
 }
 
 /** 打开会员详情 */

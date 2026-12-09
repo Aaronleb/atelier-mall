@@ -27,4 +27,16 @@ public class AppAuthWeixinMiniAppLoginReqVO {
     @NotEmpty(message = "state 不能为空")
     private String state;
 
+    @Schema(description = "用户协议版本号", example = "V2.0")
+    private String agreementVersion;
+
+    @Schema(description = "隐私政策版本号", example = "V2.0")
+    private String privacyVersion;
+
+    @Schema(description = "是否确认年满 18 周岁", example = "true")
+    private Boolean adultConfirmed;
+
+    @Schema(description = "访客标识（用于关联注册前访问来源）")
+    private String visitorId;
+
 }

@@ -49,4 +49,30 @@ public class MemberUserRespVO extends MemberUserBaseVO {
     @Schema(description = "用户经验值", requiredMode  = Schema.RequiredMode.REQUIRED, example = "200")
     private Integer experience;
 
+    // ========== V2 来源归因（FR-021 / FR-022） ==========
+
+    @Schema(description = "首次来源编号")
+    private Long sourceId;
+
+    @Schema(description = "首次来源编码")
+    private String firstSourceCode;
+
+    @Schema(description = "首次来源名称")
+    private String firstSourceName;
+
+    @Schema(description = "最近来源编号")
+    private Long lastSourceId;
+
+    @Schema(description = "最近来源编码")
+    private String lastSourceCode;
+
+    @Schema(description = "最近来源名称")
+    private String lastSourceName;
+
+    @Schema(description = "最近来源更新时间")
+    private LocalDateTime lastSourceTime;
+
+    @Schema(description = "无法识别来源原因")
+    private String sourceUnknownReason;
+
 }

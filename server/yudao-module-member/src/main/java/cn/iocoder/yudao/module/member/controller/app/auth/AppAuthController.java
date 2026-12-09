@@ -5,9 +5,12 @@ import cn.iocoder.yudao.framework.common.enums.UserTypeEnum;
 import cn.iocoder.yudao.framework.common.pojo.CommonResult;
 import cn.iocoder.yudao.framework.security.config.SecurityProperties;
 import cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils;
+import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.member.controller.app.auth.vo.*;
 import cn.iocoder.yudao.module.member.convert.auth.AuthConvert;
+import cn.iocoder.yudao.module.member.dal.dataobject.auth.MemberConsentLogDO;
 import cn.iocoder.yudao.module.member.service.auth.MemberAuthService;
+import cn.iocoder.yudao.module.member.service.auth.MemberConsentService;
 import cn.iocoder.yudao.module.system.api.social.SocialClientApi;
 import cn.iocoder.yudao.module.system.api.social.dto.SocialWxJsapiSignatureRespDTO;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,7 +27,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import static cn.iocoder.yudao.framework.common.pojo.CommonResult.success;
+import static cn.iocoder.yudao.framework.common.util.servlet.ServletUtils.getClientIP;
 import static cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils.getLoginUserId;
+import static cn.iocoder.yudao.framework.web.core.util.WebFrameworkUtils.getTerminal;
 
 @Tag(name = "用户 APP - 认证")
 @RestController
@@ -41,6 +46,9 @@ public class AppAuthController {
 
     @Resource
     private SecurityProperties securityProperties;
+
+    @Resource
+    private MemberConsentService memberConsentService;
 
     @PostMapping("/register")
     @Operation(summary = "使用手机验证码注册")
@@ -137,6 +145,24 @@ public class AppAuthController {
         SocialWxJsapiSignatureRespDTO signature = socialClientApi.createWxMpJsapiSignature(
                 UserTypeEnum.MEMBER.getValue(), url);
         return success(AuthConvert.INSTANCE.convert(signature));
+    }
+
+    // ========== V2 协议版本号与同意时间留痕（FR-020） ==========
+
+    @PostMapping("/consent")
+    @Operation(summary = "记录用户确认的协议版本号与同意时间")
+    public CommonResult<AppAuthConsentRespVO> recordConsent(@RequestBody @Valid AppAuthConsentReqVO reqVO) {
+        MemberConsentLogDO record = memberConsentService.recordConsent(
+                getLoginUserId(), reqVO.getAgreementVersion(), reqVO.getPrivacyVersion(),
+                reqVO.getAdultConfirmed(), reqVO.getConsentScene(), getClientIP(), getTerminal());
+        return success(BeanUtils.toBean(record, AppAuthConsentRespVO.class));
+    }
+
+    @GetMapping("/consent/latest")
+    @Operation(summary = "获得当前用户最新的协议同意留痕")
+    public CommonResult<AppAuthConsentRespVO> getLatestConsent() {
+        MemberConsentLogDO record = memberConsentService.getLatestConsent(getLoginUserId());
+        return success(record != null ? BeanUtils.toBean(record, AppAuthConsentRespVO.class) : null);
     }
 
 }

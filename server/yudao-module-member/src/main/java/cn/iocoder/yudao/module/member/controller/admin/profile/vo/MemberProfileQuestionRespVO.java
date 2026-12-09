@@ -5,7 +5,7 @@ import lombok.Data;
 
 import java.util.List;
 
-@Schema(description = "管理后台 - 画像题目 Response VO")
+@Schema(description = "管理后台 - 会员原始资料字段 Response VO（V2 FR-031）")
 @Data
 public class MemberProfileQuestionRespVO {
 
@@ -13,6 +13,13 @@ public class MemberProfileQuestionRespVO {
     private String title;
     private Integer type;
     private Integer stage;
+    private String purpose;
+    private String collectEntry;
+    private Boolean required;
+    private Boolean allowThirdPartySync;
+    private String thirdPartyFieldKey;
+    private Integer fieldVersion;
+    private Long answerCount;
     private Integer sort;
     private Integer status;
     private List<Option> options;

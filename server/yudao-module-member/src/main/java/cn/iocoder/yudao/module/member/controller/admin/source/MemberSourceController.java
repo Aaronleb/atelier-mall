@@ -6,7 +6,10 @@ import cn.iocoder.yudao.framework.common.util.object.BeanUtils;
 import cn.iocoder.yudao.module.member.controller.admin.source.vo.MemberSourcePageReqVO;
 import cn.iocoder.yudao.module.member.controller.admin.source.vo.MemberSourceRespVO;
 import cn.iocoder.yudao.module.member.controller.admin.source.vo.MemberSourceSaveReqVO;
+import cn.iocoder.yudao.module.member.controller.admin.source.vo.MemberSourceVisitLogPageReqVO;
+import cn.iocoder.yudao.module.member.controller.admin.source.vo.MemberSourceVisitLogRespVO;
 import cn.iocoder.yudao.module.member.dal.dataobject.source.MemberSourceDO;
+import cn.iocoder.yudao.module.member.dal.dataobject.source.MemberSourceVisitLogDO;
 import cn.iocoder.yudao.module.member.service.source.MemberSourceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -67,6 +70,14 @@ public class MemberSourceController {
     public CommonResult<Boolean> deleteSource(@RequestParam("id") Long id) {
         memberSourceService.deleteSource(id);
         return success(true);
+    }
+
+    @GetMapping("/visit-log/page")
+    @Operation(summary = "获得来源访问日志分页（V2 FR-021）")
+    @PreAuthorize("@ss.hasPermission('member:source:query')")
+    public CommonResult<PageResult<MemberSourceVisitLogRespVO>> getVisitLogPage(@Valid MemberSourceVisitLogPageReqVO reqVO) {
+        PageResult<MemberSourceVisitLogDO> pageResult = memberSourceService.getVisitLogPage(reqVO);
+        return success(BeanUtils.toBean(pageResult, MemberSourceVisitLogRespVO.class));
     }
 
 }
