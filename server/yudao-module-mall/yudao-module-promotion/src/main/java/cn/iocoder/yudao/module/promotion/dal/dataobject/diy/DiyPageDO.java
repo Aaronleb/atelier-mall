@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -50,8 +51,24 @@ public class DiyPageDO extends BaseDO {
     @TableField(typeHandler = StringListTypeHandler.class)
     private List<String> previewPicUrls;
     /**
-     * 页面属性，JSON 格式
+     * 页面属性，JSON 格式（线上已发布快照）
      */
     private String property;
+    /**
+     * V2 草稿页面属性，JSON 格式（编辑保存隔离字段，发布成功后才同步至 property）
+     */
+    private String draftProperty;
+    /**
+     * 已发布版本号
+     */
+    private Integer publishedVersion;
+    /**
+     * 最近发布成功时间
+     */
+    private LocalDateTime lastPublishTime;
+    /**
+     * 最近发布操作人
+     */
+    private String lastPublisher;
 
 }

@@ -1,46 +1,131 @@
-<!-- 搜索界面 -->
+<!-- 搜索界面（V2 视觉与通用状态反馈 · FR-001~FR-003） -->
 <template>
-  <s-layout :bgStyle="{ color: '#FFF' }" class="set-wrap" title="搜索">
-    <view class="ss-p-x-24">
-      <view class="ss-flex ss-col-center">
+  <s-layout :bgStyle="{ color: '#f9f7f5' }" class="set-wrap" title="搜索">
+    <view class="v2-page ss-p-x-24 ss-p-b-40">
+      <view class="search-bar-row ss-flex ss-col-center">
         <uni-search-bar
+          v-model="state.keyword"
           class="ss-flex-1"
           radius="33"
-          placeholder="请输入关键字"
+          placeholder="搜索酒款名称、产地或风味"
           cancelButton="none"
           :focus="true"
-          @confirm="onSearch($event.value)"
+          @confirm="onSearch(state.keyword)"
+          @clear="onClearSearch"
         />
-      </view>
-      <view class="ss-flex ss-row-between ss-col-center">
-        <view class="serach-history">搜索历史</view>
-        <button class="clean-history ss-reset-button" @tap="onDelete"> 清除搜索历史 </button>
-      </view>
-      <view class="ss-flex ss-col-center ss-row-left ss-flex-wrap">
-        <button
-          class="history-btn ss-reset-button"
-          @tap="onSearch(item)"
-          v-for="(item, index) in state.historyList"
-          :key="index"
-        >
-          {{ item }}
+        <button class="search-submit-btn ss-reset-button" @tap="onSearch(state.keyword)">
+          搜索
         </button>
       </view>
 
-      <!-- 热门搜索（PRD A20：运营可配置） -->
-      <view v-if="state.hotWords.length" class="ss-m-t-30">
-        <view class="serach-history">热门搜索</view>
-        <view class="ss-flex ss-col-center ss-row-left ss-flex-wrap ss-m-t-16">
-          <button
-            class="history-btn ss-reset-button"
-            v-for="(item, index) in state.hotWords"
-            :key="'hot-' + index"
-            @tap="onSearch(item)"
-          >
-            {{ item }}
-          </button>
+      <!-- 未提交搜索：展示搜索历史与热门搜索 -->
+      <template v-if="!state.hasSearched">
+        <view v-if="state.historyList.length" class="ss-m-t-20">
+          <view class="ss-flex ss-row-between ss-col-center">
+            <view class="search-section-title">搜索历史</view>
+            <button class="clean-history ss-reset-button" @tap="onDeleteHistory">清空历史</button>
+          </view>
+          <view class="ss-flex ss-col-center ss-row-left ss-flex-wrap ss-m-t-16">
+            <button
+              class="history-btn ss-reset-button"
+              @tap="onSearch(item)"
+              v-for="(item, index) in state.historyList"
+              :key="index"
+            >
+              {{ item }}
+            </button>
+          </view>
         </view>
-      </view>
+
+        <!-- 热门搜索（PRD A20：运营可配置） -->
+        <view v-if="state.hotWords.length" class="ss-m-t-30">
+          <view class="search-section-title">热门搜索</view>
+          <view class="ss-flex ss-col-center ss-row-left ss-flex-wrap ss-m-t-16">
+            <button
+              class="history-btn ss-reset-button"
+              v-for="(item, index) in state.hotWords"
+              :key="'hot-' + index"
+              @tap="onSearch(item)"
+            >
+              {{ item }}
+            </button>
+          </view>
+        </view>
+      </template>
+
+      <!-- 已提交搜索：统一状态反馈（loading / error / empty / results） -->
+      <template v-else>
+        <s-state-view
+          v-if="state.searchStatus === 'loading'"
+          status="loading"
+          title="正在搜索精选酒款..."
+        />
+
+        <s-state-view
+          v-else-if="state.searchStatus === 'error'"
+          status="error"
+          title="搜索请求失败"
+          description="请检查网络后重试，或清空关键词重新输入"
+          action-text="重新搜索"
+          @retry="onSearch(state.keyword)"
+        />
+
+        <view v-else-if="state.searchStatus === 'empty'">
+          <s-state-view
+            status="empty"
+            :title="`未找到与“${state.keyword}”相关的商品`"
+            description="建议换个关键词，或清空搜索条件浏览全部分类商品"
+            action-text="清空关键词"
+            @action="onClearSearch"
+          />
+          <view class="empty-extra-actions ss-flex ss-row-center">
+            <button class="v2-btn-primary" @tap="goHome">返回首页</button>
+            <button class="v2-btn-secondary ss-m-l-20" @tap="goAllGoods">浏览全部商品</button>
+          </view>
+        </view>
+
+        <!-- 两列商品卡展示（FR-001 验收标准 + FR-002 国内电商标准按钮语义） -->
+        <view v-else class="result-section">
+          <view class="ss-flex ss-row-between ss-col-center ss-m-b-20">
+            <text class="result-count">共找到 {{ state.total }} 款相关商品</text>
+            <text class="result-more" @tap="goGoodsListWithKeyword">查看完整列表 ›</text>
+          </view>
+          <view class="goods-grid">
+            <view
+              class="goods-card"
+              v-for="item in state.resultList"
+              :key="item.id"
+              @tap="goGoodsDetail(item.id)"
+            >
+              <image
+                class="goods-pic"
+                :src="sheep.$url.cdn(item.picUrl)"
+                mode="aspectFill"
+              />
+              <view class="goods-info">
+                <text class="goods-name ss-line-2">{{ item.name }}</text>
+                <view class="goods-price-row">
+                  <text class="goods-price">¥{{ formatPrice(item.price) }}</text>
+                </view>
+                <view class="goods-actions">
+                  <button
+                    class="goods-btn-cart ss-reset-button"
+                    @tap.stop="goGoodsDetail(item.id)"
+                  >
+                    加入购物车
+                  </button>
+                  <button
+                    class="goods-btn-buy ss-reset-button"
+                    @tap.stop="goGoodsDetail(item.id)"
+                  >
+                    立即购买
+                  </button>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </template>
     </view>
   </s-layout>
 </template>
@@ -50,91 +135,255 @@
   import sheep from '@/sheep';
   import { onLoad } from '@dcloudio/uni-app';
   import ShopConfigApi from '@/sheep/api/trade/shopConfig';
+  import SpuApi from '@/sheep/api/product/spu';
+  import SStateView from '@/sheep/components/s-state-view/s-state-view.vue';
 
   const state = reactive({
+    keyword: '',
     historyList: [],
     hotWords: [],
+    hasSearched: false,
+    searchStatus: 'ready', // loading | ready | empty | error
+    resultList: [],
+    total: 0,
   });
 
-  // 搜索
-  function onSearch(keyword) {
+  function formatPrice(cent) {
+    return (Number(cent || 0) / 100).toFixed(2);
+  }
+
+  // 提交搜索
+  async function onSearch(rawKeyword) {
+    const keyword = String(rawKeyword || '').trim();
     if (!keyword) {
+      uni.showToast({ title: '请输入搜索关键词', icon: 'none' });
       return;
     }
+    state.keyword = keyword;
+    state.hasSearched = true;
+    state.searchStatus = 'loading';
     saveSearchHistory(keyword);
-    // 前往商品列表（带搜索条件）
-    sheep.$router.go('/pages/goods/list', { keyword });
+
+    try {
+      const res = await SpuApi.getSpuPage({
+        keyword,
+        pageNo: 1,
+        pageSize: 20,
+      });
+      if (res.code !== 0) {
+        state.searchStatus = 'error';
+        return;
+      }
+      state.resultList = res.data?.list || [];
+      state.total = res.data?.total || 0;
+      state.searchStatus = state.resultList.length > 0 ? 'ready' : 'empty';
+    } catch (e) {
+      state.searchStatus = 'error';
+    }
+  }
+
+  function onClearSearch() {
+    state.keyword = '';
+    state.hasSearched = false;
+    state.resultList = [];
+    state.total = 0;
+    state.searchStatus = 'ready';
+  }
+
+  function goGoodsListWithKeyword() {
+    sheep.$router.go('/pages/goods/list', { keyword: state.keyword });
+  }
+
+  function goGoodsDetail(id) {
+    sheep.$router.go('/pages/goods/index', { id });
+  }
+
+  function goHome() {
+    sheep.$router.go('/pages/index/index');
+  }
+
+  function goAllGoods() {
+    sheep.$router.go('/pages/goods/list');
   }
 
   // 保存搜索历史
   function saveSearchHistory(keyword) {
-    // 如果关键词在搜索历史中，则把此关键词先移除
     if (state.historyList.includes(keyword)) {
       state.historyList.splice(state.historyList.indexOf(keyword), 1);
     }
-    // 置顶关键词
     state.historyList.unshift(keyword);
-
-    // 最多保留 10 条记录
-    if (state.historyList.length >= 10) {
+    if (state.historyList.length > 10) {
       state.historyList.length = 10;
     }
     uni.setStorageSync('searchHistory', state.historyList);
   }
 
-  function onDelete() {
+  function onDeleteHistory() {
     uni.showModal({
       title: '提示',
-      content: '确认清除搜索历史吗？',
+      content: '确认清空搜索历史吗？',
       success: function (res) {
         if (res.confirm) {
-          state.historyTag = [];
+          state.historyList = [];
           uni.removeStorageSync('searchHistory');
         }
       },
     });
   }
 
-  onLoad(async () => {
+  onLoad(async (options) => {
     state.historyList = uni.getStorageSync('searchHistory') || [];
-    const res = await ShopConfigApi.getConfig();
-    if (res.code === 0 && res.data?.searchHotWords) {
-      state.hotWords = res.data.searchHotWords.split(',').filter((word) => word.trim());
+    try {
+      const res = await ShopConfigApi.getConfig();
+      if (res.code === 0 && res.data?.searchHotWords) {
+        state.hotWords = res.data.searchHotWords
+          .split(',')
+          .map((w) => w.trim())
+          .filter(Boolean);
+      }
+    } catch (e) {
+      // 热门搜索加载失败不阻断搜索主流程
+    }
+    if (options?.keyword) {
+      onSearch(options.keyword);
     }
   });
 </script>
 
 <style lang="scss" scoped>
-  .serach-title {
-    font-size: 30rpx;
-    font-weight: 500;
-    color: #333333;
+  .search-bar-row {
+    padding-top: 12rpx;
   }
 
   .uni-searchbar {
     padding-left: 0;
   }
 
-  .serach-history {
-    font-weight: bold;
-    color: #333333;
-    font-size: 30rpx;
+  .search-submit-btn {
+    margin-left: 16rpx;
+    padding: 0 28rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    border-radius: var(--v2-radius-pill, 999rpx);
+    background-color: var(--v2-brand-olive, #70776b);
+    color: var(--v2-text-inverse, #f9f7f5);
+    font-size: 26rpx;
+  }
+
+  .search-section-title {
+    font-weight: 600;
+    color: var(--v2-text-primary, #332f2c);
+    font-size: 28rpx;
+    font-family: var(--v2-font-serif);
   }
 
   .clean-history {
-    font-weight: 500;
-    color: #999999;
-    font-size: 28rpx;
+    font-weight: 400;
+    color: var(--v2-text-muted, #8a827b);
+    font-size: 24rpx;
   }
 
   .history-btn {
-    padding: 0 38rpx;
+    padding: 0 32rpx;
     height: 60rpx;
-    background: #f5f6f8;
+    line-height: 60rpx;
+    background: var(--v2-bg-subtle, #f1ede8);
     border-radius: 30rpx;
-    font-size: 28rpx;
-    color: #333333;
+    font-size: 26rpx;
+    color: var(--v2-text-body, #4d4844);
     max-width: 690rpx;
-    margin: 0 20rpx 20rpx 0;
+    margin: 0 18rpx 18rpx 0;
+  }
+
+  .empty-extra-actions {
+    margin-top: -24rpx;
+  }
+
+  .result-section {
+    margin-top: 24rpx;
+  }
+
+  .result-count {
+    font-size: 24rpx;
+    color: var(--v2-text-secondary, #6e6761);
+  }
+
+  .result-more {
+    font-size: 24rpx;
+    color: var(--v2-brand-olive-dark, #545a50);
+  }
+
+  .goods-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .goods-card {
+    width: 48.5%;
+    margin-bottom: 20rpx;
+    background-color: var(--v2-bg-card, #ffffff);
+    border: 1rpx solid var(--v2-border-subtle, #e7e1d8);
+    border-radius: var(--v2-radius-md, 16rpx);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .goods-pic {
+    width: 100%;
+    height: 320rpx;
+    background-color: var(--v2-bg-subtle, #f1ede8);
+  }
+
+  .goods-info {
+    padding: 18rpx 16rpx 20rpx;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .goods-name {
+    font-size: 26rpx;
+    line-height: 1.45;
+    color: var(--v2-text-primary, #332f2c);
+    min-height: 74rpx;
+  }
+
+  .goods-price-row {
+    margin-top: 12rpx;
+  }
+
+  .goods-price {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--v2-brand-olive-dark, #545a50);
+  }
+
+  .goods-actions {
+    margin-top: 16rpx;
+    display: flex;
+    gap: 10rpx;
+  }
+
+  .goods-btn-cart {
+    flex: 1;
+    height: 56rpx;
+    line-height: 56rpx;
+    font-size: 22rpx;
+    border-radius: var(--v2-radius-pill, 999rpx);
+    border: 1rpx solid var(--v2-brand-olive, #70776b);
+    color: var(--v2-brand-olive-dark, #545a50);
+    background-color: transparent;
+  }
+
+  .goods-btn-buy {
+    flex: 1;
+    height: 56rpx;
+    line-height: 56rpx;
+    font-size: 22rpx;
+    border-radius: var(--v2-radius-pill, 999rpx);
+    background-color: var(--v2-brand-olive, #70776b);
+    color: var(--v2-text-inverse, #f9f7f5);
   }
 </style>

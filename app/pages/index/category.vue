@@ -1,8 +1,39 @@
-<!-- 商品分类列表 -->
+<!-- 商品分类列表（V2 视觉与通用状态反馈 · FR-001~FR-003） -->
 <template>
-  <s-layout :bgStyle="{ color: '#fff' }" tabbar="/pages/index/category" title="分类">
-    <view class="s-category">
-      <view class="three-level-wrap ss-flex ss-col-top">
+  <s-layout :bgStyle="{ color: '#f9f7f5' }" tabbar="/pages/index/category" title="分类">
+    <view class="s-category v2-page">
+      <!-- 分类加载中 -->
+      <s-state-view
+        v-if="state.categoryStatus === 'loading'"
+        status="loading"
+        title="正在加载商品分类..."
+        full-height
+      />
+
+      <!-- 分类加载失败 -->
+      <s-state-view
+        v-else-if="state.categoryStatus === 'error'"
+        status="error"
+        title="分类加载失败"
+        description="无法获取商品分类目录，请检查网络后重试"
+        action-text="重新加载"
+        full-height
+        @retry="reloadCategories"
+      />
+
+      <!-- 分类为空 -->
+      <s-state-view
+        v-else-if="state.categoryStatus === 'empty'"
+        status="empty"
+        title="暂无商品分类"
+        description="商品分类正在上架整理中，可先返回首页看看推荐酒款"
+        action-text="返回首页"
+        full-height
+        @action="goHome"
+      />
+
+      <!-- 正常分类视图 -->
+      <view v-else class="three-level-wrap ss-flex ss-col-top">
         <!-- 商品分类（左） -->
         <view class="side-menu-wrap" :style="[{ top: Number(statusBarHeight + 88) + 'rpx' }]">
           <scroll-view scroll-y :style="[{ height: pageHeight + 'px' }]">
@@ -21,20 +52,39 @@
         </view>
         <!-- 商品分类（右） -->
         <view class="goods-list-box" v-if="state.categoryList?.length">
-          <scroll-view scroll-y :style="[{ height: pageHeight + 'px' }]">
+          <scroll-view scroll-y :style="[{ height: pageHeight + 'px' }]" @scrolltolower="handleScrollToLower">
             <image
-              v-if="state.categoryList[state.activeMenu].picUrl"
+              v-if="state.categoryList[state.activeMenu]?.picUrl"
               class="banner-img"
               :src="sheep.$url.cdn(state.categoryList[state.activeMenu].picUrl)"
               mode="widthFix"
             />
-            <first-one v-if="state.style === 'first_one'" :pagination="state.pagination" />
-            <first-two v-if="state.style === 'first_two'" :pagination="state.pagination" />
-            <second-one
-              v-if="state.style === 'second_one'"
-              :data="state.categoryList"
-              :activeMenu="state.activeMenu"
+
+            <s-state-view
+              v-if="(state.style === 'first_one' || state.style === 'first_two') && state.goodsStatus === 'error'"
+              status="error"
+              title="商品加载失败"
+              action-text="重试"
+              @retry="getGoodsList"
             />
+            <s-state-view
+              v-else-if="(state.style === 'first_one' || state.style === 'first_two') && state.goodsStatus === 'empty'"
+              status="empty"
+              title="该分类暂无在售商品"
+              description="换个分类看看，或前往搜索查找心仪酒款"
+              action-text="去搜索"
+              @action="goSearch"
+            />
+            <template v-else>
+              <first-one v-if="state.style === 'first_one'" :pagination="state.pagination" />
+              <first-two v-if="state.style === 'first_two'" :pagination="state.pagination" />
+              <second-one
+                v-if="state.style === 'second_one'"
+                :data="state.categoryList"
+                :activeMenu="state.activeMenu"
+              />
+            </template>
+
             <uni-load-more
               v-if="
                 (state.style === 'first_one' || state.style === 'first_two') &&
@@ -57,10 +107,11 @@
   import secondOne from './components/second-one.vue';
   import firstOne from './components/first-one.vue';
   import firstTwo from './components/first-two.vue';
+  import SStateView from '@/sheep/components/s-state-view/s-state-view.vue';
   import sheep from '@/sheep';
   import CategoryApi from '@/sheep/api/product/category';
   import SpuApi from '@/sheep/api/product/spu';
-  import { onLoad, onShow } from '@dcloudio/uni-app';
+  import { onShow } from '@dcloudio/uni-app';
   import { computed, reactive } from 'vue';
   import { concat } from '@/sheep/helper/lodash';
   import { handleTree } from '@/sheep/helper/utils';
@@ -69,11 +120,13 @@
     style: 'second_one', // first_one（一级 - 样式一）, first_two（二级 - 样式二）, second_one（二级）
     categoryList: [], // 商品分类树
     activeMenu: 0, // 选中的一级菜单，在 categoryList 的下标
+    categoryStatus: 'loading', // loading | ready | empty | error
+    goodsStatus: 'ready', // ready | empty | error
 
     pagination: {
       // 商品分页
       list: [], // 商品列表
-      total: [], // 商品总数
+      total: 0, // 商品总数
       pageNo: 1,
       pageSize: 6,
     },
@@ -86,15 +139,32 @@
 
   // 加载商品分类
   async function getList() {
-    const { code, data } = await CategoryApi.getCategoryList();
-    if (code !== 0) {
-      return;
+    state.categoryStatus = state.categoryList.length ? 'ready' : 'loading';
+    try {
+      const { code, data } = await CategoryApi.getCategoryList();
+      if (code !== 0) {
+        state.categoryStatus = 'error';
+        return;
+      }
+      state.categoryList = handleTree(data || []);
+      state.categoryStatus = state.categoryList.length > 0 ? 'ready' : 'empty';
+    } catch (e) {
+      state.categoryStatus = 'error';
     }
-    state.categoryList = handleTree(data);
+  }
+
+  async function reloadCategories() {
+    await getList();
+    if (state.categoryStatus === 'ready') {
+      initMenuIndex();
+    }
   }
 
   // 选中菜单
   const onMenu = (val) => {
+    if (!state.categoryList.length) {
+      return;
+    }
     state.activeMenu = val;
     if (state.style === 'first_one' || state.style === 'first_two') {
       state.pagination.pageNo = 1;
@@ -106,20 +176,30 @@
 
   // 加载商品列表
   async function getGoodsList() {
-    // 加载列表
-    state.loadStatus = 'loading';
-    const res = await SpuApi.getSpuPage({
-      categoryId: state.categoryList[state.activeMenu].id,
-      pageNo: state.pagination.pageNo,
-      pageSize: state.pagination.pageSize,
-    });
-    if (res.code !== 0) {
+    if (!state.categoryList[state.activeMenu]) {
       return;
     }
-    // 合并列表
-    state.pagination.list = concat(state.pagination.list, res.data.list);
-    state.pagination.total = res.data.total;
-    state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
+    state.loadStatus = 'loading';
+    state.goodsStatus = 'ready';
+    try {
+      const res = await SpuApi.getSpuPage({
+        categoryId: state.categoryList[state.activeMenu].id,
+        pageNo: state.pagination.pageNo,
+        pageSize: state.pagination.pageSize,
+      });
+      if (res.code !== 0) {
+        state.goodsStatus = 'error';
+        state.loadStatus = 'more';
+        return;
+      }
+      state.pagination.list = concat(state.pagination.list, res.data?.list || []);
+      state.pagination.total = res.data?.total || 0;
+      state.goodsStatus = state.pagination.list.length > 0 ? 'ready' : 'empty';
+      state.loadStatus = state.pagination.list.length < state.pagination.total ? 'more' : 'noMore';
+    } catch (e) {
+      state.goodsStatus = 'error';
+      state.loadStatus = 'more';
+    }
   }
 
   // 加载更多商品
@@ -130,36 +210,51 @@
     state.pagination.pageNo++;
     getGoodsList();
   }
+
   function initMenuIndex() {
-    // TODO @AI：可优化：增加一个 params.id 的兼容
+    if (!state.categoryList.length) {
+      return;
+    }
     const appStore = sheep.$store('app');
-    // 处理 tabbar 传参的情况
     const tabbarParams = appStore.paramsForTabbar || {};
     const id = tabbarParams.id;
-    appStore.clearParamsForTabbar(); // 使用完后清理，避免影响下次跳转
-    // 首页点击分类的处理：查找满足条件的分类
+    appStore.clearParamsForTabbar();
     const foundCategory = state.categoryList.find((category) => category.id === Number(id));
-    // 如果找到则调用 onMenu 自动勾选相应分类，否则调用 onMenu(0) 勾选第一个分类
     onMenu(foundCategory ? state.categoryList.indexOf(foundCategory) : 0);
   }
+
+  function goHome() {
+    sheep.$router.go('/pages/index/index');
+  }
+
+  function goSearch() {
+    sheep.$router.go('/pages/index/search');
+  }
+
   onShow(async () => {
     await getList();
-    initMenuIndex();
+    if (state.categoryStatus === 'ready') {
+      initMenuIndex();
+    }
   });
 
   function handleScrollToLower() {
-    loadMore();
+    if (state.style === 'first_one' || state.style === 'first_two') {
+      loadMore();
+    }
   }
 </script>
 
 <style lang="scss" scoped>
   .s-category {
+    background-color: var(--v2-bg-page, #f9f7f5);
+
     :deep() {
       .side-menu-wrap {
         width: 200rpx;
         height: 100%;
         padding-left: 12rpx;
-        background-color: #f6f6f6;
+        background-color: var(--v2-bg-subtle, #f1ede8);
         position: fixed;
         left: 0;
 
@@ -171,9 +266,9 @@
 
           .menu-title {
             line-height: 32rpx;
-            font-size: 30rpx;
+            font-size: 28rpx;
             font-weight: 400;
-            color: #333;
+            color: var(--v2-text-body, #4d4844);
             margin-left: 28rpx;
             position: relative;
             z-index: 0;
@@ -181,11 +276,11 @@
             &::before {
               content: '';
               width: 64rpx;
-              height: 12rpx;
+              height: 10rpx;
               background: linear-gradient(
                 90deg,
-                var(--ui-BG-Main-gradient),
-                var(--ui-BG-Main-light)
+                var(--v2-brand-olive, #70776b),
+                var(--v2-bg-olive-tint, #eef0ec)
               ) !important;
               position: absolute;
               left: -64rpx;
@@ -196,7 +291,7 @@
           }
 
           &.menu-item-active {
-            background-color: #fff;
+            background-color: var(--v2-bg-page, #f9f7f5);
             border-radius: 20rpx 0 0 20rpx;
 
             &::before {
@@ -206,7 +301,7 @@
               bottom: -20rpx;
               width: 20rpx;
               height: 20rpx;
-              background: radial-gradient(circle at 0 100%, transparent 20rpx, #fff 0);
+              background: radial-gradient(circle at 0 100%, transparent 20rpx, var(--v2-bg-page, #f9f7f5) 0);
             }
 
             &::after {
@@ -216,11 +311,12 @@
               right: 0;
               width: 20rpx;
               height: 20rpx;
-              background: radial-gradient(circle at 0% 0%, transparent 20rpx, #fff 0);
+              background: radial-gradient(circle at 0% 0%, transparent 20rpx, var(--v2-bg-page, #f9f7f5) 0);
             }
 
             .menu-title {
               font-weight: 600;
+              color: var(--v2-text-primary, #332f2c);
 
               &::before {
                 left: 0;
@@ -231,7 +327,7 @@
       }
 
       .goods-list-box {
-        background-color: #fff;
+        background-color: var(--v2-bg-page, #f9f7f5);
         width: calc(100vw - 200rpx);
         padding: 10px;
         margin-left: 200rpx;
@@ -239,7 +335,7 @@
 
       .banner-img {
         width: calc(100vw - 130px);
-        border-radius: 5px;
+        border-radius: 12rpx;
         margin-bottom: 20rpx;
       }
     }

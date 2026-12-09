@@ -1,23 +1,23 @@
 @import './mixins';
 
-//颜色 ，渐变背景60%
-$red: #d10019;      // 中国红
-$orange: #f37b1d;   // 桔橙
-$gold: #fbbd08;     // 明黄
-$green: #8dc63f;    // 橄榄绿
-$cyan: #1cbbb4;     // 天青
-$blue: #0081ff;     // 海蓝
-$purple: #6739b6;   // 姹紫
-$brightRed: #e54d42;  // 嫣红
-$forestGreen: #39b54a; // 森绿
-$mauve: #9c26b0;    // 木槿
-$pink: #e03997;     // 桃粉
-$brown: #a5673f;    // 棕褐
-$grey: #8799a3;     // 玄灰
-$gray: #aaaaaa;     // 草灰
-$black: #333333;    // 墨黑
-$brand: #16312b;    // 品牌墨绿
-$gold-brand: #c9a227; // 品牌金
+//颜色 ，低饱和品牌色板（对接 Wave 0 _v2-tokens.scss · FR-001）
+$red: #a63d3d;      // 语义警告红
+$orange: #9a6b32;   // 柔和琥珀
+$gold: #d8cfc4;     // 温润沙色（替代刺眼明黄）
+$green: #70776b;    // 品牌橄榄绿
+$cyan: #5a6c7d;     // 雾蓝灰
+$blue: #5a6c7d;     // 信息灰蓝
+$purple: #6f6278;   // 灰紫
+$brightRed: #a63d3d;  // 低饱和红
+$forestGreen: #4f6d52; // 成功绿
+$mauve: #8a7380;    // 雾藕
+$pink: #b07a82;     // 烟粉
+$brown: #6e6761;    // 次级棕灰
+$grey: #8a827b;     // 浅棕灰
+$gray: #cfc6ba;     // 边框灰
+$black: #332f2c;    // 主标题深棕灰
+$brand: #70776b;    // V2 品牌辅助色：橄榄绿（去除旧版墨绿）
+$gold-brand: #d8cfc4; // V2 品牌点缀：温润沙色（去除旧版刺眼金）
 
 $colors: ();
 $colors: map-merge(
@@ -42,25 +42,25 @@ $colors: map-merge(
   $colors
 );
 
-//灰度
-$bg-page: #f6f6f6;
+//灰度（对接 V2 米白主底与深棕灰正文体系）
+$bg-page: #f9f7f5;
 $white: #ffffff;
-$gray-f: #f8f9fa;
-$gray-e: #eeeeee;
-$gray-d: #dddddd;
-$gray-c: #cccccc;
-$gray-b: #bbbbbb;
-$gray-a: #aaaaaa;
-$dark-9: #999999;
-$dark-8: #888888;
-$dark-7: #777777;
-$dark-6: #666666;
-$dark-5: #555555;
-$dark-4: #484848; //ss-黑
-$dark-3: #333333;
-$dark-2: #222222;
-$dark-1: #111111;
-$black: #000000;
+$gray-f: #f9f7f5;
+$gray-e: #f1ede8;
+$gray-d: #e7e1d8;
+$gray-c: #cfc6ba;
+$gray-b: #b8aea2;
+$gray-a: #9e958b;
+$dark-9: #8a827b;
+$dark-8: #7c746d;
+$dark-7: #6e6761;
+$dark-6: #5e5853;
+$dark-5: #544f4a;
+$dark-4: #4d4844; // V2 正文深棕灰
+$dark-3: #4d4844; // V2 正文深棕灰
+$dark-2: #332f2c; // V2 主标题深棕灰
+$dark-1: #262320;
+$black: #1c1917;
 
 $grays: ();
 $grays: map-merge(

@@ -1,21 +1,55 @@
-<!-- 首页，支持店铺装修 -->
+<!-- 首页，支持店铺装修（V2 视觉与通用状态反馈 · FR-001~FR-003） -->
 <template>
-  <view v-if="template">
+  <view class="v2-page">
     <s-layout
-      title="首页"
+      title="杯间酒里"
       navbar="custom"
       tabbar="/pages/index/index"
-      :bgStyle="template.page"
-      :navbarStyle="template.navigationBar"
+      :bgStyle="layoutBgStyle"
+      :navbarStyle="template?.navigationBar"
       onShareAppMessage
     >
-      <s-block
-        v-for="(item, index) in template.components"
-        :key="index"
-        :styles="item.property.style"
-      >
-        <s-block-item :type="item.id" :data="item.property" :styles="item.property.style" />
-      </s-block>
+      <!-- 加载中状态 -->
+      <s-state-view
+        v-if="pageStatus === 'loading'"
+        status="loading"
+        title="正在加载杯间酒里精选..."
+        description="为您准备最新酒款与当季推荐"
+        full-height
+      />
+
+      <!-- 加载失败状态 -->
+      <s-state-view
+        v-else-if="pageStatus === 'error'"
+        status="error"
+        title="首页加载失败"
+        description="网络或配置服务暂时不可用，请重试或前往商品分类浏览"
+        action-text="重新加载"
+        full-height
+        @retry="retryInit"
+      />
+
+      <!-- 空配置状态（保留核心导航可用） -->
+      <s-state-view
+        v-else-if="pageStatus === 'empty'"
+        status="empty"
+        title="首页内容整理中"
+        description="您可以先前往商品分类或搜索浏览全部在售酒款"
+        action-text="逛逛全部分类"
+        full-height
+        @action="goCategory"
+      />
+
+      <!-- 正常已发布装修模块 -->
+      <template v-else>
+        <s-block
+          v-for="(item, index) in template.components"
+          :key="index"
+          :styles="item.property.style"
+        >
+          <s-block-item :type="item.id" :data="item.property" :styles="item.property.style" />
+        </s-block>
+      </template>
     </s-layout>
 
     <!-- 闪屏（PRD A20：运营可配置，每日首次展示） -->
@@ -33,6 +67,8 @@
   import sheep from '@/sheep';
   import $share from '@/sheep/platform/share';
   import ShopConfigApi from '@/sheep/api/trade/shopConfig';
+  import SStateView from '@/sheep/components/s-state-view/s-state-view.vue';
+
   // 隐藏原生tabBar
   uni.hideTabBar({
     fail: () => {},
@@ -40,10 +76,54 @@
 
   const template = computed(() => sheep.$store('app').template?.home);
 
-  // ========== 闪屏（PRD A20） ==========
+  const layoutBgStyle = computed(() => {
+    const pageStyle = template.value?.page || {};
+    return {
+      color: '#f9f7f5',
+      ...pageStyle,
+    };
+  });
+
   const state = reactive({
+    loading: false,
+    loadError: false,
     splash: { show: false, image: '', story: '' },
   });
+
+  const pageStatus = computed(() => {
+    if (state.loading && !template.value) {
+      return 'loading';
+    }
+    if (state.loadError && !template.value) {
+      return 'error';
+    }
+    if (!template.value || !Array.isArray(template.value.components) || template.value.components.length === 0) {
+      return 'empty';
+    }
+    return 'ready';
+  });
+
+  async function ensureTemplateLoaded(templateId) {
+    state.loading = true;
+    state.loadError = false;
+    try {
+      await sheep.$store('app').init(templateId);
+    } catch (e) {
+      state.loadError = true;
+    } finally {
+      state.loading = false;
+    }
+  }
+
+  function retryInit() {
+    ensureTemplateLoaded();
+  }
+
+  function goCategory() {
+    sheep.$router.go('/pages/index/category');
+  }
+
+  // ========== 闪屏（PRD A20） ==========
   async function loadSplash() {
     try {
       const res = await ShopConfigApi.getConfig();
@@ -61,31 +141,11 @@
       // 闪屏失败不阻断首页
     }
   }
+
   function closeSplash() {
     state.splash.show = false;
     uni.setStorageSync('splashShownDate', new Date().toISOString().slice(0, 10));
   }
-  // 在此处拦截改变一下首页轮播图 此处先写死后期复活 放到启动函数里
-  // (async function() {
-  // console.log('原代码首页定制化数据',template)
-  // let {
-  // 	data
-  // } = await index2Api.decorate();
-  // console.log('首页导航配置化过高无法兼容',JSON.parse(data[1].value))
-  // 改变首页底部数据 但是没有通过数组id获取商品数据接口
-  // let {
-  // 	data: datas
-  // } = await index2Api.spids();
-  // template.value.data[9].data.goodsIds = datas.list.map(item => item.id);
-  // template.value.data[0].data.list = JSON.parse(data[0].value).map(item => {
-  // 	return {
-  // 		src: item.picUrl,
-  // 		url: item.url,
-  // 		title: item.name,
-  // 		type: "image"
-  // 	}
-  // })
-  // }())
 
   onLoad((options) => {
     loadSplash();
@@ -93,14 +153,15 @@
     // 小程序识别二维码
     if (options.scene) {
       const sceneParams = decodeURIComponent(options.scene).split('=');
-      console.log('sceneParams=>', sceneParams);
       options[sceneParams[0]] = sceneParams[1];
     }
     // #endif
 
-    // 预览模板
+    // 预览模板或首次加载模板
     if (options.templateId) {
-      sheep.$store('app').init(options.templateId);
+      ensureTemplateLoaded(options.templateId);
+    } else if (!template.value) {
+      ensureTemplateLoaded();
     }
 
     // 解析分享信息
@@ -114,37 +175,31 @@
     }
   });
 
-  onShow(async() => {
+  onShow(async () => {
     // #ifdef APP-PLUS
-    // ios首次授权网络，需要重新加载一次应用初始化
-    // 可能需要考虑上uni.onNetworkStatusChange，uni.offNetworkStatusChange组合拳以及主动主动唤起权限申请
-    // 一开始放app.vue，感觉负载太重，搬到这里来了。
-    // 如果你的首页不是这个页面，需要把代码搬过去。
     if (sheep.$platform.os === 'ios') {
       if (await sheep.$platform.checkNetwork()) {
-        await sheep.$store('app').init();
+        await ensureTemplateLoaded();
       }
     }
     // #endif
   });
 
   // 下拉刷新
-  onPullDownRefresh(() => {
-    sheep.$store('app').init();
-    setTimeout(function () {
-      uni.stopPullDownRefresh();
-    }, 800);
+  onPullDownRefresh(async () => {
+    await ensureTemplateLoaded();
+    uni.stopPullDownRefresh();
   });
 
   onPageScroll(() => {});
 </script>
 
-<style>
+<style lang="scss" scoped>
   .splash-mask {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: #16312b;
+    background: var(--v2-brand-olive-dark, #545a50);
   }
 
   .splash-image {
@@ -157,7 +212,7 @@
     left: 48rpx;
     right: 48rpx;
     bottom: 140rpx;
-    color: #f7f4ee;
+    color: var(--v2-text-inverse, #f9f7f5);
     font-size: 30rpx;
     line-height: 1.6;
     letter-spacing: 2rpx;
@@ -169,8 +224,8 @@
     right: 32rpx;
     padding: 10rpx 26rpx;
     border-radius: 30rpx;
-    background: rgba(0, 0, 0, 0.35);
-    color: #fff;
+    background: rgba(51, 47, 44, 0.45);
+    color: var(--v2-text-inverse, #f9f7f5);
     font-size: 24rpx;
   }
 </style>

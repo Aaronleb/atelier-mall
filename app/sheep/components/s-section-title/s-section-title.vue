@@ -30,11 +30,11 @@
   .bar {
     width: 6rpx;
     height: 28rpx;
-    background: #c9a227;
+    background: var(--v2-brand-olive, #70776b);
     border-radius: 3rpx;
     margin-right: 14rpx;
   }
-  .title { font-size: 32rpx; color: #16312b; font-weight: 600; letter-spacing: 1rpx; }
-  .sub { font-size: 20rpx; color: #a8a094; margin-left: 14rpx; }
-  .more { font-size: 22rpx; color: #8c8478; }
+  .title { font-size: 32rpx; color: var(--v2-text-primary, #332f2c); font-weight: 600; letter-spacing: 1rpx; font-family: var(--v2-font-serif); }
+  .sub { font-size: 20rpx; color: var(--v2-text-muted, #8a827b); margin-left: 14rpx; }
+  .more { font-size: 22rpx; color: var(--v2-text-secondary, #6e6761); }
 </style>
