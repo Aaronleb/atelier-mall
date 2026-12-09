@@ -9,7 +9,7 @@ VALUES (1, 1, '张三', '13800138000', 110101, '北京市东城区景山前街 4
 
 DELETE FROM trade_config WHERE id = 1;
 INSERT INTO trade_config (id, after_sale_refund_reasons, after_sale_return_reasons, delivery_express_free_enabled, delivery_express_free_price, delivery_pick_up_enabled, brokerage_enabled, brokerage_enabled_condition, brokerage_bind_mode, brokerage_poster_urls, brokerage_first_percent, brokerage_second_percent, brokerage_withdraw_min_price, brokerage_withdraw_fee_percent, brokerage_frozen_days, brokerage_withdraw_types, creator, create_time, updater, update_time, deleted, tenant_id)
-VALUES (1, '["质量问题","不想要了","拍错了"]', '["质量问题","不想要了"]', 1, 0, 0, 0, 0, 1, '[]', 0, 0, 0, 0, 7, '1', 'system', NOW(), 'system', NOW(), 0, 1);
+VALUES (1, '["质量问题","不想要了","拍错了"]', '["质量问题","不想要了"]', 1, 0, 0, 1, 2, 1, '[]', 10, 0, 0, 0, 7, '1,2', 'system', NOW(), 'system', NOW(), 0, 1);
 
 DELETE FROM pay_channel WHERE id = 1;
 INSERT INTO pay_channel (id, code, status, app_id, config, fee_rate, remark, creator, create_time, updater, update_time, deleted, tenant_id)
