@@ -28,7 +28,7 @@
           <!-- 购买按钮 -->
           <template v-slot:cart>
             <button class="ss-reset-button cart-btn" :style="[buyStyle]">
-              {{ btnBuy.type === 'text' ? btnBuy.text : '' }}
+              <text class="cart-btn__label">{{ btnBuy.type === 'text' ? btnBuy.text : '' }}</text>
             </button>
           </template>
         </s-goods-column>
@@ -64,7 +64,7 @@
             <!-- 购买按钮 -->
             <template v-slot:cart>
               <button class="ss-reset-button cart-btn" :style="[buyStyle]">
-                {{ btnBuy.type === 'text' ? btnBuy.text : '' }}
+                <text class="cart-btn__label">{{ btnBuy.type === 'text' ? btnBuy.text : '' }}</text>
               </button>
             </template>
           </s-goods-column>
@@ -94,7 +94,7 @@
             <!-- 购买按钮 -->
             <template v-slot:cart>
               <button class="ss-reset-button cart-btn" :style="[buyStyle]">
-                {{ btnBuy.type === 'text' ? btnBuy.text : '' }}
+                <text class="cart-btn__label">{{ btnBuy.type === 'text' ? btnBuy.text : '' }}</text>
               </button>
             </template>
           </s-goods-column>
@@ -128,7 +128,7 @@
           <!-- 购买按钮 -->
           <template v-slot:cart>
             <button class="ss-reset-button cart-btn" :style="[buyStyle]">
-              {{ btnBuy.type === 'text' ? btnBuy.text : '' }}
+              <text class="cart-btn__label">{{ btnBuy.type === 'text' ? btnBuy.text : '' }}</text>
             </button>
           </template>
         </s-goods-column>

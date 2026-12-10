@@ -1,6 +1,6 @@
 <!-- 首页，支持店铺装修（V2 视觉与通用状态反馈 · FR-001~FR-003） -->
 <template>
-  <view class="v2-page">
+  <view class="v2-page home-apple-page">
     <s-layout
       title="杯间酒里"
       navbar="custom"
@@ -80,8 +80,9 @@
   const layoutBgStyle = computed(() => {
     const pageStyle = template.value?.page || {};
     return {
-      color: '#f7f3ec',
       ...pageStyle,
+      color: '#f5f5f7',
+      backgroundColor: '#f5f5f7',
     };
   });
 
@@ -209,6 +210,407 @@
 </script>
 
 <style lang="scss" scoped>
+  /* Apple-inspired homepage skin. Keep the published template and business logic intact. */
+  .home-apple-page {
+    --v2-bg-page: #f5f5f7;
+    --v2-bg-card: #ffffff;
+    --v2-bg-subtle: #f5f5f7;
+    --v2-bg-olive-tint: #ffffff;
+    --v2-text-primary: #1d1d1f;
+    --v2-text-body: #1d1d1f;
+    --v2-text-secondary: #6e6e73;
+    --v2-text-muted: #6e6e73;
+    --v2-text-faint: #86868b;
+    --v2-text-on-dark: #ffffff;
+    --v2-accent-wine: #1d1d1f;
+    --v2-border-subtle: rgba(0, 0, 0, 0.06);
+    --v2-border-strong: rgba(0, 0, 0, 0.08);
+    --v2-brand-brass: #263b32;
+    --v2-font-serif: var(--v2-font-sans);
+    --v2-shadow-card: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+    --v2-shadow-float: 0 12rpx 32rpx rgba(0, 0, 0, 0.06);
+
+    background: #f5f5f7;
+    color: #1d1d1f;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.page-app) {
+    background-color: #f5f5f7 !important;
+  }
+
+  /* Brand and search */
+  .home-apple-page :deep(.brand-name) {
+    font-size: 52rpx;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -1rpx;
+  }
+
+  .home-apple-page :deep(.brand-latin) {
+    padding-left: 0;
+    border-left: 0;
+    color: #86868b;
+    font-weight: 500;
+    letter-spacing: 2rpx;
+  }
+
+  .home-apple-page :deep(.brand-tagline) {
+    margin-top: 12rpx;
+    color: #6e6e73;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.member-entry) {
+    border: 0;
+    background: #ffffff;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  }
+
+  .home-apple-page :deep(.member-entry--hover) {
+    background: #e8e8ed;
+  }
+
+  .home-apple-page :deep(.search-pill) {
+    min-height: 88rpx;
+    padding: 0 20rpx 0 28rpx;
+    border: 1rpx solid rgba(0, 0, 0, 0.04);
+    border-radius: 999rpx;
+    background: #ffffff;
+    box-shadow: none;
+  }
+
+  .home-apple-page :deep(.search-pill--hover) {
+    background: #e8e8ed;
+  }
+
+  .home-apple-page :deep(.search-placeholder) {
+    color: #86868b;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.search-action) {
+    min-width: 88rpx;
+    min-height: 88rpx;
+    margin-left: 8rpx;
+    border-radius: 999rpx;
+    background: transparent;
+    color: #263b32;
+    font-size: 26rpx;
+    letter-spacing: 0;
+  }
+
+  /* Hero */
+  .home-apple-page :deep(.carousel-frame) {
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.06);
+  }
+
+  .home-apple-page :deep(.ui-swiper-dot.long .line-box.cur) {
+    width: 24rpx;
+    background: #263b32;
+  }
+
+  /* Navigation grid */
+  .home-apple-page :deep(.grid-item-box) {
+    min-height: 176rpx;
+  }
+
+  .home-apple-page :deep(.grid-item-box .img-box) {
+    width: 96rpx;
+    height: 96rpx;
+    margin-bottom: 14rpx;
+    border-radius: 32rpx;
+    background: #ffffff;
+    box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.04);
+  }
+
+  .home-apple-page :deep(.grid-item-box .menu-image) {
+    width: 44rpx;
+    height: 44rpx;
+  }
+
+  .home-apple-page :deep(.grid-item-box .grid-text) {
+    color: #1d1d1f !important;
+    font-size: 26rpx;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* Section headings */
+  .home-apple-page :deep(.section-title) {
+    padding-top: 52rpx;
+    padding-bottom: 24rpx;
+  }
+
+  .home-apple-page :deep(.section-title__title) {
+    font-size: 36rpx;
+    font-weight: 600;
+    letter-spacing: -0.5rpx;
+  }
+
+  .home-apple-page :deep(.section-title__rule) {
+    display: none;
+  }
+
+  .home-apple-page :deep(.section-title__sub) {
+    margin-left: 16rpx;
+    color: #86868b;
+    font-size: 20rpx;
+    letter-spacing: 1.5rpx;
+  }
+
+  .home-apple-page :deep(.section-title__more) {
+    min-height: 88rpx;
+    padding-left: 20rpx;
+    color: #263b32;
+    font-size: 24rpx;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.section-title__more--hover) {
+    color: #1d1d1f;
+  }
+
+  /* Product cards */
+  .home-apple-page :deep(.md-goods-card),
+  .home-apple-page :deep(.sl-goods-card) {
+    border: 0;
+    border-radius: 28rpx !important;
+    background: #ffffff;
+    box-shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+  }
+
+  .home-apple-page :deep(.md-img-box),
+  .home-apple-page :deep(.sl-img-box) {
+    background: #f5f5f7;
+  }
+
+  .home-apple-page :deep(.md-goods-content) {
+    padding: 26rpx 24rpx 22rpx;
+  }
+
+  .home-apple-page :deep(.sl-goods-content) {
+    padding: 30rpx 32rpx 28rpx;
+  }
+
+  .home-apple-page :deep(.md-goods-title),
+  .home-apple-page :deep(.sl-goods-title) {
+    color: #1d1d1f !important;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.md-goods-title) {
+    font-size: 29rpx;
+    line-height: 1.35;
+  }
+
+  .home-apple-page :deep(.sl-goods-title) {
+    font-size: 36rpx;
+    line-height: 1.3;
+  }
+
+  .home-apple-page :deep(.md-goods-subtitle),
+  .home-apple-page :deep(.sl-goods-subtitle) {
+    color: #6e6e73 !important;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .home-apple-page :deep(.md-goods-price),
+  .home-apple-page :deep(.sl-goods-price) {
+    color: #1d1d1f !important;
+    font-weight: 600;
+    letter-spacing: -0.5rpx;
+  }
+
+  .home-apple-page :deep(.goods-origin-price) {
+    color: #86868b !important;
+  }
+
+  .home-apple-page :deep(.md-goods-content > .ss-m-t-16.ss-flex.ss-flex-wrap),
+  .home-apple-page :deep(.sl-goods-content > .ss-m-t-16.ss-flex.ss-flex-wrap) {
+    align-items: center;
+    min-height: 88rpx;
+    margin-top: 8rpx !important;
+    padding-right: 136rpx;
+    box-sizing: border-box;
+  }
+
+  .home-apple-page :deep(.sl-goods-content > .ss-m-t-16.ss-flex.ss-flex-wrap) {
+    padding-right: 152rpx;
+  }
+
+  .home-apple-page :deep(.sales-text) {
+    margin-top: 0;
+    color: #86868b;
+    font-size: 22rpx;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.goods-md-box .cart-btn),
+  .home-apple-page :deep(.goods-sl-box .cart-btn) {
+    right: 20rpx;
+    bottom: 20rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128rpx;
+    min-width: 128rpx;
+    height: 88rpx;
+    padding: 0;
+    overflow: visible;
+    border: 0 !important;
+    border-radius: 999rpx;
+    background: transparent !important;
+    box-shadow: none;
+    color: #ffffff !important;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.goods-md-box .cart-btn::before),
+  .home-apple-page :deep(.goods-sl-box .cart-btn::before) {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: 112rpx;
+    height: 64rpx;
+    border-radius: 999rpx;
+    background: #263b32;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .home-apple-page :deep(.cart-btn__label) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-apple-page :deep(.goods-sl-box .cart-btn) {
+    width: 144rpx;
+    min-width: 144rpx;
+  }
+
+  .home-apple-page :deep(.goods-sl-box .cart-btn::before) {
+    width: 128rpx;
+  }
+
+  .home-apple-page :deep(.cart-btn.button-hover) {
+    background: transparent !important;
+  }
+
+  .home-apple-page :deep(.cart-btn.button-hover::before) {
+    background: #1c2e27;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  /* Bottom navigation; safe-area sizing remains owned by su-tabbar. */
+  .home-apple-page :deep(.u-tabbar__content) {
+    background: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 -1rpx 0 rgba(0, 0, 0, 0.06);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .home-apple-page :deep(.u-tabbar__content__item-wrapper) {
+    height: 56px;
+  }
+
+  .home-apple-page :deep(.u-tabbar-item) {
+    min-height: 56px;
+  }
+
+  .home-apple-page :deep(.u-tabbar-item::before) {
+    display: none;
+  }
+
+  .home-apple-page :deep(.u-page__item__slot-icon) {
+    width: 21px;
+    height: 21px;
+  }
+
+  .home-apple-page :deep(.u-tabbar-item__text) {
+    color: #86868b !important;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .home-apple-page :deep(.u-tabbar-item--active .u-tabbar-item__text) {
+    color: #263b32 !important;
+    font-weight: 600;
+  }
+
+  .home-apple-page :deep(.u-tabbar-item:not(.u-tabbar-item--active) .u-page__item__slot-icon) {
+    filter: grayscale(1);
+    opacity: 0.65;
+  }
+
+  @media (max-width: 340px) {
+    .home-apple-page :deep(.brand-name) {
+      font-size: 46rpx;
+    }
+
+    .home-apple-page :deep(.section-title) {
+      padding-top: 44rpx;
+    }
+
+    .home-apple-page :deep(.section-title__title) {
+      font-size: 34rpx;
+    }
+
+    .home-apple-page :deep(.section-title__sub) {
+      margin-left: 12rpx;
+      font-size: 18rpx;
+      letter-spacing: 1rpx;
+    }
+
+    .home-apple-page :deep(.section-title__more) {
+      padding-left: 12rpx;
+      font-size: 22rpx;
+    }
+
+    .home-apple-page :deep(.md-goods-content) {
+      padding: 22rpx 18rpx 18rpx;
+    }
+
+    .home-apple-page :deep(.md-goods-title) {
+      font-size: 27rpx;
+    }
+
+    .home-apple-page :deep(.md-goods-subtitle) {
+      font-size: 21rpx;
+    }
+
+    .home-apple-page :deep(.md-goods-price) {
+      font-size: 34rpx;
+    }
+
+    .home-apple-page :deep(.goods-md-box .cart-btn) {
+      right: 16rpx;
+      bottom: 16rpx;
+      width: 104rpx;
+      min-width: 104rpx;
+      font-size: 22rpx;
+    }
+
+    .home-apple-page :deep(.goods-md-box .cart-btn::before) {
+      width: 88rpx;
+    }
+
+    .home-apple-page :deep(.md-goods-content > .ss-m-t-16.ss-flex.ss-flex-wrap) {
+      padding-right: 112rpx;
+    }
+  }
+
   .splash-mask {
     position: fixed;
     inset: 0;

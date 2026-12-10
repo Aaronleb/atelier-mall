@@ -1,5 +1,10 @@
 <template>
-  <s-layout :bgStyle="{ color: '#f7f3ec' }" tabbar="/pages/index/cart" title="购物车">
+  <view class="v2-page cart-apple-page">
+    <s-layout
+      :bgStyle="{ color: '#f5f5f7', backgroundColor: '#f5f5f7' }"
+      tabbar="/pages/index/cart"
+      title="购物车"
+    >
     <s-empty
       v-if="state.list.length === 0"
       icon="/static/icons/iconfont/cart.svg"
@@ -42,6 +47,7 @@
               {{ getItemInvalidText(item) }}
             </view>
             <s-goods-item
+              class="cart-goods-item"
               :img="item.spu.picUrl || item.goods.image"
               :price="item.sku.price"
               :skuText="
@@ -140,7 +146,8 @@
         </scroll-view>
       </view>
     </su-popup>
-  </s-layout>
+    </s-layout>
+  </view>
 </template>
 
 <script setup>
@@ -363,6 +370,33 @@
 <style lang="scss" scoped>
   @import '@/sheep/scss/theme/_v2-tokens.scss';
 
+  /* Apple-inspired cart skin; all overrides stay local to this page. */
+  .cart-apple-page {
+    --v2-bg-page: #f5f5f7;
+    --v2-bg-card: #ffffff;
+    --v2-bg-subtle: #f5f5f7;
+    --v2-bg-olive-tint: #f5f5f7;
+    --v2-text-primary: #1d1d1f;
+    --v2-text-body: #1d1d1f;
+    --v2-text-secondary: #6e6e73;
+    --v2-text-muted: #86868b;
+    --v2-text-on-dark: #ffffff;
+    --v2-brand-forest: #263b32;
+    --v2-accent-wine: #1d1d1f;
+    --v2-border-subtle: rgba(0, 0, 0, 0.055);
+    --v2-border-strong: rgba(0, 0, 0, 0.12);
+    --v2-font-serif: var(--v2-font-sans);
+    --v2-shadow-card: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+
+    background: #f5f5f7;
+    color: #1d1d1f;
+    letter-spacing: 0;
+  }
+
+  .cart-apple-page :deep(.page-app) {
+    background-color: #f5f5f7 !important;
+  }
+
   :deep(.ui-fixed) {
     height: 72rpx;
   }
@@ -436,8 +470,9 @@
         color: var(--v2-text-on-dark);
         font-size: 27rpx;
         line-height: 1.3;
-        font-weight: 500;
-        border-radius: 14rpx;
+        font-weight: 600;
+        border-radius: 999rpx;
+        box-shadow: 0 6rpx 16rpx rgba(38, 59, 50, 0.16);
       }
     }
 
@@ -446,13 +481,63 @@
 
       .goods-box {
         background: var(--v2-bg-card);
-        border: 1rpx solid var(--v2-border-subtle);
-        border-radius: 8rpx 24rpx 24rpx 24rpx;
+        border: 0;
+        border-radius: 28rpx;
+        box-shadow: var(--v2-shadow-card);
         overflow: hidden;
         position: relative;
 
+        > .ss-flex {
+          width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
+        }
+
+        .cart-goods-item {
+          flex: 1;
+          min-width: 0;
+        }
+
         :deep(.ss-order-card-warp) {
+          width: 100%;
+          min-width: 0;
+          padding: 28rpx 24rpx 28rpx 0;
           background: transparent;
+          box-sizing: border-box;
+        }
+
+        :deep(.img-box) {
+          flex-shrink: 0;
+          border-radius: 20rpx;
+          background: #f5f5f7;
+        }
+
+        :deep(.box-right) {
+          width: auto !important;
+          min-width: 0;
+        }
+
+        :deep(.title-text) {
+          color: #1d1d1f;
+          font-weight: 600;
+          letter-spacing: 0;
+        }
+
+        :deep(.spec-text),
+        :deep(.total-text) {
+          color: #86868b;
+        }
+
+        :deep(.uni-numbox__value) {
+          width: 64rpx;
+          color: #1d1d1f;
+          font-size: 28rpx;
+          font-weight: 500;
+        }
+
+        :deep(.cicon-move-round),
+        :deep(.cicon-add-round) {
+          color: #263b32;
         }
       }
       // 下架商品
@@ -482,12 +567,13 @@
 
     .sku-edit-btn {
       min-height: 56rpx;
+      padding: 6rpx 22rpx;
+      border: 0;
+      border-radius: 999rpx;
+      background: #f5f5f7;
+      color: #263b32;
       font-size: 23rpx;
-      color: var(--v2-brand-forest);
-      border: 1rpx solid var(--v2-border-strong);
-      border-radius: 10rpx;
-      padding: 6rpx 20rpx;
-      background: transparent;
+      font-weight: 500;
     }
   }
 
@@ -543,5 +629,52 @@
       font-size: 24rpx;
       color: var(--v2-text-muted);
     }
+  }
+
+  .cart-apple-page :deep(.empty-visual) {
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .cart-apple-page :deep(.empty-text) {
+    color: #6e6e73;
+    line-height: 1.6;
+  }
+
+  .cart-apple-page :deep(.empty-btn) {
+    min-height: 88rpx;
+    border-radius: 999rpx;
+    background: #263b32;
+    box-shadow: 0 6rpx 16rpx rgba(38, 59, 50, 0.16);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .cart-apple-page :deep(.u-tabbar__content) {
+    background: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 -1rpx 0 rgba(0, 0, 0, 0.06);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .cart-apple-page :deep(.u-tabbar-item::before) {
+    display: none;
+  }
+
+  .cart-apple-page :deep(.u-tabbar-item__text) {
+    color: #86868b !important;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .cart-apple-page :deep(.u-tabbar-item--active .u-tabbar-item__text) {
+    color: #263b32 !important;
+    font-weight: 600;
+  }
+
+  .cart-apple-page :deep(.u-tabbar-item:not(.u-tabbar-item--active) .u-page__item__slot-icon) {
+    filter: grayscale(1);
+    opacity: 0.65;
   }
 </style>

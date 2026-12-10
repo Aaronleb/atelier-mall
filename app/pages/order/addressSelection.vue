@@ -1,7 +1,7 @@
 <!-- 下单界面，收货地址 or 自提门店的选择组件 -->
 <template>
   <view class="allAddress" :style="state.isPickUp ? '' : 'padding-top:10rpx;'">
-    <view class="nav flex flex-wrap">
+    <view v-if="state.isPickUp" class="nav flex flex-wrap">
       <view
         class="item font-color"
         :class="state.deliveryType === 1 ? 'on' : 'on2'"

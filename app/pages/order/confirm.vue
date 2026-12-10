@@ -1,5 +1,9 @@
 <template>
-  <s-layout title="确认订单" :bgStyle="{ color: '#f9f7f5' }">
+  <view class="v2-page checkout-apple-page">
+    <s-layout
+      title="确认订单"
+      :bgStyle="{ color: '#f5f5f7', backgroundColor: '#f5f5f7' }"
+    >
     <s-state-view
       v-if="state.viewStatus === 'loading'"
       status="loading"
@@ -94,7 +98,7 @@
               </text>
               <checkbox-group @change="changeIntegral" v-if="!state.orderPayload.pointActivityId">
                 <checkbox
-                  color="#70776B"
+                  color="#263b32"
                   :checked="state.pointStatus"
                   :disabled="!state.orderInfo.totalPoint || state.orderInfo.totalPoint <= 0"
                 />
@@ -254,7 +258,7 @@
           <view class="item-title">送给好友（礼赠）</view>
           <switch
             :checked="state.giftFlag"
-            color="#70776B"
+            color="#263b32"
             style="transform: scale(0.8)"
             @change="(e) => (state.giftFlag = e.detail.value)"
           />
@@ -304,7 +308,8 @@
         </view>
       </su-fixed>
     </template>
-  </s-layout>
+    </s-layout>
+  </view>
 </template>
 
 <script setup>
@@ -569,6 +574,34 @@
 <style lang="scss" scoped>
   @import '@/sheep/scss/theme/_v2-tokens.scss';
 
+  /* Apple-inspired checkout skin; all overrides stay local to this page. */
+  .checkout-apple-page {
+    --v2-bg-page: #f5f5f7;
+    --v2-bg-card: #ffffff;
+    --v2-bg-subtle: #f5f5f7;
+    --v2-bg-olive-tint: #f5f5f7;
+    --v2-text-primary: #1d1d1f;
+    --v2-text-body: #1d1d1f;
+    --v2-text-secondary: #6e6e73;
+    --v2-text-muted: #86868b;
+    --v2-text-inverse: #ffffff;
+    --v2-brand-forest: #263b32;
+    --v2-brand-olive: #263b32;
+    --v2-brand-olive-dark: #263b32;
+    --v2-accent-wine: #1d1d1f;
+    --v2-border-subtle: rgba(0, 0, 0, 0.055);
+    --v2-font-serif: var(--v2-font-sans);
+    --v2-shadow-card: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+
+    background: #f5f5f7;
+    color: #1d1d1f;
+    letter-spacing: 0;
+  }
+
+  .checkout-apple-page :deep(.page-app) {
+    background-color: #f5f5f7 !important;
+  }
+
   .order-card-box,
   .total-card-box,
   .bg-white.ss-p-20 {
@@ -721,5 +754,271 @@
 
   .agree-link {
     color: #16312b;
+  }
+
+  /* Delivery and address */
+  .checkout-apple-page :deep(.allAddress) {
+    width: 100%;
+    padding: 24rpx 24rpx 14rpx !important;
+    background: transparent;
+    box-sizing: border-box;
+  }
+
+  .checkout-apple-page :deep(.allAddress .nav) {
+    display: flex;
+    width: 100%;
+    margin: 0 0 14rpx;
+    padding: 6rpx;
+    border-radius: 999rpx;
+    background: #e8e8ed;
+    box-sizing: border-box;
+  }
+
+  .checkout-apple-page :deep(.allAddress .nav .item),
+  .checkout-apple-page :deep(.allAddress .nav .item.on) {
+    flex: 1;
+    width: auto;
+    height: 64rpx;
+  }
+
+  .checkout-apple-page :deep(.allAddress .nav .item.on::before),
+  .checkout-apple-page :deep(.allAddress .nav .item.on2::before) {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 64rpx;
+    border: 0;
+    border-radius: 999rpx;
+    background: transparent;
+    color: #6e6e73;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 1;
+    box-sizing: border-box;
+  }
+
+  .checkout-apple-page :deep(.allAddress .nav .item.on::before) {
+    background: #ffffff;
+    box-shadow: 0 3rpx 12rpx rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+
+  .checkout-apple-page :deep(.allAddress .address) {
+    width: 100%;
+    max-height: none;
+    min-height: 156rpx;
+    margin: 0;
+    padding: 28rpx;
+    border: 0;
+    border-radius: 28rpx !important;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .checkout-apple-page :deep(.allAddress .addressCon) {
+    width: calc(100% - 52rpx);
+    min-width: 0;
+    color: #6e6e73;
+    line-height: 1.55;
+  }
+
+  .checkout-apple-page :deep(.allAddress .addressCon .name) {
+    color: #1d1d1f;
+    font-size: 30rpx;
+    font-weight: 600;
+  }
+
+  .checkout-apple-page :deep(.allAddress .addressCon .name .phone) {
+    margin-left: 24rpx;
+  }
+
+  .checkout-apple-page :deep(.allAddress .addressCon .setaddress) {
+    color: #1d1d1f;
+    font-weight: 500;
+  }
+
+  .checkout-apple-page :deep(.allAddress .font-color) {
+    color: #263b32 !important;
+  }
+
+  .checkout-apple-page :deep(.allAddress .line2) {
+    width: 100%;
+  }
+
+  .checkout-apple-page :deep(.allAddress .line) {
+    display: none;
+  }
+
+  /* Product, price and gift cards */
+  .checkout-apple-page .order-card-box,
+  .checkout-apple-page .total-card-box,
+  .checkout-apple-page .bg-white.ss-p-20 {
+    margin: 0 24rpx 20rpx;
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .checkout-apple-page .total-card-box,
+  .checkout-apple-page .bg-white.ss-p-20 {
+    padding: 20rpx 28rpx;
+  }
+
+  .checkout-apple-page :deep(.order-card-box .ss-order-card-warp) {
+    margin-bottom: 0 !important;
+    padding: 28rpx;
+    background: #ffffff;
+  }
+
+  .checkout-apple-page :deep(.order-card-box .img-box) {
+    border-radius: 20rpx;
+    background: #f5f5f7;
+  }
+
+  .checkout-apple-page :deep(.order-card-box .title-text) {
+    color: #1d1d1f;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .checkout-apple-page :deep(.order-card-box .spec-text),
+  .checkout-apple-page :deep(.order-card-box .total-text) {
+    color: #86868b;
+  }
+
+  .checkout-apple-page :deep(.order-card-box .price-text) {
+    color: #1d1d1f !important;
+  }
+
+  .checkout-apple-page .order-card-box > .order-item {
+    height: auto;
+    min-height: 96rpx;
+    padding: 0 28rpx;
+    border-top: 1rpx solid #e8e8ed;
+    border-radius: 0;
+  }
+
+  .checkout-apple-page .total-box-content.border-bottom {
+    border-bottom-color: #e8e8ed;
+  }
+
+  .checkout-apple-page .order-item {
+    height: auto;
+    min-height: 88rpx;
+    gap: 12rpx;
+  }
+
+  .checkout-apple-page .order-item .item-title {
+    flex-shrink: 0;
+    color: #1d1d1f;
+  }
+
+  .checkout-apple-page .order-item .item-value {
+    color: #1d1d1f;
+    font-family: var(--v2-font-sans);
+  }
+
+  .checkout-apple-page .order-item .text-disabled {
+    color: #86868b;
+  }
+
+  .checkout-apple-page .text-red {
+    color: #263b32 !important;
+  }
+
+  .checkout-apple-page .total-num {
+    color: #1d1d1f !important;
+    font-family: var(--v2-font-sans);
+    font-weight: 600;
+  }
+
+  .checkout-apple-page .total-card-box > .total-box-footer {
+    height: 100rpx;
+    margin-right: 0;
+  }
+
+  .checkout-apple-page .gift-tip {
+    color: #6e6e73;
+    line-height: 1.6;
+  }
+
+  .checkout-apple-page :deep(.uni-input-wrapper) {
+    width: 42vw;
+    max-width: 320rpx;
+  }
+
+  /* Adult confirmation */
+  .checkout-apple-page :deep(.v2-checkout-guard) {
+    margin: 0 24rpx 24rpx;
+    padding: 28rpx;
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .checkout-apple-page :deep(.v2-checkout-guard .guard-title) {
+    color: #1d1d1f;
+    font-family: var(--v2-font-sans);
+    font-weight: 600;
+  }
+
+  .checkout-apple-page :deep(.v2-checkout-guard .guard-checkbox) {
+    border-color: #c7c7cc;
+    border-radius: 50%;
+  }
+
+  .checkout-apple-page :deep(.v2-checkout-guard .guard-checkbox-checked) {
+    border-color: #263b32;
+    background: #263b32;
+  }
+
+  .checkout-apple-page :deep(.v2-checkout-guard .guard-text) {
+    color: #6e6e73;
+    line-height: 1.6;
+  }
+
+  .checkout-apple-page :deep(.v2-checkout-guard .guard-link) {
+    color: #263b32;
+  }
+
+  /* Sticky order action */
+  .checkout-apple-page .footer-box {
+    min-height: 120rpx;
+    padding-right: 24rpx;
+    padding-left: 28rpx;
+    border-top: 1rpx solid rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 -8rpx 28rpx rgba(0, 0, 0, 0.035);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .checkout-apple-page .footer-box .total-box-footer {
+    height: auto;
+  }
+
+  .checkout-apple-page .footer-box .total-num {
+    color: #1d1d1f !important;
+    font-size: 38rpx;
+    font-weight: 600;
+  }
+
+  .checkout-apple-page .footer-box .submit-btn {
+    width: 240rpx;
+    min-height: 88rpx;
+    border-radius: 999rpx;
+    background: #263b32;
+    box-shadow: 0 6rpx 16rpx rgba(38, 59, 50, 0.16);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .checkout-apple-page .footer-box .submit-btn[disabled] {
+    opacity: 0.45;
   }
 </style>

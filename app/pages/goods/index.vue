@@ -1,6 +1,10 @@
 <template>
-  <view>
-    <s-layout :onShareAppMessage="shareInfo" navbar="goods">
+  <view class="v2-page goods-apple-page">
+    <s-layout
+      :onShareAppMessage="shareInfo"
+      navbar="goods"
+      :bgStyle="{ color: '#f5f5f7', backgroundColor: '#f5f5f7' }"
+    >
       <!-- 标题栏 -->
       <detailNavbar />
 
@@ -210,7 +214,7 @@
         />
 
         <!-- 详情 tabbar -->
-        <detail-tabbar v-model="state.goodsInfo">
+        <detail-tabbar class="detail-purchase-bar" v-model="state.goodsInfo">
           <view class="buy-box ss-flex ss-col-center ss-p-r-20" v-if="state.goodsInfo.stock > 0">
             <button
               class="ss-reset-button add-btn ui-Shadow-Main"
@@ -506,6 +510,33 @@
 <style lang="scss" scoped>
   @import '@/sheep/scss/theme/_v2-tokens.scss';
 
+  /* Apple-inspired detail skin; all overrides stay local to this page. */
+  .goods-apple-page {
+    --v2-bg-page: #f5f5f7;
+    --v2-bg-card: #ffffff;
+    --v2-bg-subtle: #f5f5f7;
+    --v2-bg-olive-tint: #f5f5f7;
+    --v2-text-primary: #1d1d1f;
+    --v2-text-body: #1d1d1f;
+    --v2-text-secondary: #6e6e73;
+    --v2-text-muted: #6e6e73;
+    --v2-text-faint: #86868b;
+    --v2-text-on-dark: #ffffff;
+    --v2-accent-wine: #1d1d1f;
+    --v2-border-subtle: rgba(0, 0, 0, 0.06);
+    --v2-border-strong: rgba(0, 0, 0, 0.08);
+    --v2-font-serif: var(--v2-font-sans);
+    --v2-shadow-card: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+
+    background: #f5f5f7;
+    color: #1d1d1f;
+    letter-spacing: 0;
+  }
+
+  .goods-apple-page :deep(.page-app) {
+    background-color: #f5f5f7 !important;
+  }
+
   .goods-image-fallback {
     min-height: 640rpx;
     padding: 80rpx 48rpx;
@@ -600,16 +631,15 @@
   .detail-card {
     background-color: var(--v2-bg-card);
     margin: 20rpx 28rpx;
-    border: 1rpx solid var(--v2-border-subtle);
-    border-radius: 8rpx 24rpx 24rpx 24rpx;
+    border: 0;
+    border-radius: 28rpx;
+    box-shadow: var(--v2-shadow-card);
     overflow: hidden;
   }
 
   // 价格标题卡片
   .title-card {
-    padding: 34rpx 28rpx 30rpx;
-    border-top: 4rpx solid var(--v2-brand-brass);
-    box-shadow: var(--v2-shadow-card);
+    padding: 34rpx 30rpx 32rpx;
     .price-box {
       align-items: baseline;
 
@@ -696,11 +726,11 @@
     }
 
     .title-text {
-      font-family: var(--v2-font-serif);
+      font-family: var(--v2-font-sans);
       font-size: 38rpx;
-      font-weight: 500;
-      letter-spacing: 2rpx;
-      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.35;
       color: var(--v2-text-primary);
     }
 
@@ -747,6 +777,202 @@
     text-align: right;
   }
 
+  /* Floating navigation */
+  .goods-apple-page :deep(.icon-box) {
+    width: 176rpx;
+    height: 88rpx;
+    border: 1rpx solid rgba(0, 0, 0, 0.05);
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .goods-apple-page :deep(.icon-box .icon-button) {
+    width: 88rpx;
+    height: 88rpx;
+    align-items: center;
+  }
+
+  .goods-apple-page :deep(.detail-tab-card .tab-item) {
+    height: 88rpx;
+  }
+
+  .goods-apple-page :deep(.detail-tab-card .tab-title) {
+    color: #6e6e73;
+    font-size: 28rpx;
+  }
+
+  .goods-apple-page :deep(.detail-tab-card .cur-tab-title) {
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+
+  .goods-apple-page :deep(.detail-tab-card .tab-line) {
+    bottom: 12rpx;
+    width: 40rpx;
+    height: 4rpx;
+    background: #263b32;
+  }
+
+  /* SKU and wine information */
+  .goods-apple-page :deep(.detail-cell-wrap) {
+    min-height: 104rpx;
+    padding: 0 28rpx;
+  }
+
+  .goods-apple-page :deep(.detail-cell-wrap .cell-content) {
+    color: #1d1d1f;
+    font-weight: 500;
+  }
+
+  .goods-apple-page :deep(.detail-cell-wrap .right-forwrad-icon) {
+    color: #263b32;
+  }
+
+  .wine-info-title {
+    font-family: var(--v2-font-sans);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* Reviews */
+  .goods-apple-page :deep(.detail-comment-card),
+  .goods-apple-page :deep(.detail-content-card) {
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .card-header .line),
+  .goods-apple-page :deep(.detail-content-card .card-header .line) {
+    display: none;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .card-header),
+  .goods-apple-page :deep(.detail-content-card .card-header) {
+    margin-left: 0 !important;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .card-header .title),
+  .goods-apple-page :deep(.detail-content-card .card-header .title) {
+    margin-left: 0 !important;
+    color: #1d1d1f;
+    font-family: var(--v2-font-sans);
+    font-size: 32rpx;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .card-header .des) {
+    color: #86868b;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .card-header > .ss-flex:last-child) {
+    min-height: 88rpx;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .more-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 88rpx;
+    min-height: 88rpx;
+    padding: 0;
+    background: transparent;
+    color: #263b32;
+    font-size: 24rpx;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .card-header .cicon-forward) {
+    color: #263b32;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .comment-box) {
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.06);
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .comment-box:last-child) {
+    border-bottom: 0;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .user) {
+    align-items: center;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .avatar) {
+    width: 64rpx;
+    height: 64rpx;
+    background: #f5f5f7;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .nickname) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: #1d1d1f;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .user > view:last-child) {
+    flex-shrink: 0;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .content) {
+    width: 100%;
+    color: #1d1d1f;
+    font-size: 26rpx;
+    line-height: 1.6;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .content-img) {
+    overflow: hidden;
+    border-radius: 16rpx;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .reply-box) {
+    border-radius: 16rpx;
+    background: #f5f5f7;
+  }
+
+  .goods-apple-page :deep(.detail-comment-card .reply-title),
+  .goods-apple-page :deep(.detail-comment-card .reply-content) {
+    color: #6e6e73;
+  }
+
+  .goods-apple-page :deep(.detail-content-card .card-content) {
+    color: #46464a;
+    font-size: 26rpx;
+    line-height: 1.7;
+  }
+
+  /* Purchase bar and its safe-area background */
+  .goods-apple-page :deep(.detail-purchase-bar .ui-fixed-bg),
+  .goods-apple-page :deep(.detail-purchase-bar .ui-fixed-bottom),
+  .goods-apple-page :deep(.detail-purchase-bar .inset-bottom) {
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+
+  .goods-apple-page :deep(.detail-purchase-bar .ui-tabbar-box) {
+    border-top: 0;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 -1rpx 0 rgba(0, 0, 0, 0.06);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .goods-apple-page :deep(.detail-purchase-bar .ui-tabbar) {
+    background: transparent;
+  }
+
+  .goods-apple-page :deep(.detail-purchase-bar .detail-tabbar-item) {
+    color: #6e6e73;
+  }
+
   // 购买
   .buy-box {
     gap: 12rpx;
@@ -754,30 +980,33 @@
     .add-btn {
       width: 204rpx;
       min-height: 88rpx;
-      border: 1rpx solid var(--v2-brand-forest);
+      border: 0;
+      border-radius: 999rpx;
+      background: #f5f5f7;
+      box-shadow: none;
+      color: var(--v2-brand-forest);
       font-weight: 500;
       font-size: 26rpx;
-      border-radius: 14rpx;
-      background-color: transparent;
-      color: var(--v2-brand-forest);
     }
 
     .buy-btn {
       width: 204rpx;
       min-height: 88rpx;
+      border-radius: 999rpx;
+      background: var(--v2-brand-forest);
+      box-shadow: none;
+      color: var(--v2-text-on-dark);
       font-weight: 500;
       font-size: 26rpx;
-      border-radius: 14rpx;
-      background: var(--v2-brand-forest);
-      color: var(--v2-text-on-dark);
     }
 
     .disabled-btn {
       width: 420rpx;
       min-height: 88rpx;
-      border-radius: 14rpx;
-      background: var(--v2-text-faint);
-      color: var(--v2-text-on-dark);
+      border-radius: 999rpx;
+      background: #e8e8ed;
+      box-shadow: none;
+      color: #86868b;
     }
   }
 
