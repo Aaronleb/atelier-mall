@@ -52,7 +52,7 @@
                   : item.sku.properties[0].valueName
               "
               :title="item.spu.name"
-              :titleWidth="400"
+              :titleWidth="300"
               priceColor="var(--v2-accent-wine)"
             >
               <template v-if="!state.editMode" v-slot:tool>

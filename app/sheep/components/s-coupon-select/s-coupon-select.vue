@@ -35,6 +35,9 @@
             </template>
           </s-coupon-list>
         </view>
+        <view v-if="!state.couponInfo.filter((coupon) => coupon.match).length" class="coupon-empty">
+          暂无可用优惠券
+        </view>
         <!--不可使用的优惠券区域-->
         <view class="subtitle ss-m-t-40 ss-m-l-20">不可使用优惠券</view>
         <view v-for="item in state.couponInfo.filter((coupon) => !coupon.match)" :key="item.id">
@@ -46,6 +49,12 @@
               </view>
             </template>
           </s-coupon-list>
+        </view>
+        <view
+          v-if="!state.couponInfo.filter((coupon) => !coupon.match).length"
+          class="coupon-empty"
+        >
+          暂无不可用优惠券
         </view>
       </scroll-view>
     </view>
@@ -116,6 +125,13 @@
 
   .model-content {
     height: 54vh;
+  }
+
+  .coupon-empty {
+    padding: 48rpx 0;
+    text-align: center;
+    font-size: 26rpx;
+    color: #999999;
   }
 
   .modal-footer {
