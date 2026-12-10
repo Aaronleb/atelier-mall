@@ -163,7 +163,7 @@
   }
 
   .guard-link {
-    color: #6b2d3c;
+    color: var(--v2-brand-olive-dark, #545a50);
   }
 
   .guard-error {

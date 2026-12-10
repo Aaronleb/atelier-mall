@@ -640,12 +640,12 @@
 
   .file-title {
     font-size: 14px;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .file-count {
     font-size: 14px;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .is-add {

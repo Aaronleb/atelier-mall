@@ -1,5 +1,5 @@
 <template>
-  <view class="detail-content-card bg-white ss-m-x-20 ss-p-t-20">
+  <view class="detail-content-card">
     <view class="card-header ss-flex ss-col-center ss-m-b-30 ss-m-l-20">
       <view class="line"></view>
       <view class="title ss-m-l-20 ss-m-r-20">详情</view>
@@ -21,22 +21,32 @@
 
 <style lang="scss" scoped>
   .detail-content-card {
+    margin: 20rpx 28rpx 32rpx;
+    padding: 30rpx 28rpx;
+    border: 1rpx solid var(--v2-border-subtle);
+    border-radius: 8rpx 24rpx 24rpx 24rpx;
+    background: var(--v2-bg-card);
+
     .card-header {
       .line {
-        width: 6rpx;
-        height: 30rpx;
-        background: linear-gradient(180deg, var(--ui-BG-Main) 0%, var(--ui-BG-Main-gradient) 100%);
-        border-radius: 3rpx;
+        width: 28rpx;
+        height: 1px;
+        background: var(--v2-border-strong, #d3cabd);
+        border-radius: 0;
       }
 
       .title {
-        font-size: 30rpx;
-        font-weight: bold;
+        font-family: var(--v2-font-serif, serif);
+        font-size: 32rpx;
+        font-weight: 500;
+        letter-spacing: 2rpx;
+        line-height: 1.3;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .des {
         font-size: 24rpx;
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .more-btn {

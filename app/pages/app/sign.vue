@@ -205,7 +205,7 @@
         font-size: 30rpx;
         font-family: OPPOSANS;
         font-weight: 500;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
         line-height: normal;
       }
     }
@@ -274,7 +274,7 @@
     font-size: 24rpx;
     font-family: OPPOSANS;
     font-weight: 500;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
     line-height: normal;
   }
 
@@ -346,14 +346,14 @@
 
       .title {
         font-size: 34rpx;
-        font-weight: bold;
+        font-weight: 600;
         color: var(--ui-BG-Main-TC);
       }
 
       .subtitle {
         font-size: 26rpx;
         font-weight: 500;
-        color: #999999;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .cancel-btn {
@@ -386,14 +386,14 @@
   .activity-title {
     font-size: 32rpx;
     font-weight: 500;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
     line-height: normal;
   }
 
   .activity-des {
     font-size: 26rpx;
     font-weight: 500;
-    color: #666666;
+    color: var(--v2-text-secondary, #605a54);
     line-height: 40rpx;
   }
 

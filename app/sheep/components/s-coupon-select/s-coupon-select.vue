@@ -104,14 +104,14 @@
   .title {
     font-size: 36rpx;
     height: 80rpx;
-    font-weight: bold;
-    color: #333333;
+    font-weight: 600;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .subtitle {
     font-size: 26rpx;
     font-weight: 500;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .model-content {

@@ -22,10 +22,14 @@
     if (!props.sku?.id) {
       return '请选择商品规格';
     }
-    let str = '';
-    props.sku.properties.forEach(property => {
-      str += property.propertyName + ':' + property.valueName + ' ';
-    });
-    return str;
+    const properties = props.sku.properties.filter(
+      (property) => !(property.propertyName === '默认' && property.valueName === '默认'),
+    );
+    if (!properties.length) {
+      return '默认规格';
+    }
+    return properties
+      .map((property) => `${property.propertyName}:${property.valueName}`)
+      .join(' ');
   });
 </script>

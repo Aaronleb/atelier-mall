@@ -83,7 +83,7 @@
   .state-text {
     padding: 120rpx 0;
     text-align: center;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
     font-size: 26rpx;
   }
 
@@ -121,7 +121,7 @@
 
       .coupon-price {
         font-size: 56rpx;
-        font-weight: 700;
+        font-weight: 600;
         color: #c9a227;
 
         .unit {
@@ -156,6 +156,6 @@
     margin-top: 20rpx;
     text-align: center;
     font-size: 22rpx;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>

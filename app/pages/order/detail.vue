@@ -663,12 +663,12 @@
 
       .title {
         font-size: 28rpx;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .detail {
         font-size: 28rpx;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
         flex: 1;
       }
     }
@@ -697,12 +697,12 @@
 
       .title {
         font-size: 28rpx;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .detail {
         font-size: 28rpx;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
         font-family: OPPOSANS;
       }
     }
@@ -714,7 +714,7 @@
       .title {
         font-size: 26rpx;
         font-weight: 500;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
         line-height: normal;
       }
 
@@ -743,7 +743,7 @@
       margin-right: 20rpx;
       font-size: 26rpx;
       font-weight: 400;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .pay-btn {

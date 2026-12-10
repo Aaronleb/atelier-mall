@@ -138,7 +138,7 @@
 
 <style scoped lang="scss">
   .allAddress .font-color {
-    color: #e93323 !important;
+    color: var(--v2-accent-wine, #92574f) !important;
   }
   .line2 {
     width: 504rpx;
@@ -167,13 +167,13 @@
   .address .addressCon {
     width: 596rpx;
     font-size: 26rpx;
-    color: #666;
+    color: var(--v2-text-secondary, #605a54);
   }
 
   .address .addressCon .name {
     font-size: 30rpx;
     color: #282828;
-    font-weight: bold;
+    font-weight: 600;
     margin-bottom: 10rpx;
   }
 
@@ -186,7 +186,7 @@
   }
 
   .address .addressCon .setaddress {
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
     font-size: 28rpx;
   }
 
@@ -197,11 +197,7 @@
 
   .allAddress {
     width: 100%;
-    background: linear-gradient(to bottom, #e93323 0%, #f5f5f5 100%);
-    // background-image: linear-gradient(to bottom, #e93323 0%, #f5f5f5 100%);
-    // background-image: -webkit-linear-gradient(to bottom, #e93323 0%, #f5f5f5 100%);
-    // background-image: -moz-linear-gradient(to bottom, #e93323 0%, #f5f5f5 100%);
-    //padding: 100rpx 30rpx 0 30rpx;
+    background: linear-gradient(to bottom, #70776b 0%, #f9f7f5 100%);
     padding-top: 100rpx;
     padding-bottom: 10rpx;
   }
@@ -257,7 +253,7 @@
     width: 401rpx;
     border-width: 0 0 60rpx 60rpx;
     border-style: none solid solid;
-    border-color: transparent transparent #f7c1bd;
+    border-color: transparent transparent #eef0ec;
     border-radius: 36rpx 14rpx 0 0;
     text-align: center;
     line-height: 60rpx;

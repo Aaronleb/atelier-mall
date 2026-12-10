@@ -122,7 +122,7 @@
 
       .modal-title {
         font-size: 32rpx;
-        font-weight: bold;
+        font-weight: 600;
       }
 
       .close-icon {
@@ -142,7 +142,7 @@
         border-bottom: 2rpx solid rgba(#dfdfdf, 0.5);
         font-size: 28rpx;
         font-weight: 500;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
 
         .container-icon {
           width: 36rpx;

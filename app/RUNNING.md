@@ -29,16 +29,16 @@ pnpm build:mp-weixin # 产物 dist/build/mp-weixin，用微信开发者工具导
 
 接口地址在 `.env`：`SHOPRO_DEV_BASE_URL=http://127.0.0.1:48080`。
 
-## 二、后端 yudao-server（ruoyi-vue-pro，master-jdk17）
+## 二、后端 yudao-server（atelier-mall，master-jdk17）
 
 ```bash
 # 1. 建库并导入基础 SQL（48 张表：system/infra/demo）
-mysql -uroot -e "CREATE DATABASE IF NOT EXISTS \`ruoyi-vue-pro\` DEFAULT CHARACTER SET utf8mb4;"
-mysql -uroot "ruoyi-vue-pro" < sql/mysql/ruoyi-vue-pro.sql
+mysql -uroot -e "CREATE DATABASE IF NOT EXISTS \`atelier-mall\` DEFAULT CHARACTER SET utf8mb4;"
+mysql -uroot "atelier-mall" < sql/mysql/atelier-mall.sql
 
 # 2. 创建应用账号
 mysql -uroot -e "CREATE USER IF NOT EXISTS 'yudao'@'localhost' IDENTIFIED BY 'yudao123';
-GRANT ALL PRIVILEGES ON \`ruoyi-vue-pro\`.* TO 'yudao'@'localhost'; FLUSH PRIVILEGES;"
+GRANT ALL PRIVILEGES ON \`atelier-mall\`.* TO 'yudao'@'localhost'; FLUSH PRIVILEGES;"
 
 # 3. 构建（本地仓库放在工程内，避免写 ~/.m2）
 mvn -B -DskipTests -Dmaven.repo.local=$PWD/.m2repo -pl yudao-server -am package   # 约 5 分钟
@@ -56,10 +56,10 @@ java -jar yudao-server/target/yudao-server.jar --spring.profiles.active=local \
 
 ## 三、当前阻塞点：商城 SQL 是付费附件
 
-官方文档 <https://doc.iocoder.cn/mall/build/> 的「2.2 第二步，导入 SQL」指向
+官方文档 </mall/build/> 的「2.2 第二步，导入 SQL」指向
 `https://t.zsxq.com/15mDotnaB`，附件为 `mall-2025-05-12.sql.zip`，并注明：
 
-> 该 SQL 仅芋道星球成员可使用和商用，否则视为侵权（索赔 100 万，永久追溯）【下载即视为同意】
+> 该 SQL 仅杯间酒里星球成员可使用和商用，否则视为侵权（索赔 100 万，永久追溯）【下载即视为同意】
 
 也就是说：**商城模块的后端代码是 MIT，但建表 + 演示数据的 SQL 不在开源仓库里**（仓库全量 SQL 只有 48 张 system/infra 表，已确认 mall 表不在其中）。
 没有它，就无法在本地把「商品/订单/营销」跑出数据，首页会停在「未找到模板」。

@@ -204,7 +204,7 @@
       }
 
       .agreement-text {
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
       }
     }
   }
@@ -219,14 +219,14 @@
   .list-border {
     font-size: 28rpx;
     font-weight: 400;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
     border-bottom: 2rpx solid #eeeeee;
   }
 
   :deep(.uni-list-item__content-title) {
     font-size: 28rpx;
     font-weight: 500;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   :deep(.uni-list-item__extra-text) {

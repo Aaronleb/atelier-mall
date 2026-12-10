@@ -223,14 +223,14 @@
 
   .order-details .writeOff .rules .item .rulesTitle .iconfont {
     font-size: 30rpx;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
     margin-right: 8rpx;
     margin-top: 5rpx;
   }
 
   .order-details .writeOff .rules .item .info {
     font-size: 28rpx;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
     margin-top: 7rpx;
   }
 

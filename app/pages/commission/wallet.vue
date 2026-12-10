@@ -489,7 +489,7 @@
     .total-box {
       font-size: 24rpx;
       font-weight: 500;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .date-btn {
@@ -503,7 +503,7 @@
 
       .ss-seldate-icon {
         font-size: 50rpx;
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
       }
     }
   }
@@ -566,7 +566,7 @@
 
     .money {
       font-size: 28rpx;
-      font-weight: bold;
+      font-weight: 600;
       font-family: OPPOSANS;
 
       .add {
@@ -592,8 +592,8 @@
 
   .model-title {
     font-size: 36rpx;
-    font-weight: bold;
-    color: #333333;
+    font-weight: 600;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .model-subtitle {
@@ -616,7 +616,7 @@
 
     .unit {
       font-size: 48rpx;
-      color: #333;
+      color: var(--v2-text-primary, #2e2a27);
       font-weight: 500;
       line-height: normal;
     }

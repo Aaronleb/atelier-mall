@@ -13,7 +13,9 @@
 
       <view class="adult-banner">
         <text class="adult-tag">合规提示</text>
-        <text class="adult-text">酒类商品仅向年满 18 周岁的成年人销售与礼赠，未成年人禁止购买或领取。</text>
+        <text class="adult-text"
+          >酒类商品仅向年满 18 周岁的成年人销售与礼赠，未成年人禁止购买或领取。</text
+        >
       </view>
 
       <view class="section">
@@ -37,7 +39,9 @@
           <text class="rule-item">· 仅支付成功的礼赠订单可分享领取，单笔链接唯一绑定。</text>
           <text class="rule-item">· 收礼人看不到您的其他订单、余额、积分与无关账户信息。</text>
           <text class="rule-item">· 超过领取有效期仍未领取的礼物，系统自动取消并原路退款。</text>
-          <text class="rule-item">· 领取与超时并发严格互斥，保障库存与资金唯一终态。</text>
+          <text class="rule-item"
+            >· 每一笔礼物都有独立进度，送礼人与收礼人只会看到与自己相关的信息。</text
+          >
         </view>
       </view>
     </view>

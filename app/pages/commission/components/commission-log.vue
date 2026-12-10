@@ -1,12 +1,9 @@
-<!-- 分销首页：明细列表  -->
+<!-- 分销首页：明细列表 -->
 <template>
   <view class="distribution-log-wrap">
-    <view class="header-box">
-      <image class="header-bg" :src="sheep.$url.static('/static/img/shop/commission/title2.png')" />
-      <view class="ss-flex header-title">
-        <view class="title">实时动态</view>
-        <text class="cicon-forward" />
-      </view>
+    <view class="section-heading">
+      <text class="title">最近动态</text>
+      <text class="subtitle">佣金与结算记录</text>
     </view>
     <scroll-view
       scroll-y="true"
@@ -15,34 +12,22 @@
       scroll-with-animation="true"
     >
       <view v-if="state.pagination.list">
-        <view
-          class="log-item-box ss-flex ss-row-between"
-          v-for="item in state.pagination.list"
-          :key="item.id"
-        >
-          <view class="log-item-wrap">
-            <view class="log-item ss-flex ss-ellipsis-1 ss-col-center">
-              <view class="ss-flex ss-col-center">
-                <image
-                  class="log-img"
-                  :src="sheep.$url.static('/static/img/shop/avatar/notice.png')"
-                  mode="aspectFill"
-                />
-              </view>
-              <view class="log-text ss-ellipsis-1">
-                {{ item.title }} {{ fen2yuan(item.price) }} 元
-              </view>
+        <view class="log-item-box" v-for="item in state.pagination.list" :key="item.id">
+          <view class="log-marker" aria-hidden="true" />
+          <view class="log-content">
+            <view class="log-text">{{ item.title }}</view>
+            <view class="log-meta">
+              <text class="log-amount">{{ fen2yuan(item.price) }} 元</text>
+              <text class="log-time">{{ dayjs(item.createTime).fromNow() }}</text>
             </view>
           </view>
-          <text class="log-time">{{ dayjs(item.createTime).fromNow() }}</text>
         </view>
       </view>
 
-      <!-- 加载更多 -->
       <uni-load-more
         v-if="state.pagination.total > 0"
         :status="state.loadStatus"
-        color="#333333"
+        color="#706963"
         @tap="loadmore"
       />
     </scroll-view>
@@ -83,7 +68,6 @@
 
   getLog();
 
-  // 加载更多
   function loadmore() {
     if (state.loadStatus === 'noMore') {
       return;
@@ -95,87 +79,84 @@
 
 <style lang="scss" scoped>
   .distribution-log-wrap {
-    width: 690rpx;
-    margin: 0 auto;
-    margin-bottom: 20rpx;
-    border-radius: 12rpx;
+    width: 694rpx;
+    margin: 28rpx auto;
+    border-radius: 20rpx;
     z-index: 3;
     position: relative;
+  }
 
-    .header-box {
-      width: 690rpx;
-      height: 76rpx;
-      position: relative;
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+  }
 
-      .header-bg {
-        width: 690rpx;
-        height: 76rpx;
-      }
+  .title {
+    font-family: 'Songti SC', 'STSong', serif;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #332f2c;
+  }
 
-      .header-title {
-        position: absolute;
-        left: 20rpx;
-        top: 24rpx;
-      }
+  .subtitle {
+    font-size: 22rpx;
+    color: #706963;
+  }
 
-      .title {
-        font-size: 28rpx;
-        font-weight: 500;
-        color: #ffffff;
-        line-height: 30rpx;
-      }
+  .log-scroll {
+    height: 600rpx;
+    background: #ffffff;
+    border: 1rpx solid #e7e1d8;
+    padding: 8rpx 24rpx 0;
+    box-sizing: border-box;
+    border-radius: 20rpx;
+  }
 
-      .cicon-forward {
-        font-size: 30rpx;
-        font-weight: 400;
-        color: #ffffff;
-        line-height: 30rpx;
-      }
-    }
+  .log-item-box {
+    display: flex;
+    align-items: flex-start;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid #f1ede8;
+  }
 
-    .log-scroll {
-      height: 600rpx;
-      background: #fdfae9;
-      padding: 10rpx 20rpx 0;
-      box-sizing: border-box;
-      border-radius: 0 0 12rpx 12rpx;
+  .log-marker {
+    flex: none;
+    width: 12rpx;
+    height: 12rpx;
+    margin: 14rpx 20rpx 0 0;
+    border-radius: 50%;
+    background: #70776b;
+  }
 
-      .log-item-box {
-        margin-bottom: 20rpx;
+  .log-content {
+    flex: 1;
+    min-width: 0;
+  }
 
-        .log-time {
-          // margin-left: 30rpx;
-          text-align: right;
-          font-size: 24rpx;
-          font-family: OPPOSANS;
-          font-weight: 400;
-          color: #c4c4c4;
-        }
-      }
+  .log-text {
+    color: #4d4844;
+    font-size: 25rpx;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
 
-      .loadmore-wrap {
-        // line-height: 80rpx;
-      }
+  .log-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 20rpx;
+    margin-top: 12rpx;
+    font-size: 22rpx;
+  }
 
-      .log-item {
-        // background: rgba(#ffffff, 0.2);
-        border-radius: 24rpx;
-        padding: 6rpx 20rpx 6rpx 12rpx;
+  .log-amount {
+    color: #92574f;
+    font-variant-numeric: tabular-nums;
+  }
 
-        .log-img {
-          width: 40rpx;
-          height: 40rpx;
-          border-radius: 50%;
-          margin-right: 10rpx;
-        }
-
-        .log-text {
-          max-width: 480rpx;
-          font-size: 24rpx;
-          font-weight: 500;
-          color: #333333;
-        }
-      }
-    }
+  .log-time {
+    flex: none;
+    color: #706963;
   }
 </style>

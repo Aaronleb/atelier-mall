@@ -1,6 +1,6 @@
 <!-- 订单列表 -->
 <template>
-  <s-layout title="我的订单">
+  <s-layout title="我的订单" :bgStyle="{ color: '#f9f7f5' }">
     <su-sticky bgColor="#fff">
       <su-tabs
         :list="tabMaps"
@@ -35,7 +35,7 @@
         <view class="pay-box ss-m-t-30 ss-flex ss-row-right ss-p-r-20">
           <view class="ss-flex ss-col-center">
             <view class="discounts-title pay-color"
-              >共 {{ order.productCount }} 件商品,总金额:</view
+              >共 {{ order.productCount }} 件商品，合计：</view
             >
             <view class="discounts-money pay-color"> ￥{{ fen2yuan(order.payPrice) }} </view>
           </view>
@@ -96,7 +96,7 @@
             </button>
             <button
               v-if="order.buttons.includes('pay')"
-              class="tool-btn ss-reset-button ui-BG-Main-Gradient"
+              class="tool-btn pay-btn ss-reset-button"
               @tap.stop="onPay(order.payOrderId)"
             >
               继续支付
@@ -367,6 +367,8 @@
 </script>
 
 <style lang="scss" scoped>
+  @import '@/sheep/scss/theme/_v2-tokens.scss';
+
   .score-img {
     width: 36rpx;
     height: 36rpx;
@@ -389,7 +391,7 @@
   .delete-btn {
     width: 160rpx;
     height: 56rpx;
-    color: #ff3000;
+    color: var(--v2-status-danger);
     background: #fee;
     border-radius: 28rpx;
     font-size: 26rpx;
@@ -399,6 +401,32 @@
     &:last-of-type {
       margin-right: 0;
     }
+  }
+
+  .tool-btn,
+  .delete-btn {
+    min-width: 144rpx;
+    min-height: 80rpx;
+    padding: 0 24rpx;
+    font-size: 26rpx;
+    border-radius: var(--v2-radius-pill);
+    margin: 8rpx 0 8rpx 16rpx;
+    line-height: normal;
+  }
+
+  .tool-btn {
+    background: var(--v2-bg-subtle);
+    color: var(--v2-text-body);
+  }
+
+  .tool-btn.pay-btn {
+    background: var(--v2-brand-olive);
+    color: var(--v2-text-inverse);
+  }
+
+  .delete-btn {
+    color: var(--v2-status-danger);
+    background: #f8ecec;
   }
 
   .apply-btn {
@@ -421,15 +449,28 @@
   }
 
   .order-list-card-box {
+    border: 1rpx solid var(--v2-border-subtle);
+    border-radius: var(--v2-radius-md);
+    overflow: hidden;
+
     .order-card-header {
-      height: 80rpx;
+      min-height: 88rpx;
 
       .order-no {
-        font-size: 26rpx;
+        flex: 1;
+        min-width: 0;
+        padding-right: 16rpx;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 24rpx;
         font-weight: 500;
+        color: var(--v2-text-secondary);
       }
 
       .order-state {
+        flex: none;
+        font-weight: 500;
       }
     }
 
@@ -437,23 +478,26 @@
       .discounts-title {
         font-size: 24rpx;
         line-height: normal;
-        color: #999999;
+        color: var(--v2-text-muted);
       }
 
       .discounts-money {
         font-size: 24rpx;
         line-height: normal;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
         font-family: OPPOSANS;
       }
 
       .pay-color {
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
       }
     }
 
     .order-card-footer {
-      height: 100rpx;
+      min-height: 104rpx;
+      flex-wrap: wrap;
+      padding-top: 8rpx;
+      padding-bottom: 8rpx;
 
       .more-item-box {
         padding: 20rpx;
@@ -468,13 +512,13 @@
       }
 
       .more-btn {
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
         font-size: 24rpx;
       }
 
       .content {
         width: 154rpx;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
         font-size: 26rpx;
         font-weight: 500;
       }
@@ -486,18 +530,18 @@
   }
 
   .warning-color {
-    color: #faad14;
+    color: #8a642f;
   }
 
   .danger-color {
-    color: #ff3000;
+    color: var(--v2-status-danger);
   }
 
   .success-color {
-    color: #52c41a;
+    color: var(--v2-status-success);
   }
 
   .info-color {
-    color: #999999;
+    color: var(--v2-text-muted);
   }
 </style>

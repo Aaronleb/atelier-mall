@@ -87,7 +87,7 @@
 			.menu-title {
 				font-size: 24rpx;
 				line-height: 24rpx;
-				color: #333333;
+				color: var(--v2-text-primary, #2e2a27);
 			}
 
 			.item-icon {

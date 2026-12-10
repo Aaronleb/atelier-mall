@@ -19,14 +19,27 @@
         <view class="detail-swiper-selector">
           <!-- 商品轮播图  -->
           <su-swiper
+            v-if="!state.imageError"
             class="ss-m-b-14"
             isPreview
             :list="formatGoodsSwiper(state.goodsInfo.sliderPicUrls)"
             otStyle="tag"
-            imageMode="widthFix"
+            imageMode="aspectFit"
             dotCur="bg-mask-40"
-            :seizeHeight="750"
+            :height="660"
+            @image-error="state.imageError = true"
           />
+          <view v-else class="goods-image-fallback">
+            <view class="fallback-bottle" aria-hidden="true">
+              <view class="fallback-bottle-neck" />
+              <view class="fallback-bottle-body" />
+            </view>
+            <view class="fallback-title v2-heading">图片暂未加载</view>
+            <view class="fallback-description">您仍可查看酒款信息并选择规格</view>
+            <button class="v2-btn-secondary fallback-retry" @tap="state.imageError = false">
+              重新加载图片
+            </button>
+          </view>
           <!-- 限时折扣/会员价的优惠信息 -->
           <view
             class="discount"
@@ -75,7 +88,7 @@
             </view>
           </view>
           <!-- 价格+标题 -->
-          <view class="title-card detail-card ss-p-y-30 ss-p-x-20">
+          <view class="title-card detail-card">
             <!-- 没有限时折扣/会员价的优惠信息时，展示的价格信息 -->
             <view
               class="ss-flex ss-row-between ss-col-center ss-m-b-26"
@@ -96,7 +109,13 @@
                 {{ formatSales('exact', state.goodsInfo.salesCount) }}
               </view>
             </view>
-            <view class="discounts-box ss-flex ss-row-between ss-m-b-28">
+            <view
+              v-if="
+                state.couponInfo.length ||
+                getRewardActivityRuleItemDescriptions(state.rewardActivity).length
+              "
+              class="discounts-box ss-flex ss-row-between ss-m-b-28"
+            >
               <!-- 查看优惠劵的描述 -->
               <view
                 class="tag ss-m-r-10"
@@ -152,19 +171,16 @@
           <!-- V2 酒类属性真实条件渲染：仅当后端返回真实属性时展示，无数据绝不展示占位或虚构评分/年份 -->
           <view
             v-if="state.goodsInfo.wineAttributes && state.goodsInfo.wineAttributes.length > 0"
-            class="detail-card ss-p-x-24 ss-p-y-24 ss-m-b-16"
+            class="detail-card wine-info-card"
           >
-            <view class="ss-font-28 ss-m-b-16" style="font-weight: 600; color: #2b2623">
-              酒款信息
-            </view>
+            <view class="wine-info-title v2-heading">酒款信息</view>
             <view
               v-for="attr in state.goodsInfo.wineAttributes"
               :key="attr.label"
-              class="ss-flex ss-row-between ss-p-y-10"
-              style="border-bottom: 1rpx solid #f3f0eb; font-size: 26rpx"
+              class="wine-info-row"
             >
-              <text style="color: #8c857e">{{ attr.label }}</text>
-              <text style="color: #2b2623">{{ attr.value }}</text>
+              <text class="wine-info-label">{{ attr.label }}</text>
+              <text class="wine-info-value">{{ attr.value }}</text>
             </view>
           </view>
 
@@ -267,6 +283,7 @@
   let state = reactive({
     goodsId: 0,
     skeletonLoading: true, // SPU 加载中
+    imageError: false,
     goodsInfo: {}, // SPU 信息
     showSelectSku: false, // 是否展示 SKU 选择弹窗
     selectedSku: {}, // 选中的 SKU
@@ -458,6 +475,7 @@
       }
       // 加载到商品
       state.skeletonLoading = false;
+      state.imageError = false;
       state.goodsInfo = res.data;
       // 获取结算信息
       getSettlementByIds(state.goodsId);
@@ -486,35 +504,142 @@
 </script>
 
 <style lang="scss" scoped>
+  @import '@/sheep/scss/theme/_v2-tokens.scss';
+
+  .goods-image-fallback {
+    min-height: 640rpx;
+    padding: 80rpx 48rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--v2-bg-subtle);
+    color: var(--v2-text-body);
+  }
+
+  .fallback-bottle {
+    position: relative;
+    width: 96rpx;
+    height: 192rpx;
+    margin-bottom: 36rpx;
+  }
+
+  /* 瓶帽 */
+  .fallback-bottle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 30rpx;
+    width: 36rpx;
+    height: 16rpx;
+    border-radius: 4rpx 4rpx 2rpx 2rpx;
+    background: var(--v2-brand-olive-dark);
+  }
+
+  .fallback-bottle-neck {
+    position: absolute;
+    top: 14rpx;
+    left: 34rpx;
+    width: 28rpx;
+    height: 50rpx;
+    background: var(--v2-brand-olive-light);
+  }
+
+  .fallback-bottle-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 96rpx;
+    height: 138rpx;
+    border-radius: 22rpx 22rpx 14rpx 14rpx;
+    background: var(--v2-brand-olive-light);
+  }
+
+  /* 酒标 */
+  .fallback-bottle-body::after {
+    content: 'A';
+    position: absolute;
+    top: 46rpx;
+    left: 16rpx;
+    right: 16rpx;
+    height: 40rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2rpx;
+    background: var(--v2-bg-card);
+    color: var(--v2-brand-olive-dark);
+    font-family: var(--v2-font-serif);
+    font-size: 18rpx;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .fallback-title {
+    font-size: 34rpx;
+    margin-bottom: 12rpx;
+  }
+
+  .fallback-description {
+    font-size: 26rpx;
+    color: var(--v2-text-secondary);
+    margin-bottom: 32rpx;
+  }
+
+  .fallback-retry {
+    min-width: 260rpx;
+  }
+
+  .detail-swiper-selector {
+    :deep(.ui-swiper) {
+      background: var(--v2-bg-subtle);
+    }
+  }
+
   .detail-card {
-    background-color: #ffff;
-    margin: 14rpx 20rpx;
-    border-radius: 10rpx;
+    background-color: var(--v2-bg-card);
+    margin: 20rpx 28rpx;
+    border: 1rpx solid var(--v2-border-subtle);
+    border-radius: 8rpx 24rpx 24rpx 24rpx;
     overflow: hidden;
   }
 
   // 价格标题卡片
   .title-card {
+    padding: 34rpx 28rpx 30rpx;
+    border-top: 4rpx solid var(--v2-brand-brass);
+    box-shadow: var(--v2-shadow-card);
     .price-box {
+      align-items: baseline;
+
       .price-text {
-        font-size: 42rpx;
-        font-weight: 500;
-        color: #16312b;
-        line-height: 30rpx;
-        font-family: OPPOSANS;
+        display: flex;
+        align-items: baseline;
+        font-size: 54rpx;
+        font-weight: 600;
+        letter-spacing: 0;
+        color: var(--v2-accent-wine);
+        line-height: 1.05;
+        font-family: var(--v2-font-num);
+        font-variant-numeric: tabular-nums;
+        font-feature-settings: 'tnum' 1;
 
         &::before {
           content: '￥';
-          font-size: 30rpx;
+          font-size: 26rpx;
+          font-weight: 500;
+          margin-right: 2rpx;
+          transform: translateY(-4rpx);
         }
       }
 
       .origin-price-text {
-        font-size: 26rpx;
+        font-size: 24rpx;
         font-weight: 400;
         text-decoration: line-through;
-        color: $gray-c;
-        font-family: OPPOSANS;
+        color: var(--v2-text-faint);
+        font-family: var(--v2-font-num);
 
         &::before {
           content: '￥';
@@ -523,9 +648,14 @@
     }
 
     .sales-text {
-      font-size: 26rpx;
-      font-weight: 500;
-      color: $gray-c;
+      padding: 8rpx 14rpx;
+      border-radius: 8rpx;
+      background: var(--v2-bg-olive-tint);
+      font-size: 22rpx;
+      font-weight: 400;
+      letter-spacing: 0.5rpx;
+      color: var(--v2-text-secondary);
+      font-variant-numeric: tabular-nums;
     }
 
     .discounts-box {
@@ -566,48 +696,88 @@
     }
 
     .title-text {
-      font-size: 30rpx;
-      font-weight: bold;
-      line-height: 42rpx;
+      font-family: var(--v2-font-serif);
+      font-size: 38rpx;
+      font-weight: 500;
+      letter-spacing: 2rpx;
+      line-height: 1.4;
+      color: var(--v2-text-primary);
     }
 
     .subtitle-text {
-      font-size: 26rpx;
+      margin-top: 10rpx;
+      font-size: 25rpx;
       font-weight: 400;
-      color: $dark-9;
-      line-height: 42rpx;
+      color: var(--v2-text-muted);
+      line-height: 1.55;
     }
+  }
+
+  .wine-info-card {
+    padding: 30rpx 28rpx;
+  }
+
+  .wine-info-title {
+    margin-bottom: 18rpx;
+    font-size: 31rpx;
+    color: var(--v2-text-primary);
+  }
+
+  .wine-info-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32rpx;
+    padding: 18rpx 0;
+    font-size: 26rpx;
+    line-height: 1.5;
+  }
+
+  .wine-info-row:not(:last-child) {
+    border-bottom: 1rpx solid var(--v2-border-subtle);
+  }
+
+  .wine-info-label {
+    flex-shrink: 0;
+    color: var(--v2-text-muted);
+  }
+
+  .wine-info-value {
+    color: var(--v2-text-primary);
+    text-align: right;
   }
 
   // 购买
   .buy-box {
+    gap: 12rpx;
+    padding-left: 16rpx;
     .add-btn {
-      width: 214rpx;
-      height: 72rpx;
+      width: 204rpx;
+      min-height: 88rpx;
+      border: 1rpx solid var(--v2-brand-forest);
       font-weight: 500;
-      font-size: 28rpx;
-      border-radius: 40rpx 0 0 40rpx;
-      background-color: var(--ui-BG-Main-light);
-      color: var(--ui-BG-Main);
+      font-size: 26rpx;
+      border-radius: 14rpx;
+      background-color: transparent;
+      color: var(--v2-brand-forest);
     }
 
     .buy-btn {
-      width: 214rpx;
-      height: 72rpx;
+      width: 204rpx;
+      min-height: 88rpx;
       font-weight: 500;
-      font-size: 28rpx;
-
-      border-radius: 0 40rpx 40rpx 0;
-      background: linear-gradient(90deg, var(--ui-BG-Main), var(--ui-BG-Main-gradient));
-      color: $white;
+      font-size: 26rpx;
+      border-radius: 14rpx;
+      background: var(--v2-brand-forest);
+      color: var(--v2-text-on-dark);
     }
 
     .disabled-btn {
-      width: 428rpx;
-      height: 72rpx;
-      border-radius: 40rpx;
-      background: #999999;
-      color: $white;
+      width: 420rpx;
+      min-height: 88rpx;
+      border-radius: 14rpx;
+      background: var(--v2-text-faint);
+      color: var(--v2-text-on-dark);
     }
   }
 
@@ -620,14 +790,14 @@
 
     .title {
       font-size: 36rpx;
-      font-weight: bold;
-      color: #333333;
+      font-weight: 600;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .subtitle {
       font-size: 26rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
   }
 
@@ -679,14 +849,14 @@
     font-size: 30rpx;
     text-align: end;
     color: white;
-    font-weight: bolder;
+    font-weight: 600;
     font-style: oblique 20deg;
     letter-spacing: 0.1rem;
   }
 
   .disContT1P {
     color: white;
-    font-weight: bold;
+    font-weight: 600;
     font-size: 28rpx;
   }
 
@@ -696,7 +866,7 @@
     height: 30rpx;
     line-height: 28rpx;
     text-align: center;
-    font-weight: bold;
+    font-weight: 600;
     background-color: white;
     color: #16312b;
     font-size: 23rpx;

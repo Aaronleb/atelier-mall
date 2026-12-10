@@ -381,14 +381,14 @@
 
     .tip-text {
       font-size: 30rpx;
-      font-weight: bold;
-      color: #333333;
+      font-weight: 600;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .pay-total-num {
       font-size: 36rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       font-family: OPPOSANS;
     }
 
@@ -432,7 +432,7 @@
 
       .subscribe-start {
         color: var(--ui-BG-Main);
-        font-weight: 700;
+        font-weight: 600;
         font-size: 32rpx;
         line-height: 36rpx;
       }

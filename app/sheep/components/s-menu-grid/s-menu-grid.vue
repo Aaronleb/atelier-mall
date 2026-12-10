@@ -63,13 +63,19 @@
 
 <style lang="scss" scoped>
 	.menu-image {
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
+		width: 46rpx;
+		height: 46rpx;
 	}
 
 	.img-box {
-		margin-bottom: 4px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 88rpx;
+		height: 88rpx;
+		margin-bottom: 16rpx;
+		border-radius: 50%;
+		background: var(--v2-bg-olive-tint);
 	}
 
 	.grid-item-box {
@@ -99,8 +105,18 @@
 		}
 
 		.title-box {
+			.grid-text {
+				font-size: 26rpx;
+				line-height: 1.4;
+				font-weight: 500;
+				letter-spacing: 1rpx;
+				text-align: center;
+			}
+
 			.grid-tip {
-				font-size: 24rpx;
+				margin-top: 4rpx;
+				font-size: 20rpx;
+				line-height: 1.4;
 				white-space: nowrap;
 				text-align: center;
 			}

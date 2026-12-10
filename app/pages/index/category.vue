@@ -1,12 +1,12 @@
 <!-- 商品分类列表（V2 视觉与通用状态反馈 · FR-001~FR-003） -->
 <template>
-  <s-layout :bgStyle="{ color: '#f9f7f5' }" tabbar="/pages/index/category" title="分类">
+  <s-layout :bgStyle="{ color: '#f7f3ec' }" tabbar="/pages/index/category" title="分类">
     <view class="s-category v2-page">
       <!-- 分类加载中 -->
       <s-state-view
         v-if="state.categoryStatus === 'loading'"
         status="loading"
-        title="正在加载商品分类..."
+        title="正在加载商品分类…"
         full-height
       />
 
@@ -37,6 +37,7 @@
         <!-- 商品分类（左） -->
         <view class="side-menu-wrap" :style="[{ top: Number(statusBarHeight + 88) + 'rpx' }]">
           <scroll-view scroll-y :style="[{ height: pageHeight + 'px' }]">
+            <view class="side-menu-caption">按风味挑选</view>
             <view
               class="menu-item ss-flex"
               v-for="(item, index) in state.categoryList"
@@ -52,23 +53,45 @@
         </view>
         <!-- 商品分类（右） -->
         <view class="goods-list-box" v-if="state.categoryList?.length">
-          <scroll-view scroll-y :style="[{ height: pageHeight + 'px' }]" @scrolltolower="handleScrollToLower">
-            <image
-              v-if="state.categoryList[state.activeMenu]?.picUrl"
-              class="banner-img"
-              :src="sheep.$url.cdn(state.categoryList[state.activeMenu].picUrl)"
-              mode="widthFix"
-            />
+          <scroll-view
+            scroll-y
+            :style="[{ height: pageHeight + 'px' }]"
+            @scrolltolower="handleScrollToLower"
+          >
+            <view class="category-hero">
+              <text class="category-hero-kicker">杯间选酒指南</text>
+              <text class="category-hero-title v2-heading">
+                {{ state.categoryList[state.activeMenu]?.name }}
+              </text>
+              <text class="category-hero-desc">从风味与场景，找到适合的一杯</text>
+              <view
+                class="category-hero-action"
+                role="button"
+                @tap="
+                  sheep.$router.go('/pages/goods/list', {
+                    categoryId: state.categoryList[state.activeMenu]?.id,
+                  })
+                "
+              >
+                查看本类全部酒款
+              </view>
+            </view>
 
             <s-state-view
-              v-if="(state.style === 'first_one' || state.style === 'first_two') && state.goodsStatus === 'error'"
+              v-if="
+                (state.style === 'first_one' || state.style === 'first_two') &&
+                state.goodsStatus === 'error'
+              "
               status="error"
               title="商品加载失败"
               action-text="重试"
               @retry="getGoodsList"
             />
             <s-state-view
-              v-else-if="(state.style === 'first_one' || state.style === 'first_two') && state.goodsStatus === 'empty'"
+              v-else-if="
+                (state.style === 'first_one' || state.style === 'first_two') &&
+                state.goodsStatus === 'empty'
+              "
               status="empty"
               title="该分类暂无在售商品"
               description="换个分类看看，或前往搜索查找心仪酒款"
@@ -115,6 +138,10 @@
   import { computed, reactive } from 'vue';
   import { concat } from '@/sheep/helper/lodash';
   import { handleTree } from '@/sheep/helper/utils';
+
+  uni.hideTabBar({
+    fail: () => {},
+  });
 
   const state = reactive({
     style: 'second_one', // first_one（一级 - 样式一）, first_two（二级 - 样式二）, second_one（二级）
@@ -254,95 +281,119 @@
 
     :deep() {
       .side-menu-wrap {
-        width: 200rpx;
+        width: 180rpx;
         box-sizing: border-box;
         height: 100%;
-        padding-left: 12rpx;
-        background-color: var(--v2-bg-subtle, #f1ede8);
+        padding-top: 8rpx;
+        background-color: var(--v2-bg-subtle);
+
+        .side-menu-caption {
+          padding: 22rpx 24rpx 18rpx;
+          font-size: 20rpx;
+          line-height: 1.4;
+          color: var(--v2-text-muted);
+          letter-spacing: 2rpx;
+        }
         position: fixed;
         left: 0;
 
         .menu-item {
           width: 100%;
-          height: 88rpx;
+          min-height: 104rpx;
           position: relative;
-          transition: all linear 0.2s;
+          transition: background-color 0.2s ease, color 0.2s ease;
 
           .menu-title {
-            line-height: 32rpx;
-            font-size: 28rpx;
+            line-height: 1.4;
+            font-size: 26rpx;
             font-weight: 400;
-            color: var(--v2-text-body, #4d4844);
-            margin-left: 28rpx;
+            letter-spacing: 1rpx;
+            color: var(--v2-text-secondary);
+            margin-left: 24rpx;
+            margin-right: 12rpx;
             position: relative;
-            z-index: 0;
-
-            &::before {
-              content: '';
-              width: 64rpx;
-              height: 10rpx;
-              background: linear-gradient(
-                90deg,
-                var(--v2-brand-olive, #70776b),
-                var(--v2-bg-olive-tint, #eef0ec)
-              ) !important;
-              position: absolute;
-              left: -64rpx;
-              bottom: 0;
-              z-index: -1;
-              transition: all linear 0.2s;
-            }
+            z-index: 1;
           }
 
           &.menu-item-active {
-            background-color: var(--v2-bg-page, #f9f7f5);
-            border-radius: 20rpx 0 0 20rpx;
+            background-color: var(--v2-bg-page);
 
             &::before {
               content: '';
               position: absolute;
-              right: 0;
-              bottom: -20rpx;
-              width: 20rpx;
-              height: 20rpx;
-              background: radial-gradient(circle at 0 100%, transparent 20rpx, var(--v2-bg-page, #f9f7f5) 0);
-            }
-
-            &::after {
-              content: '';
-              position: absolute;
-              top: -20rpx;
-              right: 0;
-              width: 20rpx;
-              height: 20rpx;
-              background: radial-gradient(circle at 0% 0%, transparent 20rpx, var(--v2-bg-page, #f9f7f5) 0);
+              left: 0;
+              top: 34rpx;
+              width: 6rpx;
+              height: 36rpx;
+              border-radius: 0 4rpx 4rpx 0;
+              background-color: var(--v2-brand-brass);
             }
 
             .menu-title {
               font-weight: 600;
-              color: var(--v2-text-primary, #332f2c);
-
-              &::before {
-                left: 0;
-              }
+              color: var(--v2-brand-forest);
             }
           }
         }
       }
 
       .goods-list-box {
-        background-color: var(--v2-bg-page, #f9f7f5);
-        width: calc(100vw - 200rpx);
-        max-width: calc(100vw - 200rpx);
+        background-color: var(--v2-bg-page);
+        width: calc(100vw - 180rpx);
+        max-width: calc(100vw - 180rpx);
         box-sizing: border-box;
-        padding: 10px;
-        margin-left: 200rpx;
+        padding: 20rpx 20rpx 0;
+        margin-left: 180rpx;
       }
 
-      .banner-img {
-        width: calc(100vw - 130px);
-        border-radius: 12rpx;
-        margin-bottom: 20rpx;
+      .category-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28rpx 26rpx 26rpx;
+        margin-bottom: 28rpx;
+        background: var(--v2-brand-forest);
+        border-radius: 6rpx 24rpx 24rpx 24rpx;
+        box-shadow: var(--v2-shadow-float);
+      }
+
+      .category-hero-kicker {
+        margin-bottom: 14rpx;
+        font-size: 20rpx;
+        line-height: 1.3;
+        letter-spacing: 2rpx;
+        color: var(--v2-brand-brass);
+      }
+
+      .category-hero-title {
+        font-family: var(--v2-font-serif);
+        font-size: 34rpx;
+        line-height: 1.3;
+        font-weight: var(--v2-fw-medium);
+        letter-spacing: 2rpx;
+        color: var(--v2-text-on-dark);
+      }
+
+      .category-hero-desc {
+        margin-top: 10rpx;
+        font-size: 22rpx;
+        line-height: 1.5;
+        letter-spacing: 1rpx;
+        color: var(--v2-text-on-dark-muted);
+      }
+
+      .category-hero-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 80rpx;
+        margin-top: 22rpx;
+        padding: 0 20rpx;
+        border: 1rpx solid rgba(247, 243, 236, 0.35);
+        border-radius: 10rpx;
+        color: var(--v2-text-on-dark);
+        font-size: 22rpx;
+        letter-spacing: 1rpx;
       }
     }
   }

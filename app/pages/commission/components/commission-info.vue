@@ -1,114 +1,90 @@
 <!-- 分销商信息  -->
 <template>
-	<!-- 用户资料 -->
-	<view class="user-card ss-flex ss-col-bottom">
-		<view class="card-top ss-flex ss-row-between">
-			<view class="ss-flex">
-				<view class="head-img-box">
-					<image class="head-img" :src="sheep.$url.cdn(userInfo.avatar)" mode="aspectFill"></image>
-				</view>
-				<view class="ss-flex-col">
-					<view class="user-name">{{ userInfo.nickname }}</view>
-				</view>
-			</view>
-		</view>
-	</view>
+  <view class="user-card ss-flex ss-col-bottom">
+    <view class="card-top ss-flex ss-row-between">
+      <view class="ss-flex">
+        <view class="head-img-box">
+          <image
+            v-if="userInfo.avatar"
+            class="head-img"
+            :src="sheep.$url.cdn(userInfo.avatar)"
+            mode="aspectFill"
+          />
+          <view v-else class="head-img head-img-fallback">
+            {{ userInfo.nickname?.slice(0, 1) || '团' }}
+          </view>
+        </view>
+        <view class="ss-flex-col">
+          <view class="user-name">{{ userInfo.nickname }}</view>
+          <view class="user-role">杯间酒里 · 认证团长</view>
+        </view>
+      </view>
+    </view>
+  </view>
 </template>
 
 <script setup>
-	import sheep from '@/sheep';
-	import { computed, reactive } from 'vue';
+  import sheep from '@/sheep';
+  import { computed } from 'vue';
 
-	const userInfo = computed(() => sheep.$store('user').userInfo);
-	const headerBg = sheep.$url.css('/static/img/shop/commission/background.png');
-
-	const state = reactive({
-		showMoney: false,
-	});
-
+  const userInfo = computed(() => sheep.$store('user').userInfo);
 </script>
 
 <style lang="scss" scoped>
-	// 用户资料卡片
-	.user-card {
-		width: 700rpx;
-		height: 192rpx;
-		margin: 0 auto;
-		margin-top: -88rpx;
-		padding-top: 88rpx;
-		background: v-bind(headerBg) no-repeat;
-		background-size: 100% 100%;
+  .user-card {
+    width: 700rpx;
+    min-height: 220rpx;
+    margin: -64rpx auto 24rpx;
+    padding: 104rpx 32rpx 32rpx;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #70776b, #545a50);
+    border: 1rpx solid #8d9488;
+    border-radius: 24rpx;
+  }
 
-		.head-img-box {
-			margin-right: 20rpx;
-			width: 100rpx;
-			height: 100rpx;
-			border-radius: 50%;
-			position: relative;
-			background: #fce0ad;
+  .head-img-box {
+    margin-right: 20rpx;
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    position: relative;
+    background: #f9f7f5;
+  }
 
-			.head-img {
-				width: 92rpx;
-				height: 92rpx;
-				border-radius: 50%;
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				transform: translate(-50%, -50%);
-			}
-		}
+  .head-img {
+    width: 92rpx;
+    height: 92rpx;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 
-		.card-top {
-			box-sizing: border-box;
-			padding-bottom: 34rpx;
+  .head-img-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef0ec;
+    color: #545a50;
+    font-size: 36rpx;
+    font-weight: 600;
+  }
 
-			.user-name {
-				font-size: 32rpx;
-				font-weight: bold;
-				color: #692e04;
-				line-height: 30rpx;
-				margin-bottom: 20rpx;
-			}
+  .card-top {
+    box-sizing: border-box;
+  }
 
-			.log-btn {
-				width: 84rpx;
-				height: 42rpx;
-				border: 2rpx solid rgba(#ffffff, 0.33);
-				border-radius: 21rpx;
-				font-size: 22rpx;
-				font-weight: 400;
-				color: #ffffff;
-				margin-bottom: 20rpx;
-			}
+  .user-name {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 40rpx;
+  }
 
-			.look-btn {
-				color: #fff;
-				width: 40rpx;
-				height: 40rpx;
-			}
-		}
-
-		.user-info-box {
-			.tag-box {
-				background: #ff6000;
-				border-radius: 18rpx;
-				line-height: 36rpx;
-
-				.tag-img {
-					width: 36rpx;
-					height: 36rpx;
-					border-radius: 50%;
-					margin-left: -2rpx;
-				}
-
-				.tag-title {
-					font-size: 24rpx;
-					padding: 0 10rpx;
-					font-weight: 500;
-					line-height: 36rpx;
-					color: #fff;
-				}
-			}
-		}
-	}
+  .user-role {
+    margin-top: 12rpx;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 22rpx;
+  }
 </style>

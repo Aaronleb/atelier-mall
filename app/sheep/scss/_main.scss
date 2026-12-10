@@ -1,8 +1,10 @@
 body {
   color: var(--text-a);
   background-color: var(--ui-BG-1) !important;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
-    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-family: var(--v2-font-sans);
+  font-size: var(--v2-fs-base);
+  line-height: var(--v2-lh-base);
+  letter-spacing: var(--v2-ls-normal);
 }
 
 /* ==================

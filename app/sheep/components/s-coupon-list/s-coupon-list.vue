@@ -106,15 +106,15 @@
   }
 
   .info-color {
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .subtitle-color {
-    color: #666;
+    color: var(--v2-text-secondary, #605a54);
   }
 
   .disabled-color {
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .content {
@@ -184,7 +184,7 @@
 
     .desc-title {
       font-size: 24rpx;
-      color: #999;
+      color: var(--v2-text-muted, #786f66);
       font-weight: 400;
     }
   }

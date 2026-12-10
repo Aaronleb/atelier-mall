@@ -9,13 +9,13 @@
 
 ## 🐶 新手必读
 
-* 演示地址：<https://doc.iocoder.cn/mall-preview/>
-* 启动文档：<https://doc.iocoder.cn/quick-start/>
-* 视频教程：<https://doc.iocoder.cn/video/>
+* 演示地址：</mall-preview/>
+* 启动文档：</quick-start/>
+* 视频教程：</video/>
 
 ## 🐯 商城简介
 
-**芋道商城**，基于 [芋道开发平台](https://github.com/YunaiV/ruoyi-vue-pro) 构建，以开发者为中心，打造中国第一流的 Java 开源商城系统，全部开源，个人与企业可 100% 免费使用。
+**杯间酒里商城**，基于 [杯间酒里开发平台](https://github.com/YunaiV/atelier-mall) 构建，以开发者为中心，打造中国第一流的 Java 开源商城系统，全部开源，个人与企业可 100% 免费使用。
 
 > 有任何问题，或者想要的功能，可以在 Issues 中提给艿艿。
 >
@@ -30,9 +30,9 @@
 
 支持 Spring Boot、Spring Cloud 两种架构：
 
-① Spring Boot 单体架构：<https://doc.iocoder.cn>
+① Spring Boot 单体架构：<>
 
-![架构图](/.image/common/ruoyi-vue-pro-architecture.png)
+![架构图](/.image/common/atelier-mall-architecture.png)
 
 ② Spring Cloud 微服务架构：<https://cloud.iocoder.cn>
 

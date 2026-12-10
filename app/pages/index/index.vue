@@ -80,7 +80,7 @@
   const layoutBgStyle = computed(() => {
     const pageStyle = template.value?.page || {};
     return {
-      color: '#f9f7f5',
+      color: '#f7f3ec',
       ...pageStyle,
     };
   });

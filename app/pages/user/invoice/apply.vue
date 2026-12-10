@@ -145,7 +145,7 @@
 
   .label {
     font-size: 26rpx;
-    color: #666;
+    color: var(--v2-text-secondary, #605a54);
   }
 
   .input {
@@ -169,7 +169,7 @@
     border-radius: 12rpx;
     background: #f7f7f7;
     font-size: 28rpx;
-    color: #666;
+    color: var(--v2-text-secondary, #605a54);
 
     &.active {
       background: #16312b;
@@ -183,7 +183,7 @@
     justify-content: space-between;
     padding-top: 24rpx;
     font-size: 28rpx;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
 
     .amount {
       color: #16312b;
@@ -205,6 +205,6 @@
     margin-top: 20rpx;
     text-align: center;
     font-size: 24rpx;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>

@@ -1,6 +1,11 @@
 <!-- 自定义底部导航项 -->
 <template>
-  <view class="u-tabbar-item" :style="[addStyle(customStyle)]" @click="clickHandler">
+  <view
+    class="u-tabbar-item"
+    :class="{ 'u-tabbar-item--active': isActive }"
+    :style="[addStyle(customStyle)]"
+    @click="clickHandler"
+  >
     <view v-if="isCenter" class="tabbar-center-item">
       <image class="center-image" :src="centerImage" mode="aspectFill"></image>
     </view>
@@ -212,6 +217,23 @@
     flex: 1;
     position: relative;
     z-index: 1;
+    min-height: 52px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      border-radius: 0 0 4rpx 4rpx;
+      background: var(--v2-brand-brass);
+      transform: translateX(-50%);
+    }
+
+    &--active::before {
+      width: 28px;
+    }
 
     &__icon {
       display: flex;
@@ -221,8 +243,11 @@
     }
 
     &__text {
-      margin-top: 2px;
-      font-size: 12px;
+      margin-top: 3px;
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: 0.5px;
       color: var(--textSize);
     }
   }

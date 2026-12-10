@@ -228,7 +228,7 @@
     margin-top: 12rpx;
     font-size: 24rpx;
     line-height: 1.6;
-    color: #666666;
+    color: var(--v2-text-secondary, #605a54);
   }
 
   .notice-list {

@@ -132,14 +132,14 @@
 
     &.cur {
       opacity: 1;
-      font-weight: bold;
+      font-weight: 600;
     }
 
     &.btn {
       .ui-tab-text {
         transform: scale(0.9);
         transition: color 0.3s;
-        font-weight: bold;
+        font-weight: 600;
       }
     }
 
@@ -147,7 +147,7 @@
       .ui-tab-text {
         transform: scale(0.9);
         transition: color 0.3s;
-        font-weight: bold;
+        font-weight: 600;
         height: calc(100% - 2.6em);
         line-height: calc(100% - 2.6em);
         margin-top: 1.2em;
@@ -159,7 +159,7 @@
   .item-subtitle {
     height: 2em;
     font-size: 22rpx;
-    color: $dark-9;
+    color: var(--v2-text-muted, #786f66);
     margin-bottom: 0.6em;
   }
 

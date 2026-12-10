@@ -1,24 +1,35 @@
-<!-- 装修组件：品牌头部（品牌名 + 搜索 + 会员入口） -->
+<!-- 装修组件：品牌头部（品牌字标 + 会员入口 + 搜索） -->
 <template>
   <view class="brand-header">
     <view class="brand-row">
-      <view class="brand-left">
-        <text class="brand-en">杯间酒里</text>
-        <text class="brand-cn">品牌直营 · 低度微醺精选</text>
+      <view class="brand-lockup">
+        <view class="brand-name-row">
+          <text class="brand-name">杯间酒里</text>
+          <text class="brand-latin">ATELIER</text>
+        </view>
+        <text class="brand-tagline">品牌直营，低度微醺精选</text>
       </view>
-      <view class="brand-right">
-        <view class="icon-btn" @tap="sheep.$router.go('/pages/index/search')">
-          <text class="icon-char">⌕</text>
-        </view>
-        <view class="icon-btn" @tap="sheep.$router.go('/pages/index/user')">
-          <text class="icon-char">☺</text>
-        </view>
+      <view
+        class="member-entry"
+        hover-class="member-entry--hover"
+        role="button"
+        aria-label="进入个人中心"
+        @tap="sheep.$router.go('/pages/index/user')"
+      >
+        <image class="member-icon" src="/static/icons/iconfont/user.svg" mode="aspectFit" aria-hidden="true" />
       </view>
     </view>
-    <view class="search-pill" @tap="sheep.$router.go('/pages/index/search')">
-      <text class="search-char">⌕</text>
-      <text class="search-text">{{ data.placeholder || '搜索品牌好物' }}</text>
-      <view class="search-btn">搜索</view>
+
+    <view
+      class="search-pill"
+      hover-class="search-pill--hover"
+      role="button"
+      aria-label="搜索商品"
+      @tap="sheep.$router.go('/pages/index/search')"
+    >
+      <image class="search-icon" src="/static/icons/iconfont/search.svg" mode="aspectFit" aria-hidden="true" />
+      <text class="search-placeholder">{{ data.placeholder || '搜索酒款、风味或产区' }}</text>
+      <text class="search-action">搜索</text>
     </view>
   </view>
 </template>
@@ -32,77 +43,125 @@
 
 <style lang="scss" scoped>
   .brand-header {
-    padding: 0 32rpx 20rpx;
+    padding: 0 var(--v2-gutter) var(--v2-space-md);
   }
+
   .brand-row {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    padding: 8rpx 0 20rpx;
+    padding: var(--v2-space-xs) 0 28rpx;
   }
-  .brand-left {
+
+  .brand-lockup {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
-  .brand-en {
-    font-size: 40rpx;
-    letter-spacing: 6rpx;
-    font-weight: 600;
-    color: var(--v2-text-primary, #332f2c);
-    font-family: var(--v2-font-serif);
-  }
-  .brand-cn {
-    margin-top: 4rpx;
-    font-size: 20rpx;
-    letter-spacing: 2rpx;
-    color: var(--v2-text-secondary, #6e6761);
-  }
-  .brand-right {
+
+  .brand-name-row {
     display: flex;
-    align-items: center;
+    align-items: baseline;
   }
-  .icon-btn {
-    width: 60rpx;
-    height: 60rpx;
-    border-radius: 50%;
-    border: 1rpx solid var(--v2-border-strong, #cfc6ba);
+
+  .brand-name {
+    font-family: var(--v2-font-serif);
+    font-size: 48rpx;
+    line-height: 1.1;
+    font-weight: var(--v2-fw-medium);
+    color: var(--v2-text-primary);
+    letter-spacing: 6rpx;
+  }
+
+  .brand-latin {
+    margin-left: 16rpx;
+    padding-left: 16rpx;
+    border-left: 1rpx solid var(--v2-brand-brass);
+    font-size: 18rpx;
+    line-height: 1;
+    color: var(--v2-brand-brass);
+    letter-spacing: 4rpx;
+  }
+
+  .brand-tagline {
+    margin-top: 14rpx;
+    font-size: 22rpx;
+    line-height: 1.4;
+    color: var(--v2-text-muted);
+    letter-spacing: 2rpx;
+  }
+
+  .member-entry {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-left: 16rpx;
+    flex-shrink: 0;
+    width: var(--v2-touch-min);
+    height: var(--v2-touch-min);
+    margin-left: 20rpx;
+    border-radius: 50%;
+    border: 1rpx solid var(--v2-border-strong);
+    background-color: transparent;
+    transition: background-color 0.2s ease;
   }
-  .icon-char {
-    font-size: 30rpx;
-    color: var(--v2-brand-olive-dark, #545a50);
+
+  .member-entry--hover {
+    background-color: var(--v2-bg-olive-tint);
   }
+
+  .member-icon {
+    width: 32rpx;
+    height: 32rpx;
+  }
+
   .search-pill {
-    height: 76rpx;
-    border-radius: 38rpx;
-    background: var(--v2-bg-card, #ffffff);
-    border: 1rpx solid var(--v2-border-subtle, #e7e1d8);
     display: flex;
     align-items: center;
-    padding-left: 28rpx;
-    padding-right: 10rpx;
+    min-height: var(--v2-touch-min);
+    padding: 10rpx 12rpx 10rpx 26rpx;
+    box-sizing: border-box;
+    border-radius: var(--v2-radius-md);
+    background-color: var(--v2-bg-card);
+    box-shadow: var(--v2-shadow-card);
+    transition: background-color 0.2s ease;
   }
-  .search-char {
-    font-size: 28rpx;
-    color: var(--v2-text-muted, #8a827b);
-    margin-right: 12rpx;
+
+  .search-pill--hover {
+    background-color: var(--v2-bg-olive-tint);
   }
-  .search-text {
+
+  .search-icon {
+    width: 30rpx;
+    height: 30rpx;
+    margin-right: 18rpx;
+  }
+
+  .search-placeholder {
     flex: 1;
-    font-size: 26rpx;
-    color: var(--v2-text-muted, #8a827b);
+    min-width: 0;
+    font-size: var(--v2-fs-sm);
+    color: var(--v2-text-muted);
+    letter-spacing: 1rpx;
   }
-  .search-btn {
-    height: 56rpx;
-    padding: 0 30rpx;
-    border-radius: 28rpx;
-    background: var(--v2-brand-olive, #70776b);
-    color: var(--v2-text-inverse, #f9f7f5);
-    font-size: 24rpx;
+
+  .search-action {
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-width: 104rpx;
+    min-height: 64rpx;
+    margin-left: 16rpx;
+    border-radius: 12rpx;
+    background: var(--v2-brand-forest);
+    color: var(--v2-text-on-dark);
+    font-size: 24rpx;
+    font-weight: var(--v2-fw-medium);
+    letter-spacing: 2rpx;
+  }
+
+  @media (max-width: 340px) {
+    .brand-latin {
+      display: none;
+    }
   }
 </style>

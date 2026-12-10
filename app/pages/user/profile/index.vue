@@ -203,7 +203,7 @@
   .state-text {
     padding: 80rpx 0;
     text-align: center;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
     font-size: 26rpx;
   }
 
@@ -313,6 +313,6 @@
     margin-top: 18rpx;
     text-align: center;
     font-size: 22rpx;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>

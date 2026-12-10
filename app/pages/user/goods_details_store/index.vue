@@ -246,7 +246,7 @@
   }
 
   .store-address {
-    color: #666666;
+    color: var(--v2-text-secondary, #605a54);
     font-size: 24rpx;
   }
 

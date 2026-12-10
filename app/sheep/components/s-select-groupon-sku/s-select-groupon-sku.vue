@@ -456,7 +456,7 @@
 
       .stock-text {
         font-size: 26rpx;
-        color: #999999;
+        color: var(--v2-text-muted, #786f66);
       }
     }
 

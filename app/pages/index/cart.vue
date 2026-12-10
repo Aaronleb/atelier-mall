@@ -1,9 +1,9 @@
 <template>
-  <s-layout :bgStyle="{ color: '#fff' }" tabbar="/pages/index/cart" title="购物车">
+  <s-layout :bgStyle="{ color: '#f7f3ec' }" tabbar="/pages/index/cart" title="购物车">
     <s-empty
       v-if="state.list.length === 0"
-      icon="/static/cart-empty.png"
-      text="购物车空空如也,快去逛逛吧~"
+      icon="/static/icons/iconfont/cart.svg"
+      text="购物车还是空的，去挑选一杯喜欢的酒吧"
       showAction
       actionText="去逛逛"
       actionUrl="/pages/goods/list"
@@ -33,7 +33,7 @@
             <label class="check-box ss-flex ss-col-center ss-p-l-10" @tap="onSelectSingle(item.id)">
               <radio
                 :checked="state.selectedIds.includes(item.id)"
-                color="var(--ui-BG-Main)"
+                color="var(--v2-brand-forest)"
                 style="transform: scale(0.8)"
                 @tap.stop="onSelectSingle(item.id)"
               />
@@ -48,12 +48,12 @@
                 !item.sku.properties || item.sku.properties.length === 0
                   ? '默认规格'
                   : item.sku.properties.length > 1
-                    ? item.sku.properties.map((p) => p.valueName).join(' ')
-                    : item.sku.properties[0].valueName
+                  ? item.sku.properties.map((p) => p.valueName).join(' ')
+                  : item.sku.properties[0].valueName
               "
               :title="item.spu.name"
               :titleWidth="400"
-              priceColor="#FF3000"
+              priceColor="var(--v2-accent-wine)"
             >
               <template v-if="!state.editMode" v-slot:tool>
                 <su-number-box
@@ -80,30 +80,22 @@
             <label class="check-box ss-flex ss-col-center ss-p-r-30" @tap="onSelectAll">
               <radio
                 :checked="state.isAllSelected"
-                color="var(--ui-BG-Main)"
+                color="var(--v2-brand-forest)"
                 style="transform: scale(0.8)"
                 @tap.stop="onSelectAll"
               />
               <view class="ss-m-l-8"> 全选</view>
             </label>
-            <text>合计：</text>
+            <text class="total-label">合计：</text>
             <view class="text-price price-text">
               {{ fen2yuan(state.totalPriceSelected) }}
             </view>
           </view>
           <view class="footer-right">
-            <button
-              v-if="state.editMode"
-              class="ss-reset-button ui-BG-Main-Gradient pay-btn ui-Shadow-Main"
-              @tap="onDelete"
-            >
+            <button v-if="state.editMode" class="ss-reset-button pay-btn" @tap="onDelete">
               删除
             </button>
-            <button
-              v-else
-              class="ss-reset-button ui-BG-Main-Gradient pay-btn ui-Shadow-Main"
-              @tap="onConfirm"
-            >
+            <button v-else class="ss-reset-button pay-btn" @tap="onConfirm">
               去结算
               {{ state.selectedIds?.length ? `(${state.selectedIds.length})` : '' }}
             </button>
@@ -185,13 +177,16 @@
   // V2：失效/下架/库存不足独立判定，不阻塞其他有效商品结算
   function isItemInvalid(item) {
     if (!item || !item.spu || !item.sku) return true;
-    return item.spu.status !== 1 || Number(item.spu.stock || 0) <= 0 || Number(item.sku.stock || 0) <= 0;
+    return (
+      item.spu.status !== 1 || Number(item.spu.stock || 0) <= 0 || Number(item.sku.stock || 0) <= 0
+    );
   }
 
   function getItemInvalidText(item) {
     if (item?.invalidReason) return item.invalidReason;
     if (!item?.spu || item.spu.status !== 1) return '该商品已下架';
-    if (!item?.sku || Number(item.sku.stock || 0) <= 0 || Number(item.spu.stock || 0) <= 0) return '该商品已售罄';
+    if (!item?.sku || Number(item.sku.stock || 0) <= 0 || Number(item.spu.stock || 0) <= 0)
+      return '该商品已售罄';
     if (item.stockEnough === false || item.count > item.sku.stock) {
       return `库存不足，最多可购 ${item.sku.stock} 件`;
     }
@@ -225,7 +220,11 @@
     const validSelected = selectedRaw.filter((item) => !isItemInvalid(item));
     const stockExceeded = validSelected.find((item) => item.count > Number(item.sku?.stock || 0));
     if (stockExceeded) {
-      sheep.$helper.toast(`【${stockExceeded.spu?.name || '商品'}】库存不足，最多可购 ${stockExceeded.sku?.stock || 0} 件`);
+      sheep.$helper.toast(
+        `【${stockExceeded.spu?.name || '商品'}】库存不足，最多可购 ${
+          stockExceeded.sku?.stock || 0
+        } 件`,
+      );
       return;
     }
     state.selectedList = validSelected;
@@ -361,44 +360,99 @@
 </script>
 
 <style lang="scss" scoped>
+  @import '@/sheep/scss/theme/_v2-tokens.scss';
+
   :deep(.ui-fixed) {
     height: 72rpx;
+  }
+
+  :deep(.empty-icon) {
+    width: 96rpx;
+    height: 96rpx;
   }
 
   .cart-box {
     width: 100%;
 
     .cart-header {
-      height: 70rpx;
-      background-color: #f6f6f6;
+      min-height: 88rpx;
+      background-color: var(--v2-bg-page);
+      border-bottom: 1rpx solid var(--v2-border-subtle);
       width: 100%;
       position: fixed;
       left: 0;
       top: v-bind('sys_navBar') rpx;
       z-index: 1000;
       box-sizing: border-box;
+
+      .header-left {
+        color: var(--v2-text-secondary);
+      }
+
+      .goods-number {
+        margin: 0 8rpx;
+        color: var(--v2-brand-forest);
+        font-family: var(--v2-font-num);
+        font-weight: 600;
+      }
+
+      .header-right button {
+        min-width: 88rpx;
+        min-height: 64rpx;
+        color: var(--v2-brand-forest);
+        font-size: 25rpx;
+      }
     }
 
     .cart-footer {
-      height: 100rpx;
-      background-color: #fff;
+      min-height: 124rpx;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      border-top: 1rpx solid var(--v2-border-subtle);
+      background-color: var(--v2-bg-card);
+      box-shadow: 0 -8rpx 24rpx rgba(38, 59, 50, 0.05);
+
+      .footer-left {
+        min-width: 0;
+        color: var(--v2-text-secondary);
+      }
+
+      .price-text {
+        color: var(--v2-accent-wine);
+        font-family: var(--v2-font-num);
+        font-size: 38rpx;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
 
       .pay-btn {
-        width: 180rpx;
-        height: 70rpx;
-        font-size: 28rpx;
-        line-height: 28rpx;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 184rpx;
+        min-height: 88rpx;
+        padding: 0 24rpx;
+        background: var(--v2-brand-forest);
+        color: var(--v2-text-on-dark);
+        font-size: 27rpx;
+        line-height: 1.3;
         font-weight: 500;
-        border-radius: 40rpx;
+        border-radius: 14rpx;
       }
     }
 
     .cart-content {
-      margin-top: 70rpx;
+      margin-top: 88rpx;
 
       .goods-box {
-        background-color: #fff;
+        background: var(--v2-bg-card);
+        border: 1rpx solid var(--v2-border-subtle);
+        border-radius: 8rpx 24rpx 24rpx 24rpx;
+        overflow: hidden;
         position: relative;
+
+        :deep(.ss-order-card-warp) {
+          background: transparent;
+        }
       }
       // 下架商品
       .down-box {
@@ -412,7 +466,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
         font-size: 32rpx;
       }
     }
@@ -424,30 +478,32 @@
     padding: 0 24rpx 16rpx;
 
     .sku-edit-btn {
-      font-size: 24rpx;
-      color: #70776b;
-      border: 1rpx solid #d8d2c8;
-      border-radius: 24rpx;
-      padding: 6rpx 18rpx;
-      background: #fff;
+      min-height: 56rpx;
+      font-size: 23rpx;
+      color: var(--v2-brand-forest);
+      border: 1rpx solid var(--v2-border-strong);
+      border-radius: 10rpx;
+      padding: 6rpx 20rpx;
+      background: transparent;
     }
   }
 
   .sku-editor {
-    padding: 32rpx 28rpx 40rpx;
-    background: #fff;
+    padding: 36rpx 30rpx 44rpx;
+    background: var(--v2-bg-card);
 
     .sku-editor-title {
+      font-family: var(--v2-font-serif);
       font-size: 34rpx;
-      font-weight: 600;
-      color: #16312b;
+      font-weight: 500;
+      color: var(--v2-text-primary);
       margin-bottom: 24rpx;
     }
 
     .sku-editor-empty {
       padding: 40rpx 0;
       text-align: center;
-      color: #999;
+      color: var(--v2-text-muted);
       font-size: 26rpx;
     }
 
@@ -458,14 +514,14 @@
     .sku-option {
       padding: 20rpx 24rpx;
       margin-bottom: 16rpx;
-      border: 1rpx solid #e6e1d8;
-      border-radius: 16rpx;
-      background: #faf9f6;
+      border: 1rpx solid var(--v2-border-subtle);
+      border-radius: 14rpx;
+      background: var(--v2-bg-page);
     }
 
     .sku-option-active {
-      border-color: #70776b;
-      background: #f1f3ee;
+      border-color: var(--v2-brand-forest);
+      background: var(--v2-bg-olive-tint);
     }
 
     .sku-option-disabled {
@@ -474,7 +530,7 @@
 
     .sku-option-name {
       font-size: 28rpx;
-      color: #333;
+      color: var(--v2-text-primary);
     }
 
     .sku-option-meta {
@@ -482,7 +538,7 @@
       justify-content: space-between;
       margin-top: 8rpx;
       font-size: 24rpx;
-      color: #999;
+      color: var(--v2-text-muted);
     }
   }
 </style>

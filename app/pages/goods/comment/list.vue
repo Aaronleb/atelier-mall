@@ -114,7 +114,7 @@
     .nickname {
       font-size: 26rpx;
       font-weight: 500;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .create-time {
@@ -126,7 +126,7 @@
     .content-title {
       font-size: 26rpx;
       font-weight: 400;
-      color: #666666;
+      color: var(--v2-text-secondary, #605a54);
       line-height: 42rpx;
     }
 
@@ -143,7 +143,7 @@
     .foot-title {
       font-size: 24rpx;
       font-weight: 500;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 
@@ -161,7 +161,7 @@
     border-radius: 31rpx;
     font-size: 28rpx;
     font-weight: 400;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
     border: 1px solid #e5e5e5;
     margin-right: 10rpx;
   }

@@ -3,7 +3,7 @@
     class="ss-flex-col ss-col-center ss-row-center empty-box"
     :style="[{ paddingTop: paddingTop + 'rpx' }]"
   >
-    <view class=""><image class="empty-icon" :src="icon" mode="widthFix"></image></view>
+    <view class="empty-visual"><image class="empty-icon" :src="icon" mode="widthFix"></image></view>
     <view class="empty-text ss-m-t-28 ss-m-b-40">
       <text v-if="text !== ''">{{ text }}</text>
     </view>
@@ -53,7 +53,7 @@
     //主题色
     buttonColor: {
       type: String,
-      default: 'var(--ui-BG-Main)',
+      default: 'var(--v2-brand-forest)',
     },
   });
 
@@ -70,24 +70,47 @@
 <style lang="scss" scoped>
   .empty-box {
     width: 100%;
+    padding-right: 48rpx;
+    padding-left: 48rpx;
+    box-sizing: border-box;
   }
+
+  .empty-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280rpx;
+    min-height: 240rpx;
+    border-radius: 50%;
+    background: var(--v2-bg-olive-tint);
+  }
+
   .empty-icon {
-    width: 240rpx;
+    width: 220rpx;
   }
 
   .empty-text {
-    font-size: 26rpx;
-    font-weight: 500;
-    color: #999999;
+    max-width: 560rpx;
+    font-size: 27rpx;
+    line-height: 1.6;
+    font-weight: 400;
+    text-align: center;
+    color: var(--v2-text-secondary, #605a54);
   }
 
   .empty-btn {
-    width: 320rpx;
-    height: 70rpx;
-    border: 2rpx solid v-bind('buttonColor');
-    border-radius: 35rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 280rpx;
+    min-height: var(--v2-touch-min);
+    border: 0;
+    border-radius: 14rpx;
+    background: v-bind('buttonColor');
     font-weight: 500;
-    color: v-bind('buttonColor');
-    font-size: 28rpx;
+    color: var(--v2-text-on-dark);
+    font-size: 27rpx;
+    letter-spacing: 2rpx;
   }
 </style>

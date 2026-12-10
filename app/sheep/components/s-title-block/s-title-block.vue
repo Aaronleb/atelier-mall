@@ -89,19 +89,19 @@
     .title-content {
       .title-text {
         font-size: 30rpx;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .sub-title-text {
         font-size: 22rpx;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
       }
     }
 
     .more-box {
       white-space: nowrap;
       font-size: 22rpx;
-      color: #999;
+      color: var(--v2-text-muted, #786f66);
       position: absolute;
       top: 50%;
       transform: translateY(-50%);

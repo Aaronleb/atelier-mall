@@ -1,0 +1,133 @@
+// ============================================================================
+// 排版工具类（全局）
+// 用法：与既有 ss-* 原子类共存，不覆盖组件内部具名样式。
+// 小程序端同样可用（不依赖 H5 专有属性）。
+// ============================================================================
+
+// 展示级：品牌名 / Banner 主标题
+.t-display {
+  font-family: var(--v2-font-serif);
+  font-size: var(--v2-fs-display);
+  line-height: var(--v2-lh-tight);
+  font-weight: var(--v2-fw-medium);
+  letter-spacing: var(--v2-ls-wide);
+  color: var(--v2-text-primary);
+}
+
+// 页面主标题
+.t-h1 {
+  font-size: var(--v2-fs-h1);
+  line-height: var(--v2-lh-tight);
+  font-weight: var(--v2-fw-semibold);
+  letter-spacing: var(--v2-ls-wide);
+  color: var(--v2-text-primary);
+}
+
+// 区块标题
+.t-h2 {
+  font-size: var(--v2-fs-h2);
+  line-height: var(--v2-lh-snug);
+  font-weight: var(--v2-fw-semibold);
+  letter-spacing: var(--v2-ls-wide);
+  color: var(--v2-text-primary);
+}
+
+// 卡片标题
+.t-h3 {
+  font-size: var(--v2-fs-h3);
+  line-height: var(--v2-lh-snug);
+  font-weight: var(--v2-fw-medium);
+  letter-spacing: var(--v2-ls-normal);
+  color: var(--v2-text-primary);
+}
+
+// 正文
+.t-body {
+  font-size: var(--v2-fs-base);
+  line-height: var(--v2-lh-base);
+  letter-spacing: var(--v2-ls-normal);
+  color: var(--v2-text-body);
+}
+
+// 次要正文
+.t-body-sm {
+  font-size: var(--v2-fs-sm);
+  line-height: var(--v2-lh-base);
+  color: var(--v2-text-secondary);
+}
+
+// 说明 / 辅助
+.t-caption {
+  font-size: var(--v2-fs-caption);
+  line-height: var(--v2-lh-snug);
+  color: var(--v2-text-muted);
+}
+
+// 标签 / 角标
+.t-micro {
+  font-size: var(--v2-fs-micro);
+  line-height: 1.4;
+  color: var(--v2-text-muted);
+}
+
+// 强弱与颜色
+.t-primary {
+  color: var(--v2-text-primary);
+}
+.t-muted {
+  color: var(--v2-text-muted);
+}
+.t-faint {
+  color: var(--v2-text-faint);
+}
+.t-accent {
+  color: var(--v2-accent-wine);
+}
+.t-medium {
+  font-weight: var(--v2-fw-medium);
+}
+.t-semibold {
+  font-weight: var(--v2-fw-semibold);
+}
+
+// 中文标题的呼吸感：字距略开
+.t-track-wide {
+  letter-spacing: var(--v2-ls-wide);
+}
+.t-track-wider {
+  letter-spacing: var(--v2-ls-wider);
+}
+.t-track-widest {
+  letter-spacing: var(--v2-ls-widest);
+}
+
+// 数字 / 价格
+.t-num {
+  font-family: var(--v2-font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+}
+
+.t-price {
+  font-family: var(--v2-font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  font-weight: var(--v2-fw-semibold);
+  letter-spacing: 0;
+  color: var(--v2-accent-wine);
+}
+
+// 单行 / 双行截断（超出省略）
+.t-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.t-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

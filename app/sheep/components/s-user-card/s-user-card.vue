@@ -1,26 +1,37 @@
 <!-- 装修用户组件：用户卡片 -->
 <template>
   <view class="ss-user-info-wrap ss-p-t-50" :style="[bgStyle, { marginLeft: `${data.space}px` }]">
-    <view class="ss-flex ss-col-center ss-row-between ss-m-b-20">
-      <view class="left-box ss-flex ss-col-center ss-m-l-36">
-        <view class="avatar-box ss-m-r-24">
-          <image class="avatar-img" :src="
-              isLogin && userInfo.avatar
-                ? sheep.$url.cdn(userInfo.avatar)
-                : sheep.$url.static('/static/img/shop/default_avatar.png')"
-                 mode="aspectFill" @tap="sheep.$router.go('/pages/user/info')">
-          </image>
-        </view>
-        <view>
-          <view class="nickname-box ss-flex ss-col-center">
-            <view class="nick-name ss-m-r-20">{{ userInfo?.nickname || nickname }}</view>
+    <view class="member-identity">
+      <view class="member-identity__top">
+        <view class="left-box ss-flex ss-col-center">
+          <view class="avatar-box ss-m-r-24">
+            <image
+              class="avatar-img"
+              :src="
+                isLogin && userInfo.avatar
+                  ? sheep.$url.cdn(userInfo.avatar)
+                  : sheep.$url.static('/static/img/shop/default_avatar.png')
+              "
+              mode="aspectFill"
+              @tap="sheep.$router.go('/pages/user/info')"
+            />
+          </view>
+          <view class="member-copy">
+            <view class="nickname-box ss-flex ss-col-center">
+              <view class="nick-name">{{ userInfo?.nickname || nickname }}</view>
+            </view>
+            <view class="member-welcome">
+              {{ isLogin ? '欢迎回来，慢慢挑选喜欢的风味' : '登录后查看订单与会员权益' }}
+            </view>
           </view>
         </view>
-      </view>
-      <view class="right-box ss-m-r-52">
-        <button class="ss-reset-button" @tap="showShareModal">
-          <text class="sicon-qrcode"></text>
+        <button class="ss-reset-button share-button" aria-label="分享会员码" @tap="showShareModal">
+          <image class="qrcode-icon" src="/static/icons/iconfont/qrcode.svg" mode="aspectFit" aria-hidden="true" />
         </button>
+      </view>
+      <view class="member-identity__foot">
+        <text class="member-label">ATELIER MEMBER</text>
+        <text class="member-type">品牌直营会员</text>
       </view>
     </view>
 
@@ -122,63 +133,162 @@
 <style lang="scss" scoped>
   .ss-user-info-wrap {
     box-sizing: border-box;
+    padding-right: 32rpx;
+    padding-left: 32rpx;
+  }
 
-    .avatar-box {
-      width: 100rpx;
-      height: 100rpx;
-      border-radius: 50%;
-      overflow: hidden;
+  .member-identity {
+    position: relative;
+    overflow: hidden;
+    padding: 34rpx 30rpx 24rpx;
+    border: 1rpx solid rgba(176, 141, 87, 0.35);
+    border-radius: 8rpx 28rpx 28rpx 28rpx;
+    background: var(--v2-brand-forest);
+    box-shadow: var(--v2-shadow-float);
 
-      .avatar-img {
-        width: 100%;
-        height: 100%;
-      }
+    &::after {
+      content: 'A';
+      position: absolute;
+      right: 22rpx;
+      bottom: -48rpx;
+      color: rgba(247, 243, 236, 0.045);
+      font-family: var(--v2-font-serif);
+      font-size: 190rpx;
+      line-height: 1;
+      pointer-events: none;
     }
+  }
 
-    .nick-name {
-      font-size: 34rpx;
-      font-weight: 400;
-      color: #333333;
-      line-height: normal;
-    }
+  .member-identity__top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-    .vip-img {
-      width: 30rpx;
-      height: 30rpx;
-    }
+  .left-box {
+    flex: 1;
+    min-width: 0;
+  }
 
-    .sicon-qrcode {
-      font-size: 40rpx;
+  .avatar-box {
+    flex-shrink: 0;
+    width: 104rpx;
+    height: 104rpx;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3rpx solid var(--v2-brand-brass);
+    background: var(--v2-bg-subtle);
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
     }
+  }
+
+  .member-copy {
+    min-width: 0;
+  }
+
+  .nick-name {
+    font-family: var(--v2-font-serif);
+    font-size: 36rpx;
+    font-weight: 500;
+    letter-spacing: 2rpx;
+    color: var(--v2-text-on-dark);
+    line-height: 1.3;
+  }
+
+  .member-welcome {
+    margin-top: 10rpx;
+    font-size: 21rpx;
+    line-height: 1.5;
+    color: var(--v2-text-on-dark-muted);
+  }
+
+  .share-button {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--v2-touch-min);
+    height: var(--v2-touch-min);
+    margin-left: 12rpx;
+    color: var(--v2-text-on-dark);
+
+    .qrcode-icon {
+      width: 38rpx;
+      height: 38rpx;
+    }
+  }
+
+  .member-identity__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid rgba(247, 243, 236, 0.16);
+  }
+
+  .member-label {
+    color: var(--v2-brand-brass);
+    font-size: 19rpx;
+    letter-spacing: 3rpx;
+  }
+
+  .member-type {
+    color: var(--v2-text-on-dark-muted);
+    font-size: 20rpx;
+    letter-spacing: 1rpx;
   }
 
   .bind-mobile-box {
     width: 100%;
-    height: 84rpx;
-    padding: 0 34rpx 0 44rpx;
+    min-height: 88rpx;
+    margin-top: 16rpx;
+    padding: 16rpx 24rpx;
     box-sizing: border-box;
-    background: #ffffff;
-    box-shadow: 0px -8rpx 9rpx 0px rgba(#e0e0e0, 0.3);
+    border-radius: var(--v2-radius-md);
+    background: var(--v2-bg-card);
+
+    .cicon-mobile-o,
+    .mobile-title {
+      color: var(--v2-accent-wine);
+    }
 
     .cicon-mobile-o {
       font-size: 30rpx;
-      color: #ff690d;
     }
 
     .mobile-title {
-      font-size: 24rpx;
-      font-weight: 500;
-      color: #ff690d;
+      font-size: 23rpx;
+      font-weight: 400;
     }
 
     .bind-btn {
-      width: 100rpx;
-      height: 50rpx;
-      background: #ff6100;
-      border-radius: 25rpx;
+      width: 120rpx;
+      min-height: 64rpx;
+      background: var(--v2-brand-forest);
+      border-radius: 12rpx;
       font-size: 24rpx;
       font-weight: 500;
-      color: #ffffff;
+      color: var(--v2-text-on-dark);
+    }
+  }
+
+  @media (max-width: 340px) {
+    .member-welcome {
+      max-width: 300rpx;
+    }
+
+    .member-label {
+      letter-spacing: 2rpx;
     }
   }
 </style>

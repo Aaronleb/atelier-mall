@@ -143,26 +143,30 @@
 
 <style lang="scss" scoped>
   .ui-tabbar-box {
-    box-shadow: 0px -6px 10px 0px rgba(51, 51, 51, 0.2);
+    border-top: 1rpx solid var(--v2-border-subtle);
+    box-shadow: 0 -8rpx 24rpx rgba(38, 59, 50, 0.06);
   }
   .ui-tabbar {
     display: flex;
-    height: 50px;
-    background: #fff;
+    min-height: 56px;
+    background: var(--v2-bg-card);
 
     .detail-tabbar-item {
-      width: 100rpx;
+      flex-shrink: 0;
+      width: 88rpx;
+      min-height: 88rpx;
+      color: var(--v2-text-secondary);
 
       .item-icon {
-        width: 40rpx;
-        height: 40rpx;
+        width: 38rpx;
+        height: 38rpx;
       }
 
       .item-title {
         font-size: 20rpx;
-        font-weight: 500;
+        font-weight: 400;
         line-height: 20rpx;
-        margin-top: 12rpx;
+        margin-top: 10rpx;
       }
     }
   }

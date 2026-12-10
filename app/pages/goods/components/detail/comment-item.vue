@@ -57,14 +57,14 @@
   .nickname {
     font-size: 26rpx;
     font-weight: 500;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .content {
     width: 636rpx;
     font-size: 26rpx;
     font-weight: 400;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .reply-box {
@@ -81,7 +81,7 @@
     font-weight: 400;
     font-size: 26rpx;
     line-height: 40rpx;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .reply-content {
@@ -89,6 +89,6 @@
     font-weight: 400;
     font-size: 26rpx;
     line-height: 40rpx;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 </style>

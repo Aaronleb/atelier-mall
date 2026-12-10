@@ -98,7 +98,7 @@
 		min-height: 90rpx;
 		border-bottom: 1rpx solid #eee;
 		font-size: 30rpx;
-		color: #333;
+		color: var(--v2-text-primary, #2e2a27);
 	}
 
 	.apply-return .list .item .num {
@@ -113,7 +113,7 @@
 	}
 
 	.apply-return .list .item .num .picker .iconfont {
-		color: #666;
+		color: var(--v2-text-secondary, #605a54);
 		font-size: 30rpx;
 		margin-top: 2rpx;
 	}

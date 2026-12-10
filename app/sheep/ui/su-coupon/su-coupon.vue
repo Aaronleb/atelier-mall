@@ -186,7 +186,7 @@
     .value-text {
       font-size: 50rpx;
       line-height: 50rpx;
-      font-weight: bold;
+      font-weight: 600;
       color: v-bind('textColor');
       vertical-align: text-bottom;
     }
@@ -235,7 +235,7 @@
     .value-text {
       font-size: 36rpx;
       line-height: 36rpx;
-      font-weight: bold;
+      font-weight: 600;
       color: v-bind('textColor');
       vertical-align: text-bottom;
     }
@@ -282,7 +282,7 @@
     .value-text {
       font-size: 50rpx;
       line-height: 50rpx;
-      font-weight: bold;
+      font-weight: 600;
       color: v-bind('textColor');
       vertical-align: text-bottom;
     }

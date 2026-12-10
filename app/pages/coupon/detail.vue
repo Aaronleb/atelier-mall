@@ -275,8 +275,8 @@
 <style lang="scss" scoped>
   .goods-title {
     font-size: 34rpx;
-    font-weight: bold;
-    color: #333333;
+    font-weight: 600;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .detail-wrap {
@@ -322,13 +322,13 @@
 
       .title {
         font-size: 40rpx;
-        color: #333;
-        font-weight: bold;
+        color: var(--v2-text-primary, #2e2a27);
+        font-weight: 600;
       }
 
       .subtitle {
         font-size: 28rpx;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .use-btn {
@@ -352,7 +352,7 @@
       .time {
         font-size: 26rpx;
         font-weight: 400;
-        color: #999999;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .coupon-line {
@@ -376,7 +376,7 @@
     .des {
       font-size: 24rpx;
       font-weight: 400;
-      color: #666666;
+      color: var(--v2-text-secondary, #605a54);
     }
   }
 
@@ -384,7 +384,7 @@
     width: 100%;
     height: 300rpx;
     font-size: 34rpx;
-    font-weight: bold;
-    color: #333333;
+    font-weight: 600;
+    color: var(--v2-text-primary, #2e2a27);
   }
 </style>

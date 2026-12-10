@@ -82,12 +82,12 @@
   });
 
   const bgStyle = {
-    color: '#F7D598',
+    color: '#f9f7f5',
   };
 </script>
 
 <style lang="scss" scoped>
   :deep(.page-main) {
-    background-size: 100% 100% !important;
+    background: #f9f7f5;
   }
 </style>

@@ -1,26 +1,49 @@
 @import './tools';
 @import './ui';
 @import './theme/_v2-tokens';
+@import './typography';
 
-/* 字体文件 */
-@font-face {
-  font-family: OPPOSANS;
-  src: url('~@/sheep/scss/font/OPPOSANS-M-subfont.ttf');
-}
-.font-OPPOSANS {
-  font-family: OPPOSANS;
-}
+/* ==========================================================================
+   全局排版基线
+   - 中文正文使用系统无衬线，保证 H5 与微信小程序端一致
+   - 字号/行高/字距统一由 --v2-* 令牌控制
+   ========================================================================== */
 page {
-  -webkit-overflow-scrolling: touch; // 解决ios滑动不流畅
+  -webkit-overflow-scrolling: touch; // 解决 ios 滑动不流畅
   height: 100%;
   width: 100%;
-  // font-family: OPPOSANS;
-  word-break: break-all; //英文文本不换行
+  font-family: var(--v2-font-sans);
+  font-size: var(--v2-fs-base);
+  line-height: var(--v2-lh-base);
+  letter-spacing: var(--v2-ls-normal);
+  color: var(--v2-text-body);
+  background-color: var(--v2-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  word-break: break-word;
   white-space: normal;
-  background-color: $bg-page;
-  color: $dark-3;
 }
 /* H5/桌面端保留细滚动条，避免长页面（结算页、订单详情等）看起来无法滚动 */
+
+/* 中文标题不要伪粗体发糊：统一 600 上限 */
+view,
+text,
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 价格 / 数字：等宽数字，避免切换时跳动 */
+.font-OPPOSANS {
+  font-family: var(--v2-font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

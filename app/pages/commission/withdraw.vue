@@ -386,11 +386,11 @@
         .empty-text {
           font-size: 28rpx;
           font-weight: 400;
-          color: $dark-9;
+          color: var(--v2-text-muted, #786f66);
         }
 
         .cicon-forward {
-          color: $dark-9;
+          color: var(--v2-text-muted, #786f66);
         }
       }
 
@@ -401,7 +401,7 @@
 
         .unit {
           font-size: 48rpx;
-          color: #333;
+          color: var(--v2-text-primary, #2e2a27);
           font-weight: 500;
         }
 
@@ -427,7 +427,7 @@
     .bind-box {
       .placeholder-text {
         font-size: 26rpx;
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .add-btn {
@@ -448,7 +448,7 @@
 
       .unit {
         font-size: 48rpx;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
         font-weight: 500;
       }
 
@@ -482,13 +482,13 @@
 
     .title {
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       font-size: 30rpx;
     }
 
     .draw-list {
       font-size: 24rpx;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       line-height: 46rpx;
     }
   }

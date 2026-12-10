@@ -197,7 +197,7 @@
 
   .content {
     margin-bottom: 10px;
-    color: #666;
+    color: var(--v2-text-secondary, #605a54);
     font-size: 32rpx;
   }
 </style>

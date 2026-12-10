@@ -242,7 +242,7 @@
   .files__name {
     flex: 1;
     font-size: 14px;
-    color: #666;
+    color: var(--v2-text-secondary, #605a54);
     margin-right: 25px;
     /* #ifndef APP-NVUE */
     word-break: break-all;

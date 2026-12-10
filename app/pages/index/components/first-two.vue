@@ -47,8 +47,8 @@
 
       .goods-title {
         font-size: 26rpx;
-        font-weight: bold;
-        color: #333333;
+        font-weight: 600;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .goods-price {

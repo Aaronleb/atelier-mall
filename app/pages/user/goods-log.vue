@@ -286,7 +286,7 @@
     .title-text {
       font-size: 28rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .params-box {
@@ -296,7 +296,7 @@
         border-radius: 2rpx;
         font-size: 24rpx;
         font-weight: 400;
-        color: #666666;
+        color: var(--v2-text-secondary, #605a54);
       }
     }
 

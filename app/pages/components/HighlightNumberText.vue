@@ -71,7 +71,7 @@
 <style scoped>
   .highlight-number {
     color: #ff5722;
-    font-weight: bold;
+    font-weight: 600;
   }
 
   .phone-number {

@@ -230,7 +230,7 @@
 <style lang="scss" scoped>
   .item-title {
     font-size: 30rpx;
-    font-weight: bold;
+    font-weight: 600;
     color: rgba(51, 51, 51, 1);
     // margin-bottom: 20rpx;
   }
@@ -257,7 +257,7 @@
         height: 200rpx;
         font-size: 24rpx;
         font-weight: 400;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
       }
     }
 
@@ -339,7 +339,7 @@
 
     .success-title {
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       font-size: 32rpx;
     }
 

@@ -234,7 +234,7 @@
 
   .uni-dialog-button-text {
     font-size: 16px;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .uni-button-color {

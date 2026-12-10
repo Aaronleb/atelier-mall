@@ -112,7 +112,7 @@
   .state-text {
     padding: 100rpx 0;
     text-align: center;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
     font-size: 26rpx;
   }
 
@@ -151,7 +151,7 @@
 
     &.todo {
       background: #f2f2f2;
-      color: #999;
+      color: var(--v2-text-muted, #786f66);
     }
 
     &.done {
@@ -193,6 +193,6 @@
   .claimed-text,
   .todo-text {
     font-size: 24rpx;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>

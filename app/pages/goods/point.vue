@@ -355,14 +355,14 @@
 
     .title-text {
       font-size: 30rpx;
-      font-weight: bold;
+      font-weight: 600;
       line-height: 42rpx;
     }
 
     .subtitle-text {
       font-size: 26rpx;
       font-weight: 400;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
       line-height: 42rpx;
     }
   }
@@ -392,7 +392,7 @@
       background-image: v-bind(disabledBtnBg);
       background-repeat: no-repeat;
       background-size: 100% 100%;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       line-height: normal;
       border-radius: 0px 40rpx 40rpx 0px;
     }
@@ -470,14 +470,14 @@
   .model-box {
     .title {
       font-size: 36rpx;
-      font-weight: bold;
-      color: #333333;
+      font-weight: 600;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .subtitle {
       font-size: 26rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
   }
 </style>

@@ -92,7 +92,7 @@
     .hero-point {
       margin-top: 8rpx;
       font-size: 56rpx;
-      font-weight: 700;
+      font-weight: 600;
       color: #c9a227;
     }
 
@@ -106,7 +106,7 @@
   .state-text {
     padding: 80rpx 0;
     text-align: center;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
     font-size: 26rpx;
   }
 
@@ -130,7 +130,7 @@
       .rule-desc {
         margin-top: 8rpx;
         font-size: 22rpx;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
       }
     }
 
@@ -165,6 +165,6 @@
     margin-top: 24rpx;
     text-align: center;
     font-size: 22rpx;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>

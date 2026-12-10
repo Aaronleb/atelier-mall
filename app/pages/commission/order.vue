@@ -189,7 +189,7 @@
           .item-title {
             font-size: 24rpx;
             font-weight: 500;
-            color: #999999;
+            color: var(--v2-text-muted, #786f66);
             line-height: normal;
             margin-bottom: 20rpx;
           }
@@ -197,7 +197,7 @@
           .total-num {
             font-size: 38rpx;
             font-weight: 500;
-            color: #333333;
+            color: var(--v2-text-primary, #2e2a27);
             font-family: OPPOSANS;
           }
         }
@@ -205,7 +205,7 @@
         .category-num {
           font-size: 26rpx;
           font-weight: 500;
-          color: #333333;
+          color: var(--v2-text-primary, #2e2a27);
           font-family: OPPOSANS;
         }
       }
@@ -225,14 +225,14 @@
         .item-title {
           font-size: 22rpx;
           font-weight: 500;
-          color: #999999;
+          color: var(--v2-text-muted, #786f66);
           margin-bottom: 6rpx;
         }
 
         .item-value {
           font-size: 38rpx;
           font-weight: 500;
-          color: #333333;
+          color: var(--v2-text-primary, #2e2a27);
           font-family: OPPOSANS;
         }
       }
@@ -249,7 +249,7 @@
       .order-footer {
         padding: 20rpx;
         font-size: 24rpx;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .order-header {
@@ -259,7 +259,7 @@
           .order-code {
             font-size: 26rpx;
             font-weight: 500;
-            color: #333333;
+            color: var(--v2-text-primary, #2e2a27);
           }
 
           .order-state {
@@ -275,7 +275,7 @@
           .from-user {
             font-size: 24rpx;
             font-weight: 400;
-            color: #666666;
+            color: var(--v2-text-secondary, #605a54);
 
             .user-avatar {
               width: 26rpx;
@@ -287,14 +287,14 @@
             .user-name {
               font-size: 24rpx;
               font-weight: 400;
-              color: #999999;
+              color: var(--v2-text-muted, #786f66);
             }
           }
 
           .order-time {
             font-size: 24rpx;
             font-weight: 400;
-            color: #999999;
+            color: var(--v2-text-muted, #786f66);
           }
         }
       }
@@ -303,7 +303,7 @@
         .name {
           font-size: 24rpx;
           font-weight: 400;
-          color: #999999;
+          color: var(--v2-text-muted, #786f66);
         }
       }
 

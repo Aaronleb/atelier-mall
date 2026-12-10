@@ -1,272 +1,297 @@
 <template>
-  <s-layout title="确认订单">
-    <!-- 头部地址选择【配送地址】【自提地址】 -->
-    <AddressSelection v-model="addressState" />
-
-    <!-- 商品信息 -->
-    <view class="order-card-box ss-m-b-14">
-      <s-goods-item
-        v-for="item in state.orderInfo.items"
-        :key="item.skuId"
-        :img="item.picUrl"
-        :title="item.spuName"
-        :skuText="item.properties.map((property) => property.valueName).join(' ')"
-        :price="item.price"
-        :num="item.count"
-        marginBottom="10"
-      />
-      <view class="order-item ss-flex ss-col-center ss-row-between ss-p-x-20 bg-white ss-r-10">
-        <view class="item-title">订单备注</view>
-        <view class="ss-flex ss-col-center">
-          <uni-easyinput
-            maxlength="20"
-            placeholder="建议留言前先与商家沟通"
-            v-model="state.orderPayload.remark"
-            :inputBorder="false"
-            :clearable="false"
-          />
-        </view>
-      </view>
-    </view>
-
-    <!-- 价格信息 -->
-    <view class="bg-white total-card-box ss-p-20 ss-m-b-14 ss-r-10">
-      <view class="total-box-content border-bottom">
-        <view class="order-item ss-flex ss-col-center ss-row-between">
-          <view class="item-title">商品金额</view>
-          <view class="ss-flex ss-col-center">
-            <text class="item-value ss-m-r-24">
-              ￥{{ fen2yuan(state.orderInfo.price.totalPrice) }}
-            </text>
-          </view>
-        </view>
-        <view
-          v-if="state.orderPayload.pointActivityId"
-          class="order-item ss-flex ss-col-center ss-row-between"
-        >
-          <view class="item-title">兑换积分</view>
-          <view class="ss-flex ss-col-center">
-            <image
-              :src="sheep.$url.static('/static/img/shop/goods/score1.svg')"
-              class="score-img"
-            />
-            <text class="item-value ss-m-r-24">
-              {{ state.orderInfo.usePoint }}
-            </text>
-          </view>
-        </view>
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="state.orderInfo.type === 0 || state.orderPayload.pointActivityId"
-        >
-          <view class="item-title">积分抵扣（100积分=10元）</view>
-          <view class="ss-flex ss-col-center">
-            {{ state.pointStatus || state.orderPayload.pointActivityId ? '剩余积分' : '可用积分' }}
-            <image
-              :src="sheep.$url.static('/static/img/shop/goods/score1.svg')"
-              class="score-img"
-            />
-            <text class="item-value ss-m-r-24">
-              {{
-                state.pointStatus || state.orderPayload.pointActivityId
-                  ? (state.orderInfo.totalPoint || 0) - (state.orderInfo.usePoint || 0)
-                  : state.orderInfo.totalPoint || 0
-              }}
-            </text>
-            <checkbox-group @change="changeIntegral" v-if="!state.orderPayload.pointActivityId">
-              <checkbox
-                color="#70776B"
-                :checked="state.pointStatus"
-                :disabled="!state.orderInfo.totalPoint || state.orderInfo.totalPoint <= 0"
-              />
-            </checkbox-group>
-          </view>
-        </view>
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="state.pointStatus && state.orderInfo.price && state.orderInfo.price.pointPrice > 0"
-        >
-          <view class="item-title">本单积分抵扣金额（使用 {{ state.orderInfo.usePoint || 0 }} 积分）</view>
-          <view class="ss-flex ss-col-center">
-            <text class="item-value text-red ss-m-r-24">
-              -￥{{ fen2yuan(state.orderInfo.price.pointPrice) }}
-            </text>
-          </view>
-        </view>
-        <!-- 快递配置时，信息的展示 -->
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="addressState.deliveryType === 1"
-        >
-          <view class="item-title">运费</view>
-          <view class="ss-flex ss-col-center">
-            <text class="item-value ss-m-r-24" v-if="state.orderInfo.price.deliveryPrice > 0">
-              +￥{{ fen2yuan(state.orderInfo.price.deliveryPrice) }}
-            </text>
-            <view class="item-value ss-m-r-24" v-else>免运费</view>
-          </view>
-        </view>
-        <!-- 门店自提时，需要填写姓名和手机号 -->
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="addressState.deliveryType === 2"
-        >
-          <view class="item-title">联系人</view>
-          <view class="ss-flex ss-col-center">
-            <uni-easyinput
-              maxlength="20"
-              placeholder="请填写您的联系姓名"
-              v-model="addressState.receiverName"
-              :inputBorder="false"
-              :clearable="false"
-            />
-          </view>
-        </view>
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="addressState.deliveryType === 2"
-        >
-          <view class="item-title">联系电话</view>
-          <view class="ss-flex ss-col-center">
-            <uni-easyinput
-              maxlength="20"
-              placeholder="请填写您的联系电话"
-              v-model="addressState.receiverMobile"
-              :inputBorder="false"
-              :clearable="false"
-            />
-          </view>
-        </view>
-        <!-- 优惠劵：只有 type = 0 普通订单（非拼团、秒杀、砍价），才可以使用优惠劵 -->
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="state.orderInfo.type === 0"
-        >
-          <view class="item-title">优惠券</view>
-          <view class="ss-flex ss-col-center" @tap="state.showCoupon = true">
-            <text class="item-value text-red" v-if="state.orderPayload.couponId > 0">
-              -￥{{ fen2yuan(state.orderInfo.price.couponPrice) }}
-            </text>
-            <text
-              class="item-value"
-              :class="
-                state.couponInfo.filter((coupon) => coupon.match).length > 0
-                  ? 'text-red'
-                  : 'text-disabled'
-              "
-              v-else
-            >
-              {{
-                state.couponInfo.filter((coupon) => coupon.match).length > 0
-                  ? state.couponInfo.filter((coupon) => coupon.match).length + ' 张可用'
-                  : '暂无可用优惠券'
-              }}
-            </text>
-            <text class="_icon-forward item-icon" />
-          </view>
-        </view>
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="state.orderInfo.price.discountPrice > 0"
-        >
-          <view class="item-title">活动优惠</view>
-          <view class="ss-flex ss-col-center" @tap="state.showDiscount = true">
-            <text class="item-value text-red">
-              -￥{{ fen2yuan(state.orderInfo.price.discountPrice) }}
-            </text>
-            <text class="_icon-forward item-icon" />
-          </view>
-        </view>
-        <view
-          class="order-item ss-flex ss-col-center ss-row-between"
-          v-if="state.orderInfo.price.vipPrice > 0"
-        >
-          <view class="item-title">会员优惠</view>
-          <view class="ss-flex ss-col-center">
-            <text class="item-value text-red">
-              -￥{{ fen2yuan(state.orderInfo.price.vipPrice) }}
-            </text>
-          </view>
-        </view>
-      </view>
-      <view class="total-box-footer ss-font-28 ss-flex ss-row-right ss-col-center ss-m-r-28">
-        <view class="total-num ss-m-r-20">
-          共{{ state.orderInfo.items.reduce((acc, item) => acc + item.count, 0) }}件
-        </view>
-        <view>合计：</view>
-        <view class="total-num text-red"> ￥{{ fen2yuan(state.orderInfo.price.payPrice) }}</view>
-      </view>
-    </view>
-
-    <!-- 选择优惠券弹框 -->
-    <s-coupon-select
-      v-model="state.couponInfo"
-      :show="state.showCoupon"
-      @confirm="onSelectCoupon"
-      @close="state.showCoupon = false"
+  <s-layout title="确认订单" :bgStyle="{ color: '#f9f7f5' }">
+    <s-state-view
+      v-if="state.viewStatus === 'loading'"
+      status="loading"
+      title="正在确认订单…"
+      description="正在核对商品、库存与金额，请稍候"
+      full-height
     />
-
-    <!-- 满额折扣弹框 -->
-    <s-discount-list
-      v-model="state.orderInfo"
-      :show="state.showDiscount"
-      @close="state.showDiscount = false"
+    <s-state-view
+      v-else-if="state.viewStatus === 'error'"
+      status="error"
+      title="暂时无法确认订单"
+      description="商品或配送信息可能已变化，请重新加载；如仍失败，请返回商品页重新选择"
+      action-text="重新加载"
+      full-height
+      @retry="retrySettlement"
     />
+    <template v-else>
+      <!-- 头部地址选择【配送地址】【自提地址】 -->
+      <AddressSelection v-model="addressState" />
 
-    <!-- 礼赠（V2 FR-060） -->
-    <view class="bg-white ss-p-20 ss-m-b-14 ss-r-10">
-      <view class="order-item ss-flex ss-col-center ss-row-between">
-        <view class="item-title">送给好友（礼赠）</view>
-        <switch
-          :checked="state.giftFlag"
-          color="#70776B"
-          style="transform: scale(0.8)"
-          @change="(e) => (state.giftFlag = e.detail.value)"
+      <!-- 商品信息 -->
+      <view class="order-card-box ss-m-b-14">
+        <s-goods-item
+          v-for="item in state.orderInfo.items"
+          :key="item.skuId"
+          :img="item.picUrl"
+          :title="item.spuName"
+          :skuText="item.properties.map((property) => property.valueName).join(' ')"
+          :price="item.price"
+          :num="item.count"
+          marginBottom="10"
         />
-      </view>
-      <view v-if="state.giftFlag">
-        <view class="gift-tip ss-font-24 text-gray ss-m-t-6">
-          付款后可分享对应礼物卡片给好友，收礼人填写收货地址后由品牌发货（双方隐私隔离）。
-        </view>
-        <view class="ss-m-t-12">
-          <uni-easyinput
-            v-model="state.giftMessage"
-            maxlength="50"
-            placeholder="写一句祝福语（选填）"
-            :inputBorder="false"
-          />
-        </view>
-        <view class="ss-m-t-8">
-          <uni-easyinput
-            v-model="state.giftRecipientMobile"
-            maxlength="11"
-            type="number"
-            placeholder="收礼人手机号（选填，仅用于履约提醒）"
-            :inputBorder="false"
-          />
-        </view>
-      </view>
-    </view>
-
-    <!-- 成年确认与协议（V2 交易校验独立组件：含客户端幂等键与防连点锁） -->
-    <TradeCheckoutGuard ref="checkoutGuardRef" v-model="state.adultConfirmed" />
-
-    <!-- 底部 -->
-    <su-fixed bottom :opacity="false" bg="bg-white" placeholder :noFixed="false" :index="200">
-      <view class="footer-box border-top ss-flex ss-row-between ss-p-x-20 ss-col-center">
-        <view class="total-box-footer ss-flex ss-col-center">
-          <view class="total-num ss-font-30 text-red">
-            ￥{{ fen2yuan(state.orderInfo.price.payPrice) }}
+        <view class="order-item ss-flex ss-col-center ss-row-between ss-p-x-20 bg-white ss-r-10">
+          <view class="item-title">订单备注</view>
+          <view class="ss-flex ss-col-center">
+            <uni-easyinput
+              maxlength="20"
+              placeholder="建议留言前先与商家沟通"
+              v-model="state.orderPayload.remark"
+              :inputBorder="false"
+              :clearable="false"
+            />
           </view>
         </view>
-        <button
-          class="ss-reset-button ui-BG-Main-Gradient ss-r-40 submit-btn ui-Shadow-Main"
-          @tap="onConfirm"
-        >
-          提交订单
-        </button>
       </view>
-    </su-fixed>
+
+      <!-- 价格信息 -->
+      <view class="bg-white total-card-box ss-p-20 ss-m-b-14 ss-r-10">
+        <view class="total-box-content border-bottom">
+          <view class="order-item ss-flex ss-col-center ss-row-between">
+            <view class="item-title">商品金额</view>
+            <view class="ss-flex ss-col-center">
+              <text class="item-value ss-m-r-24">
+                ￥{{ fen2yuan(state.orderInfo.price.totalPrice) }}
+              </text>
+            </view>
+          </view>
+          <view
+            v-if="state.orderPayload.pointActivityId"
+            class="order-item ss-flex ss-col-center ss-row-between"
+          >
+            <view class="item-title">兑换积分</view>
+            <view class="ss-flex ss-col-center">
+              <image
+                :src="sheep.$url.static('/static/img/shop/goods/score1.svg')"
+                class="score-img"
+              />
+              <text class="item-value ss-m-r-24">
+                {{ state.orderInfo.usePoint }}
+              </text>
+            </view>
+          </view>
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="state.orderInfo.type === 0 || state.orderPayload.pointActivityId"
+          >
+            <view class="item-title">积分抵扣（100积分=10元）</view>
+            <view class="ss-flex ss-col-center">
+              {{
+                state.pointStatus || state.orderPayload.pointActivityId ? '剩余积分' : '可用积分'
+              }}
+              <image
+                :src="sheep.$url.static('/static/img/shop/goods/score1.svg')"
+                class="score-img"
+              />
+              <text class="item-value ss-m-r-24">
+                {{
+                  state.pointStatus || state.orderPayload.pointActivityId
+                    ? (state.orderInfo.totalPoint || 0) - (state.orderInfo.usePoint || 0)
+                    : state.orderInfo.totalPoint || 0
+                }}
+              </text>
+              <checkbox-group @change="changeIntegral" v-if="!state.orderPayload.pointActivityId">
+                <checkbox
+                  color="#70776B"
+                  :checked="state.pointStatus"
+                  :disabled="!state.orderInfo.totalPoint || state.orderInfo.totalPoint <= 0"
+                />
+              </checkbox-group>
+            </view>
+          </view>
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="
+              state.pointStatus && state.orderInfo.price && state.orderInfo.price.pointPrice > 0
+            "
+          >
+            <view class="item-title"
+              >本单积分抵扣金额（使用 {{ state.orderInfo.usePoint || 0 }} 积分）</view
+            >
+            <view class="ss-flex ss-col-center">
+              <text class="item-value text-red ss-m-r-24">
+                -￥{{ fen2yuan(state.orderInfo.price.pointPrice) }}
+              </text>
+            </view>
+          </view>
+          <!-- 快递配置时，信息的展示 -->
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="addressState.deliveryType === 1"
+          >
+            <view class="item-title">运费</view>
+            <view class="ss-flex ss-col-center">
+              <text class="item-value ss-m-r-24" v-if="state.orderInfo.price.deliveryPrice > 0">
+                +￥{{ fen2yuan(state.orderInfo.price.deliveryPrice) }}
+              </text>
+              <view class="item-value ss-m-r-24" v-else>免运费</view>
+            </view>
+          </view>
+          <!-- 门店自提时，需要填写姓名和手机号 -->
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="addressState.deliveryType === 2"
+          >
+            <view class="item-title">联系人</view>
+            <view class="ss-flex ss-col-center">
+              <uni-easyinput
+                maxlength="20"
+                placeholder="请填写您的联系姓名"
+                v-model="addressState.receiverName"
+                :inputBorder="false"
+                :clearable="false"
+              />
+            </view>
+          </view>
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="addressState.deliveryType === 2"
+          >
+            <view class="item-title">联系电话</view>
+            <view class="ss-flex ss-col-center">
+              <uni-easyinput
+                maxlength="20"
+                placeholder="请填写您的联系电话"
+                v-model="addressState.receiverMobile"
+                :inputBorder="false"
+                :clearable="false"
+              />
+            </view>
+          </view>
+          <!-- 优惠劵：只有 type = 0 普通订单（非拼团、秒杀、砍价），才可以使用优惠劵 -->
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="state.orderInfo.type === 0"
+          >
+            <view class="item-title">优惠券</view>
+            <view class="ss-flex ss-col-center" @tap="state.showCoupon = true">
+              <text class="item-value text-red" v-if="state.orderPayload.couponId > 0">
+                -￥{{ fen2yuan(state.orderInfo.price.couponPrice) }}
+              </text>
+              <text
+                class="item-value"
+                :class="
+                  state.couponInfo.filter((coupon) => coupon.match).length > 0
+                    ? 'text-red'
+                    : 'text-disabled'
+                "
+                v-else
+              >
+                {{
+                  state.couponInfo.filter((coupon) => coupon.match).length > 0
+                    ? state.couponInfo.filter((coupon) => coupon.match).length + ' 张可用'
+                    : '暂无可用优惠券'
+                }}
+              </text>
+              <text class="_icon-forward item-icon" />
+            </view>
+          </view>
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="state.orderInfo.price.discountPrice > 0"
+          >
+            <view class="item-title">活动优惠</view>
+            <view class="ss-flex ss-col-center" @tap="state.showDiscount = true">
+              <text class="item-value text-red">
+                -￥{{ fen2yuan(state.orderInfo.price.discountPrice) }}
+              </text>
+              <text class="_icon-forward item-icon" />
+            </view>
+          </view>
+          <view
+            class="order-item ss-flex ss-col-center ss-row-between"
+            v-if="state.orderInfo.price.vipPrice > 0"
+          >
+            <view class="item-title">会员优惠</view>
+            <view class="ss-flex ss-col-center">
+              <text class="item-value text-red">
+                -￥{{ fen2yuan(state.orderInfo.price.vipPrice) }}
+              </text>
+            </view>
+          </view>
+        </view>
+        <view class="total-box-footer ss-font-28 ss-flex ss-row-right ss-col-center ss-m-r-28">
+          <view class="total-num ss-m-r-20">
+            共{{ state.orderInfo.items.reduce((acc, item) => acc + item.count, 0) }}件
+          </view>
+          <view>合计：</view>
+          <view class="total-num text-red"> ￥{{ fen2yuan(state.orderInfo.price.payPrice) }}</view>
+        </view>
+      </view>
+
+      <!-- 选择优惠券弹框 -->
+      <s-coupon-select
+        v-model="state.couponInfo"
+        :show="state.showCoupon"
+        @confirm="onSelectCoupon"
+        @close="state.showCoupon = false"
+      />
+
+      <!-- 满额折扣弹框 -->
+      <s-discount-list
+        v-model="state.orderInfo"
+        :show="state.showDiscount"
+        @close="state.showDiscount = false"
+      />
+
+      <!-- 礼赠（V2 FR-060） -->
+      <view class="bg-white ss-p-20 ss-m-b-14 ss-r-10">
+        <view class="order-item ss-flex ss-col-center ss-row-between">
+          <view class="item-title">送给好友（礼赠）</view>
+          <switch
+            :checked="state.giftFlag"
+            color="#70776B"
+            style="transform: scale(0.8)"
+            @change="(e) => (state.giftFlag = e.detail.value)"
+          />
+        </view>
+        <view v-if="state.giftFlag">
+          <view class="gift-tip ss-font-24 text-gray ss-m-t-6">
+            付款后可分享对应礼物卡片给好友，收礼人填写收货地址后由品牌发货（双方隐私隔离）。
+          </view>
+          <view class="ss-m-t-12">
+            <uni-easyinput
+              v-model="state.giftMessage"
+              maxlength="50"
+              placeholder="写一句祝福语（选填）"
+              :inputBorder="false"
+            />
+          </view>
+          <view class="ss-m-t-8">
+            <uni-easyinput
+              v-model="state.giftRecipientMobile"
+              maxlength="11"
+              type="number"
+              placeholder="收礼人手机号（选填，仅用于履约提醒）"
+              :inputBorder="false"
+            />
+          </view>
+        </view>
+      </view>
+
+      <!-- 成年确认与协议（V2 交易校验独立组件：含客户端幂等键与防连点锁） -->
+      <TradeCheckoutGuard ref="checkoutGuardRef" v-model="state.adultConfirmed" />
+
+      <!-- 底部 -->
+      <su-fixed bottom :opacity="false" bg="bg-white" placeholder :noFixed="false" :index="200">
+        <view class="footer-box border-top ss-flex ss-row-between ss-p-x-20 ss-col-center">
+          <view class="total-box-footer ss-flex ss-col-center">
+            <view class="total-num ss-font-30 text-red">
+              ￥{{ fen2yuan(state.orderInfo.price.payPrice) }}
+            </view>
+          </view>
+          <button
+            class="ss-reset-button submit-btn"
+            :disabled="state.viewStatus !== 'ready'"
+            @tap="onConfirm"
+          >
+            提交订单
+          </button>
+        </view>
+      </su-fixed>
+    </template>
   </s-layout>
 </template>
 
@@ -282,9 +307,11 @@
   import { DeliveryTypeEnum } from '@/sheep/helper/const';
 
   const checkoutGuardRef = ref(null);
+  let settlementRequestId = 0;
 
   const state = reactive({
     orderPayload: {},
+    viewStatus: 'loading',
     orderInfo: {
       items: [], // 商品项列表
       price: {}, // 价格信息
@@ -421,27 +448,51 @@
     }
   }
 
+  function hasValidSettlement(data) {
+    return Boolean(
+      data &&
+        Array.isArray(data.items) &&
+        data.items.length > 0 &&
+        data.price &&
+        Number.isFinite(Number(data.price.payPrice)),
+    );
+  }
+
   // 检查库存 & 计算订单价格
   async function getOrderInfo() {
-    // 计算价格
-    const { data, code } = await OrderApi.settlementOrder({
-      items: state.orderPayload.items,
-      couponId: state.orderPayload.couponId,
-      deliveryType: addressState.value.deliveryType,
-      addressId: addressState.value.addressInfo.id, // 收件地址编号
-      pickUpStoreId: addressState.value.pickUpInfo.id, //自提门店编号
-      receiverName: addressState.value.receiverName, // 选择门店自提时，该字段为联系人名
-      receiverMobile: addressState.value.receiverMobile, // 选择门店自提时，该字段为联系人手机
-      pointStatus: state.pointStatus,
-      combinationActivityId: state.orderPayload.combinationActivityId,
-      combinationHeadId: state.orderPayload.combinationHeadId,
-      seckillActivityId: state.orderPayload.seckillActivityId,
-      pointActivityId: state.orderPayload.pointActivityId,
-    });
-    if (code !== 0) {
-      return code;
+    const requestId = ++settlementRequestId;
+    let response;
+    try {
+      response = await OrderApi.settlementOrder({
+        items: state.orderPayload.items,
+        couponId: state.orderPayload.couponId,
+        deliveryType: addressState.value.deliveryType,
+        addressId: addressState.value.addressInfo.id, // 收件地址编号
+        pickUpStoreId: addressState.value.pickUpInfo.id, //自提门店编号
+        receiverName: addressState.value.receiverName, // 选择门店自提时，该字段为联系人名
+        receiverMobile: addressState.value.receiverMobile, // 选择门店自提时，该字段为联系人手机
+        pointStatus: state.pointStatus,
+        combinationActivityId: state.orderPayload.combinationActivityId,
+        combinationHeadId: state.orderPayload.combinationHeadId,
+        seckillActivityId: state.orderPayload.seckillActivityId,
+        pointActivityId: state.orderPayload.pointActivityId,
+      });
+    } catch (e) {
+      if (requestId === settlementRequestId) {
+        state.viewStatus = 'error';
+      }
+      return -1;
+    }
+    if (requestId !== settlementRequestId) {
+      return -1;
+    }
+    const { data, code } = response;
+    if (code !== 0 || !hasValidSettlement(data)) {
+      state.viewStatus = 'error';
+      return code !== 0 ? code : -1;
     }
     state.orderInfo = data;
+    state.viewStatus = 'ready';
     state.couponInfo = data.coupons || [];
     // 设置收货地址
     if (state.orderInfo.address) {
@@ -450,38 +501,45 @@
     return code;
   }
 
-  onLoad(async (options) => {
-    // 解析参数
-    if (!options.data) {
-      sheep.$helper.toast('参数不正确，请检查！');
-      return;
-    }
-    state.orderPayload = JSON.parse(options.data);
-
-    // 获取交易配置
-    const { data, code } = await TradeConfigApi.getTradeConfig();
-    if (code === 0) {
-      addressState.value.isPickUp = data.deliveryPickUpEnabled;
-    }
-
-    // 价格计算
-    // 情况一：先自动选择“快递物流”
+  async function settleWithDeliveryFallback() {
+    state.viewStatus = 'loading';
     addressState.value.deliveryType = DeliveryTypeEnum.EXPRESS.type;
     let orderCode = await getOrderInfo();
     if (orderCode === 0) {
       return;
     }
-    // 情况二：失败，再自动选择“门店自提”
     if (addressState.value.isPickUp) {
       addressState.value.deliveryType = DeliveryTypeEnum.PICK_UP.type;
-      let orderCode = await getOrderInfo();
+      orderCode = await getOrderInfo();
       if (orderCode === 0) {
         return;
       }
     }
-    // 情况三：都失败，则不选择
     addressState.value.deliveryType = undefined;
     await getOrderInfo();
+  }
+
+  async function retrySettlement() {
+    await settleWithDeliveryFallback();
+  }
+
+  onLoad(async (options) => {
+    if (!options.data) {
+      state.viewStatus = 'error';
+      return;
+    }
+    try {
+      state.orderPayload = JSON.parse(options.data);
+    } catch (e) {
+      state.viewStatus = 'error';
+      return;
+    }
+
+    const { data, code } = await TradeConfigApi.getTradeConfig();
+    if (code === 0) {
+      addressState.value.isPickUp = data.deliveryPickUpEnabled;
+    }
+    await settleWithDeliveryFallback();
   });
 
   // 使用 watch 监听地址和配送方式的变化
@@ -497,6 +555,24 @@
 </script>
 
 <style lang="scss" scoped>
+  @import '@/sheep/scss/theme/_v2-tokens.scss';
+
+  .order-card-box,
+  .total-card-box,
+  .bg-white.ss-p-20 {
+    margin-left: 24rpx;
+    margin-right: 24rpx;
+    border: 1rpx solid var(--v2-border-subtle);
+    border-radius: var(--v2-radius-md);
+    overflow: hidden;
+  }
+
+  .text-red,
+  .total-num {
+    color: var(--v2-accent-wine) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
   :deep() {
     .uni-input-wrapper {
       width: 320rpx;
@@ -510,7 +586,7 @@
 
       .uni-input-input {
         font-weight: 500;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
         font-size: 26rpx;
         height: 32rpx;
         margin-top: 4rpx;
@@ -549,7 +625,7 @@
     }
 
     .item-icon {
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .remark-input {
@@ -557,7 +633,7 @@
     }
 
     .item-placeholder {
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
       font-size: 26rpx;
       text-align: right;
     }
@@ -567,17 +643,22 @@
     height: 90rpx;
 
     .total-num {
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       font-family: OPPOSANS;
     }
   }
 
   .footer-box {
-    height: 100rpx;
+    min-height: 112rpx;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--v2-bg-card);
 
     .submit-btn {
       width: 240rpx;
-      height: 70rpx;
+      min-height: 88rpx;
+      border-radius: var(--v2-radius-pill);
+      background: var(--v2-brand-olive);
+      color: var(--v2-text-inverse);
       font-size: 28rpx;
       font-weight: 500;
 
@@ -591,19 +672,19 @@
       height: 80rpx;
       font-size: 26rpx;
       background-color: #e5e5e5;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 
   .title {
     font-size: 36rpx;
-    font-weight: bold;
-    color: #333333;
+    font-weight: 600;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .subtitle {
     font-size: 28rpx;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .cicon-checkbox {
@@ -613,7 +694,7 @@
 
   .cicon-box {
     font-size: 36rpx;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .agree-box {

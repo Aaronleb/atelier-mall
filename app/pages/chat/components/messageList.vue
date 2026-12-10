@@ -277,7 +277,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
     font-size: 14px;
   }
 

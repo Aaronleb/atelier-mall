@@ -75,20 +75,20 @@
     .area-text {
       font-size: 26rpx;
       font-weight: 400;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .address-text {
       font-size: 32rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       line-height: 48rpx;
     }
 
     .person-text {
       font-size: 28rpx;
       font-weight: 400;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 

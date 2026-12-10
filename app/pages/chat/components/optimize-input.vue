@@ -404,7 +404,7 @@
     flex: 1;
     position: relative;
     text-align: left;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
     font-size: 14px;
   }
 

@@ -543,7 +543,7 @@
     align-items: center;
     height: 36px;
     padding-left: 10px;
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .uni-data-checklist {
@@ -582,7 +582,7 @@
           justify-content: space-between;
           .checklist-text {
             font-size: 14px;
-            color: #666;
+            color: var(--v2-text-secondary, #605a54);
             margin-left: 5px;
             line-height: 14px;
           }
@@ -684,7 +684,7 @@
               border-color: $border-color;
             }
             .checklist-text {
-              color: #999;
+              color: var(--v2-text-muted, #786f66);
             }
           }
 
@@ -755,7 +755,7 @@
               /* #endif */
             }
             .checklist-text {
-              color: #999;
+              color: var(--v2-text-muted, #786f66);
             }
           }
 
@@ -800,7 +800,7 @@
 
           .checklist-text {
             margin: 0;
-            color: #666;
+            color: var(--v2-text-secondary, #605a54);
           }
 
           // 禁用
@@ -846,7 +846,7 @@
               /* #endif */
             }
             .checklist-text {
-              color: #999;
+              color: var(--v2-text-muted, #786f66);
             }
           }
 

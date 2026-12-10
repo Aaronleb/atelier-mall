@@ -11,7 +11,7 @@
           >
             <uni-icons
               :type="state.showMoney ? 'eye-filled' : 'eye-slash-filled'"
-              color="#A57A55"
+              color="#545a50"
               size="20"
             />
           </button>
@@ -63,7 +63,7 @@
   onMounted(async () => {
     let { code, data } = await BrokerageApi.getBrokerageUserSummary();
     if (code === 0) {
-      state.summary = data || {}
+      state.summary = data || {};
     }
   });
 </script>
@@ -73,41 +73,45 @@
     width: 694rpx;
     margin: 0 auto;
     padding: 2rpx;
-    background: linear-gradient(180deg, #ffffff 0.88%, #fff9ec 100%);
-    border-radius: 12rpx;
+    background: #ffffff;
+    border: 1rpx solid #e7e1d8;
+    border-radius: 20rpx;
     z-index: 3;
     position: relative;
 
     .account-card-box {
-      background: #ffefd6;
+      background: #ffffff;
+      border-radius: 20rpx;
+      overflow: hidden;
 
       .card-box-header {
         padding: 0 30rpx;
         height: 72rpx;
-        box-shadow: 0px 2px 6px #f2debe;
+        box-shadow: none;
+        border-bottom: 1rpx solid #e7e1d8;
 
         .header-title {
           font-size: 24rpx;
           font-weight: 500;
-          color: #a17545;
+          color: #545a50;
           line-height: 30rpx;
         }
 
         .cicon-play-arrow {
-          color: #a17545;
+          color: #545a50;
           font-size: 24rpx;
           line-height: 30rpx;
         }
       }
 
       .card-content {
-        height: 190rpx;
-        background: #fdfae9;
+        min-height: 190rpx;
+        background: #f9f7f5;
 
         .item-title {
           font-size: 24rpx;
           font-weight: 500;
-          color: #cba67e;
+          color: #706963;
           line-height: 30rpx;
           margin-bottom: 24rpx;
         }
@@ -115,8 +119,8 @@
         .item-detail {
           font-size: 36rpx;
           font-family: OPPOSANS;
-          font-weight: bold;
-          color: #692e04;
+          font-weight: 600;
+          color: #332f2c;
           line-height: 30rpx;
         }
       }

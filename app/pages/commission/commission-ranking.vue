@@ -160,7 +160,7 @@
 
         .num {
           font-size: 51rpx;
-          font-weight: bold;
+          font-weight: 600;
           margin: 0 10rpx;
         }
       }
@@ -176,8 +176,8 @@
         height: 99rpx;
         border-bottom: 2.5rpx solid #f3f3f3;
         font-size: 30rpx;
-        font-weight: bold;
-        color: #999;
+        font-weight: 600;
+        color: var(--v2-text-muted, #786f66);
         line-height: 99rpx;
 
         .item.font-color {
@@ -199,7 +199,7 @@
           font-size: 28rpx;
 
           .num {
-            color: #666;
+            color: var(--v2-text-secondary, #605a54);
             flex: 0.08;
             display: flex;
             justify-content: flex-start;
@@ -224,7 +224,7 @@
           }
 
           .text {
-            color: #333;
+            color: var(--v2-text-primary, #2e2a27);
             flex: 0.5;
           }
 

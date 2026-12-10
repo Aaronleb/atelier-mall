@@ -1,6 +1,6 @@
 <!-- 商品评论的卡片 -->
 <template>
-  <view class="detail-comment-card bg-white">
+  <view class="detail-comment-card">
     <view class="card-header ss-flex ss-col-center ss-row-between ss-p-b-30">
       <view class="ss-flex ss-col-center">
         <view class="line"></view>
@@ -62,25 +62,31 @@
 
 <style lang="scss" scoped>
   .detail-comment-card {
-    margin: 0 20rpx 20rpx 20rpx;
-    padding: 20rpx 20rpx 0 20rpx;
+    margin: 20rpx 28rpx;
+    padding: 30rpx 28rpx 0;
+    border: 1rpx solid var(--v2-border-subtle);
+    border-radius: 8rpx 24rpx 24rpx 24rpx;
+    background: var(--v2-bg-card);
     .card-header {
       .line {
-        width: 6rpx;
-        height: 30rpx;
-        background: linear-gradient(180deg, var(--ui-BG-Main) 0%, var(--ui-BG-Main-gradient) 100%);
-        border-radius: 3rpx;
+        width: 28rpx;
+        height: 1px;
+        background: var(--v2-border-strong, #d3cabd);
+        border-radius: 0;
       }
 
       .title {
-        font-size: 30rpx;
-        font-weight: bold;
-        line-height: normal;
+        font-family: var(--v2-font-serif, serif);
+        font-size: 32rpx;
+        font-weight: 500;
+        letter-spacing: 2rpx;
+        line-height: 1.3;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .des {
         font-size: 24rpx;
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .more-btn {

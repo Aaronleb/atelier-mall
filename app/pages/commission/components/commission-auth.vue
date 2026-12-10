@@ -69,14 +69,14 @@
     }
     .notice-title {
       font-size: 35rpx;
-      font-weight: bold;
-      color: #333;
+      font-weight: 600;
+      color: var(--v2-text-primary, #2e2a27);
       margin-bottom: 28rpx;
     }
     .notice-detail {
       font-size: 28rpx;
       font-weight: 400;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       line-height: 36rpx;
       margin-bottom: 50rpx;
     }

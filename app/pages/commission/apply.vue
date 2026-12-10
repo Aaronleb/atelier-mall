@@ -179,7 +179,7 @@
 
   .status-title {
     font-size: 40rpx;
-    font-weight: 700;
+    font-weight: 600;
     color: #d8cfc4;
     margin-bottom: 12rpx;
   }

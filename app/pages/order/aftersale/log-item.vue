@@ -53,12 +53,12 @@
   .text {
     font-size: 28rpx;
     font-weight: 500;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
   }
   .richtext {
     font-size: 24rpx;
     font-weight: 500;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
     margin: 20rpx 0 0 0;
   }
   .content-img {
@@ -71,7 +71,7 @@
     font-size: 24rpx;
     font-family: OPPOSANS;
     font-weight: 400;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
     margin-bottom: 40rpx;
   }
 

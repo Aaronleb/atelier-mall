@@ -179,9 +179,10 @@
   // 购买按钮样式
   const buyStyle = computed(() => {
     if (btnBuy.type === 'text') {
-      // 文字按钮：线性渐变背景颜色
       return {
-        background: `linear-gradient(to right, ${btnBuy.bgBeginColor}, ${btnBuy.bgEndColor})`,
+        background: 'var(--v2-brand-forest, #263b32)',
+        border: '1rpx solid var(--v2-brand-forest, #263b32)',
+        color: 'var(--v2-text-on-dark, #f7f3ec)',
       };
     }
     if (btnBuy.type === 'img') {
@@ -292,15 +293,19 @@
 
     .cart-btn {
       position: absolute;
-      bottom: 18rpx;
-      right: 20rpx;
+      bottom: 24rpx;
+      right: 18rpx;
       z-index: 11;
-      height: 50rpx;
-      line-height: 50rpx;
-      padding: 0 20rpx;
-      border-radius: 25rpx;
-      font-size: 24rpx;
-      color: #fff;
+      min-width: 72rpx;
+      height: 48rpx;
+      line-height: 48rpx;
+      padding: 0 14rpx;
+      border-radius: 10rpx;
+      background: var(--v2-brand-forest);
+      border: 1rpx solid var(--v2-brand-forest);
+      font-size: 20rpx;
+      letter-spacing: 1rpx;
+      color: var(--v2-text-on-dark);
     }
   }
 </style>

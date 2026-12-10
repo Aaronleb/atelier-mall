@@ -58,7 +58,7 @@
 <style lang="scss" scoped>
   .nav-title {
     font-size: 36rpx;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
     text-align: center;
   }
 

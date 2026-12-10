@@ -1,13 +1,19 @@
-<!-- 装修组件：区块标题 -->
+<!-- 装修组件：区块标题（英文眉题 + 中文标题 + 更多） -->
 <template>
   <view class="section-title">
-    <view class="left">
-      <view class="bar"></view>
-      <text class="title">{{ data.title }}</text>
-      <text class="sub" v-if="data.subtitle">{{ data.subtitle }}</text>
+    <view class="section-title__left">
+      <text class="section-title__title">{{ data.title }}</text>
+      <view v-if="data.subtitle" class="section-title__rule"></view>
+      <text v-if="data.subtitle" class="section-title__sub">{{ data.subtitle }}</text>
     </view>
-    <view class="more" v-if="data.more && data.url" @tap="sheep.$router.go(data.url)">
-      {{ data.more }} ›
+    <view
+      v-if="data.more && data.url"
+      class="section-title__more"
+      hover-class="section-title__more--hover"
+      @tap="sheep.$router.go(data.url)"
+    >
+      <text>{{ data.more }}</text>
+      <text class="section-title__arrow">›</text>
     </view>
   </view>
 </template>
@@ -22,19 +28,67 @@
 <style lang="scss" scoped>
   .section-title {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    padding: 24rpx 32rpx 16rpx;
+    padding: 48rpx var(--v2-gutter) 24rpx;
   }
-  .left { display: flex; align-items: center; }
-  .bar {
-    width: 6rpx;
-    height: 28rpx;
-    background: var(--v2-brand-olive, #70776b);
-    border-radius: 3rpx;
-    margin-right: 14rpx;
+
+  .section-title__left {
+    display: flex;
+    align-items: baseline;
+    flex: 1;
+    min-width: 0;
   }
-  .title { font-size: 32rpx; color: var(--v2-text-primary, #332f2c); font-weight: 600; letter-spacing: 1rpx; font-family: var(--v2-font-serif); }
-  .sub { font-size: 20rpx; color: var(--v2-text-muted, #8a827b); margin-left: 14rpx; }
-  .more { font-size: 22rpx; color: var(--v2-text-secondary, #6e6761); }
+
+  .section-title__title {
+    flex-shrink: 0;
+    font-family: var(--v2-font-serif);
+    font-size: 38rpx;
+    line-height: 1.25;
+    font-weight: var(--v2-fw-medium);
+    color: var(--v2-text-primary);
+    letter-spacing: 2rpx;
+  }
+
+  /* 中文标题与英文副题之间用一根短细线过渡，替代堆叠式眉题 */
+  .section-title__rule {
+    width: 24rpx;
+    height: 2rpx;
+    background-color: var(--v2-brand-brass);
+    margin: 0 16rpx;
+    transform: translateY(-6rpx);
+    flex-shrink: 0;
+  }
+
+  .section-title__sub {
+    font-size: var(--v2-fs-eyebrow);
+    line-height: 1.2;
+    font-weight: var(--v2-fw-medium);
+    letter-spacing: var(--v2-ls-wider);
+    text-transform: uppercase;
+    color: var(--v2-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .section-title__more {
+    display: flex;
+    align-items: center;
+    min-height: 64rpx;
+    padding-left: 20rpx;
+    font-size: var(--v2-fs-caption);
+    color: var(--v2-text-secondary);
+    letter-spacing: 1rpx;
+  }
+
+  .section-title__more--hover {
+    color: var(--v2-text-primary);
+  }
+
+  .section-title__arrow {
+    margin-left: 6rpx;
+    font-size: 26rpx;
+    line-height: 1;
+  }
 </style>

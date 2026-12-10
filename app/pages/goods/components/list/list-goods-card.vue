@@ -87,7 +87,7 @@
 
     .md-goods-title {
       font-size: 26rpx;
-      color: #333;
+      color: var(--v2-text-primary, #2e2a27);
     }
     .md-goods-subtitle {
       background-color: var(--ui-BG-Main-tag);

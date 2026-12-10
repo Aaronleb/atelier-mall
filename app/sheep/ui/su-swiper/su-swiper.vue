@@ -28,6 +28,7 @@
               width="100%"
               height="100%"
               @load="onImgLoad"
+              @error="onImgError(index)"
             ></image>
             <su-video
               v-else
@@ -89,6 +90,8 @@
   import { reactive, computed } from 'vue';
   import sheep from '@/sheep';
   import { clone } from '@/sheep/helper/lodash';
+
+  const emits = defineEmits(['image-error']);
 
   // 数据
   const state = reactive({
@@ -264,6 +267,10 @@
   });
 
   // 计算轮播图片最大高度
+  function onImgError(index) {
+    emits('image-error', { index });
+  }
+
   function onImgLoad(e) {
     if (props.height === 0) {
       let newHeight = (e.detail.height / e.detail.width) * 750;

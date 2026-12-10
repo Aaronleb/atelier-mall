@@ -374,7 +374,7 @@
     .num-title {
       font-size: 24rpx;
       font-weight: 400;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 
@@ -414,7 +414,7 @@
     .countdown-title {
       font-size: 28rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
 
       .cicon-check-round {
         color: #42b111;
@@ -482,7 +482,7 @@
     height: 70rpx;
     border: 2rpx solid #dfdfdf;
     border-radius: 35rpx;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
     font-weight: 500;
     font-size: 26rpx;
     line-height: normal;
@@ -493,7 +493,7 @@
     height: 70rpx;
     background: #dddddd;
     border-radius: 35rpx;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
     font-weight: 500;
     font-size: 28rpx;
     line-height: normal;
@@ -533,7 +533,7 @@
     .right-forwrad-icon {
       font-size: 28rpx;
       font-weight: 500;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 </style>

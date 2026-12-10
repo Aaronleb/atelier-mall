@@ -207,7 +207,7 @@
   }
 
   .ui-picker__title {
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .ui-picker-body {
@@ -222,7 +222,7 @@
     align-items: center;
     justify-content: center;
     font-size: 32rpx;
-    color: #333;
+    color: var(--v2-text-primary, #2e2a27);
     padding: 0 8rpx;
   }
 

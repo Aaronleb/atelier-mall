@@ -115,7 +115,7 @@
     .qr-empty-sub {
       margin-top: 10rpx;
       font-size: 24rpx;
-      color: #999;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 
@@ -160,7 +160,7 @@
     .note-item {
       margin-top: 8rpx;
       font-size: 24rpx;
-      color: #666;
+      color: var(--v2-text-secondary, #605a54);
     }
   }
 </style>

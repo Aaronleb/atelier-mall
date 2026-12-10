@@ -35,26 +35,26 @@
 
 <style lang="scss" scoped>
   .detail-cell-wrap {
-    padding: 10rpx 20rpx;
-    // min-height: 60rpx;
+    min-height: 100rpx;
+    padding: 0 24rpx;
 
     .label-text {
-      font-size: 28rpx;
-      font-weight: 500;
-      color: $dark-9;
-      margin-right: 38rpx;
+      font-size: 25rpx;
+      font-weight: 400;
+      color: var(--v2-text-muted, #786f66);
+      margin-right: 32rpx;
     }
 
     .cell-content {
-      font-size: 28rpx;
+      font-size: 27rpx;
       font-weight: 500;
-      color: $dark-6;
+      color: var(--v2-brand-forest);
     }
 
     .right-forwrad-icon {
       font-size: 28rpx;
       font-weight: 500;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 </style>

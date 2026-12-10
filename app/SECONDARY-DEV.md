@@ -1,6 +1,6 @@
 # 二次开发指南（yudao-mall-uniapp）
 
-> 前提：**不购买芋道知识星球**，商城后端 SQL 用不了，前端单独维护、后端自建或另选。
+> 前提：**不购买杯间酒里知识星球**，商城后端 SQL 用不了，前端单独维护、后端自建或另选。
 > 本机运行方式见 [RUNNING.md](./RUNNING.md)。
 
 ---
@@ -11,7 +11,7 @@
 |---|---|---|
 | 前端源码 | ✅ MIT，可商用、可闭源 | 58 个页面、10 个分包、131 个接口定义都是完整的 |
 | 小程序构建 | ✅ 通过 | `pnpm build:mp-weixin` 产出 `dist/build/mp-weixin` |
-| 后端代码 | ✅ MIT | ruoyi-vue-pro，含 mall 模块代码 |
+| 后端代码 | ✅ MIT | atelier-mall，含 mall 模块代码 |
 | 商城建表 SQL | ❌ 付费 | 星球附件 `mall-2025-05-12.sql.zip`，注明「仅星球成员可使用和商用」 |
 | 后端演示数据 | ❌ 无 | 官方演示接口 `api-dashboard.yudao.iocoder.cn` 已 404 |
 | 结论 | 前端可直接二次开发 | 后端两种选择：① 自己按契约实现 ② 换 lilishop 等 SQL 自带的后端 |
@@ -110,7 +110,7 @@ request({
 - **A. 兼容契约（推荐，零改动前端）**：后端加 `/app-api` 前缀，统一响应包装 + 分页结构 + 401 语义，接口路径尽量沿用附录 A 的命名。
 - **B. 改前端适配层**：保留 `sheep/api/*` 的函数签名，把内部 `url` 换掉，页面不用动。
 
-如果后端是 RuoYi 体系，A 方案通常只需写一个 `@RestControllerAdvice` 做响应包装 + 一个 `/app-api/**` 的路径前缀。
+如果后端是 Atelier 体系，A 方案通常只需写一个 `@RestControllerAdvice` 做响应包装 + 一个 `/app-api/**` 的路径前缀。
 
 ---
 

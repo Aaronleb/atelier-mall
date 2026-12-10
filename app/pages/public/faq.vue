@@ -65,7 +65,7 @@
     .title {
       font-size: 28rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       line-height: 30rpx;
       max-width: 688rpx;
     }
@@ -112,7 +112,7 @@
 
     .text {
       font-size: 26rpx;
-      color: #666666;
+      color: var(--v2-text-secondary, #605a54);
     }
   }
 </style>

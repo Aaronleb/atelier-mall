@@ -136,7 +136,7 @@
   }
 
   .poster-title {
-    color: #999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   // 分享海报
@@ -155,7 +155,7 @@
       border-radius: 35rpx;
       font-size: 28rpx;
       font-weight: 500;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .save-btn {

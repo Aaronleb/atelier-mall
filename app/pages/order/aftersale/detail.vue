@@ -336,7 +336,7 @@
 
       .copy-btn {
         background: #eeeeee;
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
         border-radius: 20rpx;
         width: 75rpx;
         height: 40rpx;
@@ -344,12 +344,12 @@
       }
 
       .item-title {
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
         font-size: 28rpx;
       }
 
       .item-content {
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
         font-size: 28rpx;
       }
     }

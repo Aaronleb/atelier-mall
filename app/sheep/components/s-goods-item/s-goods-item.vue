@@ -134,6 +134,7 @@
       height: 164rpx;
       border-radius: 10rpx;
       overflow: hidden;
+      background: #f1ede8;
 
       .order-img {
         width: 164rpx;
@@ -157,13 +158,15 @@
     .title-text {
       font-size: 28rpx;
       font-weight: 500;
-      line-height: 40rpx;
+      letter-spacing: 0.5rpx;
+      line-height: 1.45;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .spec-text {
       font-size: 24rpx;
       font-weight: 400;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -173,16 +176,19 @@
     }
 
     .price-text {
-      font-size: 24rpx;
-      font-weight: 500;
-      font-family: OPPOSANS;
+      font-size: 28rpx;
+      font-weight: 600;
+      letter-spacing: 0;
+      font-family: var(--v2-font-num);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum' 1;
     }
 
     .total-text {
       font-size: 24rpx;
       font-weight: 400;
       line-height: 24rpx;
-      color: $dark-9;
+      color: var(--v2-text-muted, #786f66);
       margin-left: 8rpx;
     }
   }

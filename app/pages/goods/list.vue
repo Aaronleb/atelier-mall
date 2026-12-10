@@ -517,7 +517,7 @@
     .filter-item {
       font-size: 28rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       line-height: normal;
       margin-bottom: 24rpx;
 

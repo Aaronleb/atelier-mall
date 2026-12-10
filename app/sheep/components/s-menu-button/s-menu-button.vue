@@ -253,7 +253,7 @@
 
 		.menu-title {
 			font-size: 24rpx;
-			color: #333;
+			color: var(--v2-text-primary, #2e2a27);
 		}
 	}
 

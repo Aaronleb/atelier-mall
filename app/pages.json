@@ -819,8 +819,8 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "ATELIER 商城",
-		"navigationBarBackgroundColor": "#FFFFFF",
-		"backgroundColor": "#FFFFFF",
+		"navigationBarBackgroundColor": "#F7F3EC",
+		"backgroundColor": "#F7F3EC",
 		"navigationStyle": "custom",
 		"mp-alipay": {
 			"titleImage": "",

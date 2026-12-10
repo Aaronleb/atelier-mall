@@ -169,13 +169,13 @@
 
     .md-goods-title {
       font-size: 26rpx;
-      color: #333;
+      color: var(--v2-text-primary, #2e2a27);
       width: 100%;
     }
     .md-goods-subtitle {
       font-size: 24rpx;
       font-weight: 400;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
   }
   .sl-goods-card {
@@ -222,13 +222,13 @@
 
     .sl-goods-title {
       font-size: 26rpx;
-      color: #333;
+      color: var(--v2-text-primary, #2e2a27);
       width: 100%;
     }
     .sl-goods-subtitle {
       font-size: 24rpx;
       font-weight: 400;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
   }
 </style>

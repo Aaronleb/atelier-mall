@@ -136,7 +136,7 @@
       height: 280rpx;
       text-align: center;
       font-size: 24rpx;
-      color: #333;
+      color: var(--v2-text-primary, #2e2a27);
       display: flex;
       flex-direction: column;
       align-items: center;

@@ -113,8 +113,8 @@
       justify-content: center;
       font-size: 36rpx;
       height: 80rpx;
-      font-weight: bold;
-      color: #333333;
+      font-weight: 600;
+      color: var(--v2-text-primary, #2e2a27);
     }
   }
 
@@ -143,13 +143,13 @@
       height: 150rpx;
       font-size: 26rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       overflow: hidden;
     }
 
     .cicon-forward {
       font-size: 28rpx;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
       margin: 0 auto;
     }
   }
@@ -188,7 +188,7 @@
     height: 70rpx;
     line-height: 70rpx;
     font-size: 25rpx;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
 
   .model-content-tag2 {
@@ -220,7 +220,7 @@
     height: 150rpx;
     font-size: 26rpx;
     font-weight: 500;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
     overflow: hidden;
   }
 
@@ -251,6 +251,6 @@
     font-size: 25rpx;
     line-height: 300rpx;
     text-align: center;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>

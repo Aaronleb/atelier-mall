@@ -243,20 +243,20 @@
   :deep() {
     .uni-forms-item__label .label-text {
       font-size: 28rpx !important;
-      color: #333333 !important;
+      color: var(--v2-text-primary, #2e2a27)!important;
       line-height: normal !important;
     }
 
     .uni-easyinput__content-input {
       font-size: 28rpx !important;
-      color: #333333 !important;
+      color: var(--v2-text-primary, #2e2a27)!important;
       line-height: normal !important;
       padding-left: 0 !important;
     }
 
     .uni-easyinput__content-textarea {
       font-size: 28rpx !important;
-      color: #333333 !important;
+      color: var(--v2-text-primary, #2e2a27)!important;
       line-height: normal !important;
       margin-top: 8rpx !important;
     }
@@ -270,7 +270,7 @@
     }
 
     .is-disabled {
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
   }
 
@@ -281,7 +281,7 @@
 
     .default-box-title {
       font-size: 28rpx;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       line-height: normal;
     }
   }

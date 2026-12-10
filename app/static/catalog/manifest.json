@@ -1,0 +1,77 @@
+[
+  {
+    "product": "云雾之湾长相思白葡萄酒 2025",
+    "localPath": "/static/catalog/cloudy-bay-sauvignon-blanc-2025.jpg",
+    "sourcePage": "https://www.cloudybay.com/en-us/our-wines/sauvignon-blanc-2025",
+    "sourceImage": "https://www.cloudybay.com/sites/default/files/styles/wine_gallery_m_/public/node/wine/field_gallery/SB-1800x1568_5.jpg.webp?itok=vSFFGUH1&akamai=2bd0248072732791b32a5c591716ce2b",
+    "collectedAt": "2026-12-10",
+    "bytes": 38124,
+    "sha256": "0925948a955f45293811aae173b2d45558d1c35a2b1513615eba4eebcf8bd2e4",
+    "bannerPath": "/static/catalog/banner-cloudy-bay-sauvignon-blanc-2025.jpg"
+  },
+  {
+    "product": "蚝湾马尔堡霞多丽白葡萄酒",
+    "localPath": "/static/catalog/oyster-bay-chardonnay.jpg",
+    "sourcePage": "https://www.oysterbaywines.com/us/our-wines/marlborough-chardonnay/",
+    "sourceImage": "https://www.oysterbaywines.com/imager/products/939037/CH-25-wGlass-Blue-gradient-1980x1988px_faedadb1f37a0d7b872d9546b86023b4.jpg",
+    "collectedAt": "2026-12-10",
+    "bytes": 30068,
+    "sha256": "543240a7ff807b6e254f47b655d9412184cac51c1dd2930ed0cde2989df68fa0"
+  },
+  {
+    "product": "木桐嘉棣纳坦长相思白葡萄酒 2024",
+    "localPath": "/static/catalog/mouton-cadet-blanc-nathan-2024.jpg",
+    "sourcePage": "https://www.moutoncadet.com/en/vins/mouton-cadet-blanc-x-nathan/",
+    "sourceImage": "https://www.moutoncadet.com/wp-content/uploads/2024/03/Mouton-Cadet-Blanc-x-Nathan-2024-75cl.png",
+    "collectedAt": "2026-12-10",
+    "bytes": 43920,
+    "sha256": "4539952134a78561a720b4be7ddca4b98a356fb616a34b0f15c4598c118ee4f7"
+  },
+  {
+    "product": "木桐嘉棣玛蒂尔德桃红葡萄酒",
+    "localPath": "/static/catalog/mouton-cadet-rose-mathilde.jpg",
+    "sourcePage": "https://www.moutoncadet.com/en/vins/mouton-cadet-rose-x-mathilde/",
+    "sourceImage": "https://www.moutoncadet.com/wp-content/uploads/2023/12/MOUTON-CADET-ROSE-x-Mathilde-2024-75cl-1-1-460x1500.png",
+    "collectedAt": "2026-12-10",
+    "bytes": 38480,
+    "sha256": "53a62f1614db1ba62a87a2a2cc087a06193c7a438d4c0c27811c31900ace36a5"
+  },
+  {
+    "product": "酩悦皇室干型香槟",
+    "localPath": "/static/catalog/moet-imperial-brut.jpg",
+    "sourcePage": "https://www.moet.com/en-ca/moet-imperial",
+    "sourceImage": "https://www.moet.com/sites/default/files/2024-01/Moet-imperial-Bottle.png",
+    "collectedAt": "2026-12-10",
+    "bytes": 31310,
+    "sha256": "456a63976c17ef488a14f469383a42bb60a0bb2ee066da75b1545d034d1df565",
+    "bannerPath": "/static/catalog/banner-moet-imperial-brut.jpg"
+  },
+  {
+    "product": "奔富寇兰山西拉赤霞珠红葡萄酒 2023",
+    "localPath": "/static/catalog/penfolds-koonunga-hill-2023.jpg",
+    "sourcePage": "https://www.penfolds.com/en-au/koonunga-hill-shiraz-cabernet-2023-8102789.html",
+    "sourceImage": "https://www.penfolds.com/dw/image/v2/BDBN_PRD/on/demandware.static/-/Sites-twe-master-catalog/default/dw1f39ffbc/images/Penfolds/Koonunga%20Hill/PEN%202023%20KHill%20ShzCab%20SouthAus%20750%20FB%20SC.png?sw=900&sh=1350&sm=fit",
+    "collectedAt": "2026-12-10",
+    "bytes": 30205,
+    "sha256": "4cc7cf63172b1888222fd166faf8c27fa7662f418d81667d51022af9799d2215",
+    "bannerPath": "/static/catalog/banner-penfolds-koonunga-hill-2023.jpg"
+  },
+  {
+    "product": "瑞格尔侯爵珍藏红葡萄酒",
+    "localPath": "/static/catalog/marques-de-riscal-reserva.jpg",
+    "sourcePage": "https://tienda.marquesderiscal.com/marques-de-riscal-reserva",
+    "sourceImage": "https://tienda.marquesderiscal.com/media/catalog/product/e/d/edit_marque_s_de_riscal_reserva_copia.jpg",
+    "collectedAt": "2026-12-10",
+    "bytes": 103759,
+    "sha256": "6217cd0b0fc3a672eda4de79b8161334dc0c0044d0865d78f97cbca3b8e3b303"
+  },
+  {
+    "product": "木桐嘉棣波尔多红葡萄酒",
+    "localPath": "/static/catalog/mouton-cadet-rouge.jpg",
+    "sourcePage": "https://www.moutoncadet.com/en/vins/mouton-cadet-rouge/",
+    "sourceImage": "https://www.moutoncadet.com/wp-content/uploads/2023/11/MC-ICO-RGE-23-HVE1150x344-px-448x1500.png",
+    "collectedAt": "2026-12-10",
+    "bytes": 29152,
+    "sha256": "5acc4363b9f398aa605863ad6bf34ee6805f8dc93b1b6e65e6bb01a59b082417"
+  }
+]

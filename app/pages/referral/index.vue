@@ -234,7 +234,7 @@
 
   .code-text {
     font-size: 40rpx;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 4rpx;
     color: #d8cfc4;
   }
@@ -297,7 +297,7 @@
 
   .stat-value {
     font-size: 36rpx;
-    font-weight: 700;
+    font-weight: 600;
     color: #332f2c;
     margin-bottom: 6rpx;
   }

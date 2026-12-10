@@ -144,7 +144,7 @@
 <style lang="scss" scoped>
   .highlight {
     color: red; /* 高亮颜色 */
-    font-weight: bold;
+    font-weight: 600;
   }
 
   .swiper-box {
@@ -168,10 +168,10 @@
       font-size: 28rpx;
       font-weight: 500;
       width: 490rpx;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
 
       .warning-color {
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
       }
     }
   }
@@ -212,14 +212,14 @@
     .log-content-msg {
       .log-msg-title {
         font-size: 28rpx;
-        font-weight: bold;
-        color: #333333;
+        font-weight: 600;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .log-msg-desc {
         font-size: 24rpx;
         font-weight: 400;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
         line-height: 36rpx;
       }
 

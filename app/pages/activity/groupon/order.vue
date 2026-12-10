@@ -187,7 +187,7 @@
         border-radius: 33rpx;
         font-size: 26rpx;
         font-weight: 400;
-        color: #999999;
+        color: var(--v2-text-muted, #786f66);
         margin-right: 20rpx;
       }
       .tool-btn {
@@ -226,7 +226,7 @@
   .num-title {
     font-size: 24rpx;
     font-weight: 400;
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
   .warning-color {
     color: #faad14;

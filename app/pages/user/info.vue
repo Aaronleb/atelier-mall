@@ -319,7 +319,7 @@
 
     .uni-list-item__content-title {
       font-size: 28rpx !important;
-      color: #333333 !important;
+      color: var(--v2-text-primary, #2e2a27)!important;
       line-height: normal !important;
     }
 
@@ -328,7 +328,7 @@
     }
 
     .is-disabled {
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
   }
 
@@ -340,13 +340,13 @@
     font-size: 28rpx;
     font-weight: 500;
     line-height: normal;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
   }
 
   .title-box {
     font-size: 28rpx;
     font-weight: 500;
-    color: #666666;
+    color: var(--v2-text-secondary, #605a54);
     line-height: 100rpx;
   }
 
@@ -409,7 +409,7 @@
 
     .list-name {
       font-size: 28rpx;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .info {
@@ -423,7 +423,7 @@
       .name {
         font-size: 28rpx;
         font-weight: 400;
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
       }
     }
 
@@ -441,7 +441,7 @@
         height: 100%;
         border-radius: 25rpx;
         background: #f4f4f4;
-        color: #999999;
+        color: var(--v2-text-muted, #786f66);
       }
       .relieve-btn {
         width: 100%;
@@ -456,7 +456,7 @@
   .list-border {
     font-size: 28rpx;
     font-weight: 400;
-    color: #333333;
+    color: var(--v2-text-primary, #2e2a27);
     border-bottom: 2rpx solid #eeeeee;
   }
 

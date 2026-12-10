@@ -1,27 +1,20 @@
 <!-- 分销：商菜单栏 -->
 <template>
   <view class="menu-box ss-flex-col">
-    <view class="header-box">
-      <image class="header-bg" :src="sheep.$url.static('/static/img/shop/commission/title1.png')" />
-      <view class="ss-flex header-title">
-        <view class="title">功能专区</view>
-        <text class="cicon-forward"></text>
-      </view>
+    <view class="section-heading">
+      <text class="title">推广工具</text>
+      <text class="subtitle">单层推广 · 佣金独立核算</text>
     </view>
     <view class="menu-list ss-flex ss-flex-wrap">
-      <view
-        v-for="(item, index) in state.menuList"
-        :key="index"
-        class="item-box ss-flex-col ss-col-center"
+      <button
+        v-for="item in state.menuList"
+        :key="item.title"
+        class="item-box ss-reset-button ss-flex-col ss-col-center"
         @tap="sheep.$router.go(item.path)"
       >
-        <image
-          class="menu-icon ss-m-b-10"
-          :src="sheep.$url.static(item.img)"
-          mode="aspectFill"
-        ></image>
-        <view>{{ item.title }}</view>
-      </view>
+        <view class="menu-icon ss-m-b-10">{{ item.short }}</view>
+        <view class="menu-title">{{ item.title }}</view>
+      </button>
     </view>
   </view>
 </template>
@@ -32,24 +25,23 @@
 
   const state = reactive({
     menuList: [
-      // V2 严格单层团长推广：隐藏多级“我的团队”入口（FR-080）
       {
-        img: '/static/img/shop/commission/commission_icon2.png',
+        short: '佣',
         title: '佣金明细',
         path: '/pages/commission/wallet',
       },
       {
-        img: '/static/img/shop/commission/commission_icon3.png',
+        short: '单',
         title: '推广订单',
         path: '/pages/commission/order',
       },
       {
-        img: '/static/img/shop/commission/commission_icon4.png',
+        short: '品',
         title: '推广商品',
         path: '/pages/commission/goods',
       },
       {
-        img: '/static/img/shop/commission/commission_icon7.png',
+        short: '享',
         title: '邀请海报',
         path: 'action:showShareModal',
       },
@@ -59,67 +51,64 @@
 
 <style lang="scss" scoped>
   .menu-box {
-    margin: 0 auto;
-    width: 690rpx;
-    margin-bottom: 20rpx;
-    margin-top: 20rpx;
-    border-radius: 12rpx;
+    margin: 28rpx auto;
+    width: 694rpx;
     z-index: 3;
     position: relative;
   }
 
-  .header-box {
-    width: 690rpx;
-    height: 76rpx;
-    position: relative;
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+  }
 
-    .header-bg {
-      width: 690rpx;
-      height: 76rpx;
-    }
+  .title {
+    font-family: 'Songti SC', 'STSong', serif;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #332f2c;
+  }
 
-    .header-title {
-      position: absolute;
-      left: 20rpx;
-      top: 24rpx;
-    }
-
-    .title {
-      font-size: 28rpx;
-      font-weight: 500;
-      color: #ffffff;
-      line-height: 30rpx;
-    }
-
-    .cicon-forward {
-      font-size: 30rpx;
-      font-weight: 400;
-      color: #ffffff;
-      line-height: 30rpx;
-    }
+  .subtitle {
+    font-size: 22rpx;
+    color: #706963;
   }
 
   .menu-list {
-    padding: 50rpx 0 10rpx 0;
-    background: #fdfae9;
-    border-radius: 0 0 12rpx 12rpx;
+    padding: 32rpx 0 12rpx;
+    background: #ffffff;
+    border: 1rpx solid #e7e1d8;
+    border-radius: 20rpx;
   }
 
   .item-box {
     width: 25%;
-    margin-bottom: 40rpx;
+    min-height: 144rpx;
+    margin-bottom: 20rpx;
+    background: transparent;
+    color: #4d4844;
+    line-height: 1.4;
   }
 
   .menu-icon {
-    width: 68rpx;
-    height: 68rpx;
-    background: #ffffff;
-    border-radius: 50%;
+    width: 72rpx;
+    height: 72rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef0ec;
+    border: 1rpx solid #d8cfc4;
+    border-radius: 22rpx;
+    color: #545a50;
+    font-family: 'Songti SC', 'STSong', serif;
+    font-size: 30rpx;
+    font-weight: 600;
   }
 
   .menu-title {
-    font-size: 26rpx;
+    font-size: 24rpx;
     font-weight: 500;
-    color: #ffffff;
   }
 </style>

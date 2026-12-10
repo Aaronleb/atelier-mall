@@ -258,7 +258,7 @@
       .money-text {
         color: $red;
         font-size: 46rpx;
-        font-weight: bold;
+        font-weight: 600;
         font-family: OPPOSANS;
 
         &::before {
@@ -287,7 +287,7 @@
       .pay-title {
         font-size: 26rpx;
         font-weight: 500;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
       }
 
       .pay-tip {
@@ -300,7 +300,7 @@
       }
       .disabled-pay-item {
         .pay-title {
-          color: #999999;
+          color: var(--v2-text-muted, #786f66);
         }
       }
 
@@ -320,7 +320,7 @@
     }
     .disabled-btn {
       background: #e5e5e5;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .past-due-btn {

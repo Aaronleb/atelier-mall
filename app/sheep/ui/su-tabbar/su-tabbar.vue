@@ -202,11 +202,11 @@
     &__content {
       display: flex;
       flex-direction: column;
-      background-color: #fff;
-      box-shadow: 0px -2px 4px 0px rgba(51, 51, 51, 0.06);
+      background-color: var(--v2-bg-card);
+      box-shadow: 0 -1rpx 0 var(--v2-border-subtle);
 
       &__item-wrapper {
-        height: 50px;
+        height: 54px;
         display: flex;
         justify-content: space-around;
         align-items: center;

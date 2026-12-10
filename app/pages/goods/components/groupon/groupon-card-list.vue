@@ -89,7 +89,7 @@
     .join-activity {
       font-size: 28rpx;
       font-weight: 500;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
 
       .cicon-forward {
         font-weight: 400;
@@ -106,14 +106,14 @@
     .user-nickname {
       font-size: 28rpx;
       font-weight: 500;
-      color: #333333;
+      color: var(--v2-text-primary, #2e2a27);
       width: 160rpx;
     }
 
     .title {
       font-size: 24rpx;
       font-weight: 500;
-      color: #666666;
+      color: var(--v2-text-secondary, #605a54);
 
       .num {
         color: #ff6000;
@@ -123,7 +123,7 @@
     .end-time {
       font-size: 24rpx;
       font-weight: 500;
-      color: #999999;
+      color: var(--v2-text-muted, #786f66);
     }
 
     .go-btn {

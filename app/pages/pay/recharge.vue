@@ -174,7 +174,7 @@
     .input-label {
       font-size: 30rpx;
       font-weight: 500;
-      color: #333;
+      color: var(--v2-text-primary, #2e2a27);
     }
 
     .unit {

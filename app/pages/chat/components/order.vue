@@ -54,18 +54,18 @@
       .discounts-title {
         font-size: 24rpx;
         line-height: normal;
-        color: #999999;
+        color: var(--v2-text-muted, #786f66);
       }
 
       .discounts-money {
         font-size: 24rpx;
         line-height: normal;
-        color: #999;
+        color: var(--v2-text-muted, #786f66);
         font-family: OPPOSANS;
       }
 
       .pay-color {
-        color: #333;
+        color: var(--v2-text-primary, #2e2a27);
       }
     }
     .order-card-footer {
@@ -84,13 +84,13 @@
       }
 
       .more-btn {
-        color: $dark-9;
+        color: var(--v2-text-muted, #786f66);
         font-size: 24rpx;
       }
 
       .content {
         width: 154rpx;
-        color: #333333;
+        color: var(--v2-text-primary, #2e2a27);
         font-size: 26rpx;
         font-weight: 500;
       }
@@ -109,6 +109,6 @@
   }
 
   .info-color {
-    color: #999999;
+    color: var(--v2-text-muted, #786f66);
   }
 </style>
