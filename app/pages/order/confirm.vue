@@ -101,6 +101,18 @@
               </checkbox-group>
             </view>
           </view>
+          <!-- 安全态：mall_v2_rule_config.frozen=0 时后端会拦截积分抵扣，需明确告知用户而不是静默不生效 -->
+          <view
+            class="order-item point-tip"
+            v-if="
+              state.pointStatus &&
+              !(state.orderInfo.price && state.orderInfo.price.pointPrice > 0)
+            "
+          >
+            <text class="text-gray ss-font-24">
+              积分抵扣待运营确认后生效，本单暂不参与抵扣
+            </text>
+          </view>
           <view
             class="order-item ss-flex ss-col-center ss-row-between"
             v-if="
@@ -606,6 +618,12 @@
     margin: 0 4rpx;
   }
 
+  .order-item.point-tip {
+    height: auto;
+    padding-bottom: 16rpx;
+    justify-content: flex-start;
+  }
+
   .order-item {
     height: 80rpx;
 
@@ -613,7 +631,6 @@
       font-size: 28rpx;
       font-weight: 400;
     }
-
     .item-value {
       font-size: 28rpx;
       font-weight: 500;

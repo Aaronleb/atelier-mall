@@ -1,0 +1,13 @@
+{
+  "name": "atelier-mall-mp-ui-audit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "杯间酒里小程序 UI 自动化巡检（miniprogram-automator）",
+  "scripts": {
+    "happy": "node run-happy-path.js",
+    "nav": "node run-nav-probe.js"
+  },
+  "dependencies": {
+    "miniprogram-automator": "^0.13.0"
+  }
+}

@@ -144,7 +144,9 @@
   });
 
   const state = reactive({
-    style: 'second_one', // first_one（一级 - 样式一）, first_two（二级 - 样式二）, second_one（二级）
+    // 目前 product_category 只有一级分类（parentId 全为 0），second_one 二级样式无内容可渲染，
+    // 因此默认使用一级样式 first_one 直接展示当前分类下的商品。
+    style: 'first_one', // first_one（一级 - 样式一）, first_two（二级 - 样式二）, second_one（二级）
     categoryList: [], // 商品分类树
     activeMenu: 0, // 选中的一级菜单，在 categoryList 的下标
     categoryStatus: 'loading', // loading | ready | empty | error

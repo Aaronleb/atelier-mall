@@ -50,7 +50,7 @@ home = {
         {"id": "MenuGrid", "property": {
             "column": 4, "border": False, "space": 4,
             "list": [
-                menu_item("新品首发", "cat1.png", "/pages/index/search?keyword=新品"),
+                menu_item("新品首发", "cat1.png", "/pages/goods/list"),
                 menu_item("礼赠臻选", "cat2.png", "/pages/gift/index"),
                 menu_item("会员中心", "cat3.png", "/pages/index/user"),
                 menu_item("全部分类", "cat4.png", "/pages/index/category"),
