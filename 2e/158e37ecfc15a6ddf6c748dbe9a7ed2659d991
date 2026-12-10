@@ -1,0 +1,38 @@
+server/yudao-module-mall/yudao-module-promotion/src/test/java/cn/iocoder/yudao/module/promotion/service/diy/DiyPageServiceImplTest.java
+  h_6d5d227c7546e9 10-11,14,44-48
+server/yudao-module-mall/yudao-module-promotion/src/test/java/cn/iocoder/yudao/module/promotion/service/diy/DiyTemplateServiceImplTest.java
+  h_6d5d227c7546e9 12-13,17,57-60
+server/yudao-module-mall/yudao-module-promotion/src/test/resources/sql/create_tables.sql
+  h_6d5d227c7546e9 301-304
+server/yudao-module-mall/yudao-module-trade/src/test/java/cn/iocoder/yudao/module/trade/service/aftersale/AfterSaleServiceImplUnitTest.java
+  h_6d5d227c7546e9 123,125-127,132-133,141-142
+server/yudao-module-mall/yudao-module-trade/src/test/java/cn/iocoder/yudao/module/trade/service/brokerage/BrokerageRecordServiceImplTest.java
+  h_6d5d227c7546e9 8,67-70,123-124
+server/yudao-module-mall/yudao-module-trade/src/test/java/cn/iocoder/yudao/module/trade/service/order/TradeOrderUpdateServiceImplUnitTest.java
+  h_6d5d227c7546e9 16,77-78,176
+server/yudao-module-mall/yudao-module-trade/src/test/java/cn/iocoder/yudao/module/trade/service/order/TradeOrderUpdateServiceTest.java
+  h_6d5d227c7546e9 38,46,65,119-122,152,317,326-330,348,368,380,382,404
+server/yudao-module-mall/yudao-module-trade/src/test/java/cn/iocoder/yudao/module/trade/service/price/calculator/TradePointUsePriceCalculatorTest.java
+  h_6d5d227c7546e9 114,204
+server/yudao-module-mall/yudao-module-trade/src/test/resources/sql/create_tables.sql
+  h_6d5d227c7546e9 61-67
+server/yudao-module-member/src/test/java/cn/iocoder/yudao/module/member/service/point/MemberPointRecordServiceImplTest.java
+  h_6d5d227c7546e9 76-77
+server/yudao-module-member/src/test/resources/sql/create_tables.sql
+  h_6d5d227c7546e9 25-32,62-65,140
+server/yudao-module-pay/src/main/java/cn/iocoder/yudao/module/pay/dal/mysql/refund/PayRefundMapper.java
+  h_6d5d227c7546e9 27-33
+server/yudao-module-system/src/test/java/cn/iocoder/yudao/module/system/service/mail/MailSendServiceImplTest.java
+  h_6d5d227c7546e9 442
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2e158e37ecfc15a6ddf6c748dbe9a7ed2659d991",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
