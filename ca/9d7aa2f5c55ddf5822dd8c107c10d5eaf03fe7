@@ -1,0 +1,40 @@
+app/pages/goods/index.vue
+  h_6d5d227c7546e9 2-7,217,513-539,634-636,642,729,731-733,780-975,983-987,995,997,999-1000,1006-1009
+app/pages/goods/list.vue
+  h_6d5d227c7546e9 2-11,19-21,164-165,430-452,479-484,487,491,504-505,516-517,520-521,525-526,530-532,537,542-543,545-546,550-619
+app/pages/index/cart.vue
+  h_6d5d227c7546e9 2-7,50,74-79,149-150,373-399,473-475,484-486,490-500,502-504,506-540,564-565,570-574,576,633-679
+app/pages/index/category.vue
+  h_6d5d227c7546e9 3-9,130-132,284-308,324-325,328-329,335-337,339,343-344,347-352,356-357,360,365,384-388,392-393,396,400-401,403,405,410,413,420,422-498,503-529
+app/pages/index/index.vue
+  h_6d5d227c7546e9 3,84-85,213-613
+app/pages/order/addressSelection.vue
+  h_6d5d227c7546e9 4
+app/pages/order/confirm.vue
+  h_6d5d227c7546e9 2-6,101,261,311-312,577-604,758-1023
+app/sheep/components/s-goods-card/s-goods-card.vue
+  h_6d5d227c7546e9 31,67,97,131
+design/apple-style-proposal/CREDITS.md
+  h_6d5d227c7546e9 1-7
+design/apple-style-proposal/assets/favicon.svg
+  h_6d5d227c7546e9 1
+design/apple-style-proposal/index.html
+  h_6d5d227c7546e9 1-334
+design/apple-style-proposal/package.json
+  h_6d5d227c7546e9 1-9
+design/apple-style-proposal/server.mjs
+  h_6d5d227c7546e9 1-45
+design/apple-style-proposal/src/main.js
+  h_6d5d227c7546e9 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ca9d7aa2f5c55ddf5822dd8c107c10d5eaf03fe7",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
