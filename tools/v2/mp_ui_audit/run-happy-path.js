@@ -14,7 +14,7 @@ const L = require('./lib');
 
 const DO_ORDER = process.env.MP_ORDER === '1' || process.env.MP_PAY === '1';
 const DO_PAY = process.env.MP_PAY === '1';
-const GOODS = process.env.MP_GOODS || '无线降噪耳机';
+const GOODS = process.env.MP_GOODS || null; // 不指定时自动点首页第一个商品
 
 const amount = (text, label = '合计') => {
   const m = text.match(new RegExp(`${label}：\\s*￥?\\s*([\\d.]+)`));
@@ -35,7 +35,14 @@ const amount = (text, label = '合计') => {
   L.check('首页装修内容渲染', await L.hasText(page, '杯间酒里'), '品牌标题');
 
   // ---------- 2. 商品详情 ----------
-  await L.tapLabel(page, GOODS);
+  // 默认点首页第一个商品；商品名随演示数据变化，所以按标题类名定位而不是写死文案
+  let goodsName = GOODS;
+  if (!goodsName) {
+    const titleEl = await L.visible(page, '//*[contains(@class,"goods-title")]');
+    if (titleEl) goodsName = (await titleEl.text()).trim();
+  }
+  L.log('target goods:', goodsName || '(not found)');
+  if (goodsName) await L.tapLabel(page, goodsName);
   await L.sleep(3500);
   page = await L.current();
   await L.shot('02-goods-detail');
@@ -211,7 +218,12 @@ const amount = (text, label = '合计') => {
   L.summary('小程序 UI 冒烟');
   await L.close();
   process.exit(0);
-})().catch((e) => {
+})().catch(async (e) => {
   console.error('RUN FAILED', e && e.stack);
+  try {
+    await L.close();
+  } catch (ignore) {
+    /* noop */
+  }
   process.exit(1);
 });

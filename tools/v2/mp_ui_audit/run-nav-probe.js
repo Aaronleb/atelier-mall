@@ -86,7 +86,7 @@ const home = async (mp) => {
     ['我的订单', 'pages/order/list'],
     ['售后记录', 'pages/order/aftersale/list'],
     ['我的积分', 'pages/user/wallet/score'],
-    ['我的礼赠', 'pages/gift/index'],
+    ['礼赠服务', 'pages/gift/index'],
     ['品鉴偏好', 'pages/user/profile/index'],
   ];
   for (const [label, expect] of entries) {
@@ -111,7 +111,12 @@ const home = async (mp) => {
   L.summary('小程序导航巡检');
   await L.close();
   process.exit(0);
-})().catch((e) => {
+})().catch(async (e) => {
   console.error('RUN FAILED', e && e.stack);
+  try {
+    await L.close();
+  } catch (ignore) {
+    /* noop */
+  }
   process.exit(1);
 });

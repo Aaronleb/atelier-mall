@@ -7,6 +7,10 @@
 - 驱动：`miniprogram-automator`，脚本见 [`tools/v2/mp_ui_audit`](../../tools/v2/mp_ui_audit/README.md)
 - 截图：`docs/v2/screenshots/mp-ui-audit/`
 
+> 数据说明：15:00 重新执行了 `sql/seed-demo.sql` + `sql/seed-demo2-catalog.sql`，演示商品从
+> 「无线降噪耳机 / 数码·美妆」换成酒款目录（山谷干白、赤霞珠干红…共 18 个 SPU）。
+> 截图目录里 01–12、nav-* 已按新数据重跑；15 / 18 是问题修复前的对比图，仍是旧商品。
+
 ## 结论
 
 主链路（首页 → 详情 → 加购 → 购物车 → 确认订单 → 收银台 → 支付 → 订单）**全流程可跑通**。

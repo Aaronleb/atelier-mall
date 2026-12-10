@@ -80,6 +80,38 @@ async function openSession() {
     }
   }
   if (!ready) throw new Error('devtools window opened but no page');
+  // 渲染健康检查：窗口被关掉/隐藏时 currentPage 仍能返回路径，但截图和 tap 会超时
+  try {
+    fs.mkdirSync(SHOTS, { recursive: true });
+    await withTimeout(
+      mp.screenshot({ path: path.join(SHOTS, '_healthcheck.png') }),
+      12000,
+      'healthcheck',
+    );
+  } catch (e) {
+    log('simulator not rendering, restarting devtools...', e.message);
+    try {
+      await withTimeout(mp.close(), 8000, 'close');
+    } catch (ignore) {
+      /* noop */
+    }
+    try {
+      require('child_process').execSync('pkill -f wechatwebdevtools || true');
+    } catch (ignore) {
+      /* noop */
+    }
+    await sleep(4000);
+    mp = await automator.launch({ cliPath: CLI, projectPath: PROJECT, timeout: 180000 });
+    for (let i = 0; i < 30; i++) {
+      await sleep(2000);
+      const page = await mp.currentPage().catch(() => null);
+      if (page && page.path) {
+        ready = true;
+        break;
+      }
+    }
+    if (!ready) throw new Error('devtools window opened but no page');
+  }
   log('launched, page ready');
   return attach(mp);
 }
