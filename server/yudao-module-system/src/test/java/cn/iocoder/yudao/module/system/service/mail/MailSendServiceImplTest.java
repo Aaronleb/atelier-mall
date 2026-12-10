@@ -353,6 +353,7 @@ public class MailSendServiceImplTest extends BaseMockitoUnitTest {
                         assertEquals(account.getPort(), mailAccount.getPort());
                         assertEquals(account.getSslEnable(), mailAccount.isSslEnable());
                         assertEquals("10000", mailAccount.getSmtpProps().getProperty("mail.smtp.timeout"));
+                        assertEquals(account.getHost(), mailAccount.getSmtpProps().getProperty("mail.host"));
                         return true;
                     }), eq(message.getToMails()), eq(message.getCcMails()), eq(message.getBccMails()),
                     eq(message.getTitle()), eq(message.getContent()), eq(true), eq(message.getAttachments())))
@@ -439,7 +440,7 @@ public class MailSendServiceImplTest extends BaseMockitoUnitTest {
             verifyNoInteractions(mailLogService);
 
             // 调用：服务端主动断开连接，结束等待
-            accepted.get(5, TimeUnit.SECONDS).close();
+            accepted.get(1, TimeUnit.SECONDS).close();
             sending.get(5, TimeUnit.SECONDS);
             // 断言：因连接断开而失败，不是读取超时
             ArgumentCaptor<Exception> exceptionCaptor = ArgumentCaptor.forClass(Exception.class);

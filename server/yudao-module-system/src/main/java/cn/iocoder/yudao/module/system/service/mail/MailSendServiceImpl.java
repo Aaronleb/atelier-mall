@@ -164,7 +164,9 @@ public class MailSendServiceImpl implements MailSendService {
                 .setUser(account.getUsername()).setPass(account.getPassword().toCharArray())
                 .setHost(account.getHost()).setPort(account.getPort())
                 .setSslEnable(account.getSslEnable()).setStarttlsEnable(account.getStarttlsEnable())
-                .setTimeout(account.getTimeout());
+                .setTimeout(account.getTimeout())
+                // 生成 Message-ID 时避免反向 DNS 查询阻塞邮件发送
+                .setCustomProperty("mail.host", account.getHost());
     }
 
     @VisibleForTesting
