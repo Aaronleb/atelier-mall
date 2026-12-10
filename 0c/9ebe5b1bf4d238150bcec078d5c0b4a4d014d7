@@ -1,0 +1,367 @@
+admin/src/config/axios/service.ts
+  s_5c4dd577b9a835::t_aa22857a001357 236
+admin/src/components/DocAlert/index.vue
+  s_5c4dd577b9a835::t_520cbbe7255b91 1,5
+tools/data/demo-comments.json
+  s_308f6336602855::t_5a6b32b95e14fd 1-202
+app/README.md
+  s_308f6336602855::t_8543f6ffae94a3 12-14,18,33,35
+app/RUNNING.md
+  s_308f6336602855::t_fc25e4f2904cdd 32,36-37,41,59,62
+app/SECONDARY-DEV.md
+  s_308f6336602855::t_601e6faaaf585e 3,14,113
+app/package.json
+  s_308f6336602855::t_65049a7c5f957e 4,6
+app/pages.json
+  s_308f6336602855::t_78bd7a76be3c30 822-823
+app/pages/activity/groupon/detail.vue
+  s_308f6336602855::t_afb356c0bc8cd4 377,417,485,496,536
+app/pages/activity/groupon/order.vue
+  s_308f6336602855::t_4f4498665cef9a 190,229
+app/pages/app/sign.vue
+  s_308f6336602855::t_4f726221202166 208,277,349,356,389,396
+app/pages/chat/components/messageList.vue
+  s_308f6336602855::t_6292c95ca91325 280
+app/pages/chat/components/messageListItem.vue
+  s_308f6336602855::t_684aecfda42db1 195,206,262
+app/pages/chat/components/optimize-input.vue
+  s_308f6336602855::t_157948592f08c3 407
+app/pages/chat/components/order.vue
+  s_308f6336602855::t_be5db601352cef 57,63,68,87,93,112
+app/pages/chat/components/toolsPopup.vue
+  s_308f6336602855::t_44b2fe887f6acd 139
+app/pages/commission/apply.vue
+  s_308f6336602855::t_59cb0ec70f9c62 182
+app/pages/commission/commission-ranking.vue
+  s_308f6336602855::t_188c3c9664fd68 163,179-180,202,227
+app/pages/commission/components/account-info.vue
+  s_308f6336602855::t_2683be0604bc63 14,66,76-78,83-85,90-91,96,101,108-109,114,122-123,129
+app/pages/commission/components/account-type-select.vue
+  s_308f6336602855::t_4d7000db865940 125,145
+app/pages/commission/components/commission-auth.vue
+  s_308f6336602855::t_7eeacea7dcc02d 72-73,79
+app/pages/commission/components/commission-info.vue
+  s_308f6336602855::t_c0e37d34b9523d 3-23,27-28,30,34-43,45-52,54-62,64-72,74-76,78-83,85-89
+app/pages/commission/components/commission-log.vue
+  s_308f6336602855::t_c051de87080ab8 1,4-6,15-21,30,82-84,87,89-94,96-160
+app/pages/commission/components/commission-menu.vue
+  s_308f6336602855::t_3455f134ddb379 4-6,9-12,15-17,29,34,39,44,54-55,60-65,67-72,74-76,80-83,88-92,96-107,111
+app/pages/commission/index.vue
+  s_308f6336602855::t_7abcda83e4716d 85,91
+app/pages/commission/order.vue
+  s_308f6336602855::t_a7e1abcd76116f 192,200,208,228,235,252,262,278,290,297,306
+app/pages/commission/promoter.vue
+  s_308f6336602855::t_c8da4a7a3d9c68 160
+app/pages/commission/wallet.vue
+  s_308f6336602855::t_615e483a768ded 492,506,569,595-596,619
+app/pages/commission/withdraw.vue
+  s_308f6336602855::t_d520bd989df66a 389,393,404,430,451,485,491
+app/pages/components/HighlightNumberText.vue
+  s_308f6336602855::t_fe90ca7a602f78 74
+app/pages/coupon/detail.vue
+  s_308f6336602855::t_5d6b2d4cb44034 278-279,325-326,331,355,379,387-388
+app/pages/coupon/share.vue
+  s_308f6336602855::t_be7cf67e681b28 86,124,159
+app/pages/gift/index.vue
+  s_308f6336602855::t_e3d2743ea40136 16-18,42-44
+app/pages/goods/comment/list.vue
+  s_308f6336602855::t_07830a41ac8969 117,129,146,164
+app/pages/goods/components/detail/comment-item.vue
+  s_308f6336602855::t_e3fdcd143fb5ef 60,67,84,92
+app/pages/goods/components/detail/detail-cell-sku.vue
+  s_308f6336602855::t_3968d88a066cbd 25-33
+app/pages/goods/components/detail/detail-cell.vue
+  s_308f6336602855::t_d09ee617c5fde4 38-39,42-45,49,51,57
+app/pages/goods/components/detail/detail-comment-card.vue
+  s_308f6336602855::t_1aeeabd24dff03 3,65-69,72-75,79-84,89
+app/pages/goods/components/detail/detail-content-card.vue
+  s_308f6336602855::t_eb2fa32ab1dd61 2,24-29,32-35,39-44,49
+app/pages/goods/components/detail/detail-tabbar.vue
+  s_308f6336602855::t_0448fe98181a06 146-147,151-152,155-158,161-162,167,169
+app/pages/goods/components/groupon/groupon-card-list.vue
+  s_308f6336602855::t_78f32e11f3d829 92,109,116,126
+app/pages/goods/components/list/list-goods-card.vue
+  s_308f6336602855::t_4cea5bf714afd5 90
+app/pages/goods/groupon.vue
+  s_308f6336602855::t_2aa0c6721c244f 425,466,498,547-548,554
+app/pages/goods/index.vue
+  s_308f6336602855::t_450eab2e837222 22,27,29-30,32-42,91,112-118,174,176,180,182-183,286,478,507-599,601-604,610-612,614-615,617-626,630-633,638,641-642,651-658,699-704,708-709,711-712,716-749,752-753,755-757,759-762,766-767,769-772,776-780,793-794,800,852,859,869
+app/pages/goods/list.vue
+  s_308f6336602855::t_2b6e7e9f5c7f8a 520
+app/pages/goods/point.vue
+  s_308f6336602855::t_6f0b82269bb96e 358,365,395,473-474,480
+app/pages/goods/seckill.vue
+  s_308f6336602855::t_d2214a0b405fa1 443,482,560-561,567
+app/pages/index/cart.vue
+  s_308f6336602855::t_2af303039ed353 2,5-6,36,51-52,56,83,89,95,98,180-182,188-189,223-227,363-364,369-373,378-380,387-404,408-425,428-437,439,444,447-450,452-455,469,481-487,492-493,496,498-499,506,517-519,523-524,533,541
+app/pages/index/category.vue
+  s_308f6336602855::t_e92323dade7487 3,9,40,56-78,81-84,91-94,142-145,284,287-296,302,304,307-308,310-313,315,319,324-329,334,341-343,345-382,385-396
+app/pages/index/components/first-two.vue
+  s_308f6336602855::t_dee8c231295d23 50-51
+app/pages/index/components/second-one.vue
+  s_308f6336602855::t_a8eb44657f908d 1,3-4,6,9,16-17,19,38-39,42-47,49-54,56-58,60-75,77-88
+app/pages/index/index.vue
+  s_308f6336602855::t_925224015a3815 83
+app/pages/index/login.vue
+  s_308f6336602855::t_0325e91d242ec8 231
+app/pages/index/user.vue
+  s_308f6336602855::t_4c85c7945a1342 21-24,26-50,52-57,59-87,98,185,187-191,196-197,199,201-206,208-222,224-286,289-290,292,297-323,325,327-331,333,335,337-338,340,345-350,352,357-358,360,362-368,370,373-374,376,378-398
+app/pages/order/addressSelection.vue
+  s_308f6336602855::t_7de169847aff7d 141,170,176,189,200,256
+app/pages/order/aftersale/apply.vue
+  s_308f6336602855::t_af323c0aedc8eb 233,260,342
+app/pages/order/aftersale/detail.vue
+  s_308f6336602855::t_e51ba130873d7f 339,347,352
+app/pages/order/aftersale/log-item.vue
+  s_308f6336602855::t_815e00900cf4a2 56,61,74
+app/pages/order/aftersale/return-delivery.vue
+  s_308f6336602855::t_58a22d8365b5d9 101,116
+app/pages/order/components/TradeCheckoutGuard.vue
+  s_308f6336602855::t_2d68131781ddc7 166
+app/pages/order/confirm.vue
+  s_308f6336602855::t_9d7680359e9dde 2-45,49-58,60-73,75-80,82,84-86,88-102,104-117,119-130,132-146,148-161,163-189,191-201,203-212,215-220,224-230,232-247,250-270,274-275,277-283,285-291,293-294,310,314,451-460,463-492,495,504-505,513,520-542,558-575,589,628,636,646,652-654,658-661,675,681-682,687,697,708
+app/pages/order/detail.vue
+  s_308f6336602855::t_ec8c96a2ee95a0 666,671,700,705,717,746
+app/pages/order/express/log.vue
+  s_308f6336602855::t_486bbeeaf264e1 147,171,174,215-216,222
+app/pages/order/list.vue
+  s_308f6336602855::t_c1f95911be2235 3,38,99,370-371,394,406-431,452-455,457,460-466,468,472-473,481,487,492,497-500,515,521,533,537,541,545
+app/pages/order/pickUpVerify.vue
+  s_308f6336602855::t_eb376049274dd2 226,233
+app/pages/pay/index.vue
+  s_308f6336602855::t_d3021ae50e1654 261,290,303,323
+app/pages/pay/recharge-log.vue
+  s_308f6336602855::t_348d06973d1050 143
+app/pages/pay/recharge.vue
+  s_308f6336602855::t_dd8486a75bc36c 177
+app/pages/pay/result.vue
+  s_308f6336602855::t_e3bb47b539715e 384-385,391,435
+app/pages/public/faq.vue
+  s_308f6336602855::t_804624f0371880 68,115
+app/pages/public/kefu.vue
+  s_308f6336602855::t_38d8ae45b806cb 118,163
+app/pages/public/setting.vue
+  s_308f6336602855::t_7afb7f12f31252 207,222,229
+app/pages/referral/index.vue
+  s_308f6336602855::t_debe4396d03888 237,300
+app/pages/user/address/edit.vue
+  s_308f6336602855::t_4409cfca56163a 246,252,259,273,284
+app/pages/user/goods-log.vue
+  s_308f6336602855::t_65a0012e4d7856 289,299
+app/pages/user/goods_details_store/index.vue
+  s_308f6336602855::t_886bcfd188b77f 249
+app/pages/user/info.vue
+  s_308f6336602855::t_f223716c244cde 322,331,343,349,412,426,444,459
+app/pages/user/invoice/apply.vue
+  s_308f6336602855::t_161960dcd6a5ff 148,172,186,208
+app/pages/user/invoice/list.vue
+  s_308f6336602855::t_af4f795ffc715e 71,115
+app/pages/user/point-exchange/index.vue
+  s_308f6336602855::t_cb817ab46a8c8f 95,109,133,168
+app/pages/user/profile/index.vue
+  s_308f6336602855::t_ff3f8da0269556 206,316
+app/pages/user/task/index.vue
+  s_308f6336602855::t_30cecafe4fddf4 115,154,196
+app/pages/user/wallet/money.vue
+  s_308f6336602855::t_cb7d413e8b9103 286,300,368
+app/sheep/components/s-activity-pop/s-activity-pop.vue
+  s_308f6336602855::t_4238b2fed6107f 116-117,146,152,191,223,254
+app/sheep/components/s-address-item/s-address-item.vue
+  s_308f6336602855::t_3f44dc4258e1fa 78,84,91
+app/sheep/components/s-brand-header/s-brand-header.vue
+  s_308f6336602855::t_12e6f27a855da4 1,5-8,10-19,22-32,46,48,51,53,55-56,59,61-67,69-73,75-83,85-91,93-94,98-109,111-114,116,120-126,128-136,138-139,141-147,150-165
+app/sheep/components/s-coupon-card/s-coupon-card.vue
+  s_308f6336602855::t_d41fac8c8a12c1 89
+app/sheep/components/s-coupon-get/s-coupon-get.vue
+  s_308f6336602855::t_96421325d8fe28 69-70,75
+app/sheep/components/s-coupon-list/s-coupon-list.vue
+  s_308f6336602855::t_8d82aee71b922d 109,113,117,187
+app/sheep/components/s-coupon-select/s-coupon-select.vue
+  s_308f6336602855::t_9ae773dd538fc6 107-108,114
+app/sheep/components/s-custom-navbar/components/navbar-item.vue
+  s_308f6336602855::t_32079c58deb200 61
+app/sheep/components/s-discount-list/s-discount-list.vue
+  s_308f6336602855::t_664975c8447e6f 90
+app/sheep/components/s-empty/s-empty.vue
+  s_308f6336602855::t_0329b390f5e1fa 6,56,73-75,77-88,90,94-99,103-110,112-114
+app/sheep/components/s-goods-card/s-goods-card.vue
+  s_308f6336602855::t_e78ecfc71e9b69 183-185,296-297,299-308
+app/sheep/components/s-goods-column/s-goods-column.vue
+  s_308f6336602855::t_59ebcbca8cec58 659,766-767,782,802,833,848-850,853,855-859,863-867,872-873,875-876,880-903,909,912,940,948,966,984-986,989,994,996-997,1001-1004,1006,1010,1013-1014,1018-1033,1043,1054,1064-1065
+app/sheep/components/s-goods-item/s-goods-item.vue
+  s_308f6336602855::t_b613f84a5c33d8 137,161-163,169,179-184,191
+app/sheep/components/s-image-banner/s-image-banner.vue
+  s_308f6336602855::t_1ae0195799e684 3-15,53-81
+app/sheep/components/s-live-card/s-live-card.vue
+  s_308f6336602855::t_fa937e151a3e91 172,178,225,231
+app/sheep/components/s-menu-button/s-menu-button.vue
+  s_308f6336602855::t_893c6c407cbcb5 256
+app/sheep/components/s-menu-grid/s-menu-grid.vue
+  s_308f6336602855::t_fac3cbfb4dfc2b 66-67,71-78,108-115,117-119
+app/sheep/components/s-menu-tools/s-menu-tools.vue
+  s_308f6336602855::t_4af1c6613fdb09 84-85,106
+app/sheep/components/s-order-card/s-order-card.vue
+  s_308f6336602855::t_4fa62b52a8d942 107
+app/sheep/components/s-section-title/s-section-title.vue
+  s_308f6336602855::t_48f10b7d32ab52 1,4-7,9-16,31,33-93
+app/sheep/components/s-select-groupon-sku/s-select-groupon-sku.vue
+  s_308f6336602855::t_6bc869eb24cb1e 459
+app/sheep/components/s-select-seckill-sku/s-select-seckill-sku.vue
+  s_308f6336602855::t_195a2ab584c55b 378
+app/sheep/components/s-select-sku/s-select-sku.vue
+  s_308f6336602855::t_a266fde4ba3ce8 434
+app/sheep/components/s-share-modal/canvas-poster/index.vue
+  s_308f6336602855::t_061d640acb7de6 139,158
+app/sheep/components/s-state-view/s-state-view.vue
+  s_308f6336602855::t_bbdc9afc5e245e 6,34-36,46-48,57-82,84,88-146
+app/sheep/components/s-tabbar/s-tabbar.vue
+  s_308f6336602855::t_c597469963e1b0 89-90
+app/sheep/components/s-title-block/s-title-block.vue
+  s_308f6336602855::t_070a5bbc6a0e3c 92,97,104
+app/sheep/components/s-uploader/s-uploader.vue
+  s_308f6336602855::t_4e7e05ecd42145 643,648
+app/sheep/components/s-uploader/upload-file.vue
+  s_308f6336602855::t_b414246b8006ed 245
+app/sheep/components/s-user-card/s-user-card.vue
+  s_308f6336602855::t_4789e097dcbb83 4-25,28-29,32-35,136-138,140-147,149-158,160,162-168,170-186,188-208,210-224,228-250,253-255,257-263,270-271,275-278,281-291
+app/sheep/components/s-wallet-card/s-wallet-card.vue
+  s_308f6336602855::t_1f2304112bebb6 90
+app/sheep/config/index.js
+  s_308f6336602855::t_09de3598ecc530 30
+app/sheep/scss/_main.scss
+  s_308f6336602855::t_ec9ca46a1ab2a7 4-7
+app/sheep/scss/_typography.scss
+  s_308f6336602855::t_fe2dd21fb71b16 1-133
+app/sheep/scss/index.scss
+  s_308f6336602855::t_23d4f2985368de 4,6-10,12,15-25,29-46
+app/sheep/scss/theme/_v2-tokens.scss
+  s_308f6336602855::t_5c56b1dfd01ad0 2-9,14-40,44-45,49-50,52-64,66-98,100-103,105-110,112-124,128-130,136-138,142,145,147-201,206,208-211,225,228,230-231
+app/sheep/store/app.js
+  s_308f6336602855::t_800aa00fa5f993 74-75
+app/sheep/ui/su-coupon/su-coupon.vue
+  s_308f6336602855::t_342547d4fa1fd1 189,238,285
+app/sheep/ui/su-data-checkbox/su-data-checkbox.vue
+  s_308f6336602855::t_1097b8930d0bb1 546,585,687,758,803,849
+app/sheep/ui/su-dialog/su-dialog.vue
+  s_308f6336602855::t_0441e83f802d8b 237
+app/sheep/ui/su-progress/su-progress.vue
+  s_308f6336602855::t_e68f7cb5034eb6 200
+app/sheep/ui/su-region-picker/su-region-picker.vue
+  s_308f6336602855::t_a38d8f4d3bc343 210,225
+app/sheep/ui/su-swiper/su-swiper.vue
+  s_308f6336602855::t_453c6c2eaa4c13 31,94-95,270-273
+app/sheep/ui/su-tab-item/su-tab-item.vue
+  s_308f6336602855::t_1db4f8d4729a31 135,142,150,162
+app/sheep/ui/su-tabbar-item/su-tabbar-item.vue
+  s_308f6336602855::t_08ec7ce0e9f8a5 3-8,220-236,246-250
+app/sheep/ui/su-tabbar/su-tabbar.vue
+  s_308f6336602855::t_e75db454c55e45 205-206,209
+app/static/catalog/manifest.json
+  s_308f6336602855::t_e763acbdfca170 1-77
+app/static/icons/iconfont/after-sale-muted.svg
+  s_308f6336602855::t_b9e93945046101 1
+app/static/icons/iconfont/after-sale.svg
+  s_308f6336602855::t_7381f2df88566a 1
+app/static/icons/iconfont/cart-muted.svg
+  s_308f6336602855::t_613a9cdb20eec8 1
+app/static/icons/iconfont/cart.svg
+  s_308f6336602855::t_b6a3b57b904ab4 1
+app/static/icons/iconfont/category-muted.svg
+  s_308f6336602855::t_53e8e59e910481 1
+app/static/icons/iconfont/category.svg
+  s_308f6336602855::t_c2704294a735e9 1
+app/static/icons/iconfont/gift-muted.svg
+  s_308f6336602855::t_ef5f1a0f85553b 1
+app/static/icons/iconfont/gift.svg
+  s_308f6336602855::t_661e33983cd02c 1
+app/static/icons/iconfont/home-muted.svg
+  s_308f6336602855::t_d50698a041566d 1
+app/static/icons/iconfont/home.svg
+  s_308f6336602855::t_fcacd355aee0e6 1
+app/static/icons/iconfont/manifest.json
+  s_308f6336602855::t_107fbbe9f8ec48 1-106
+app/static/icons/iconfont/order-muted.svg
+  s_308f6336602855::t_b45321d86ca4c5 1
+app/static/icons/iconfont/order.svg
+  s_308f6336602855::t_d2f62ef7fed395 1
+app/static/icons/iconfont/points-muted.svg
+  s_308f6336602855::t_eb1d9dbffd7fce 1
+app/static/icons/iconfont/points.svg
+  s_308f6336602855::t_2d1a9771e90263 1
+app/static/icons/iconfont/qrcode-muted.svg
+  s_308f6336602855::t_71d522ec8ae0ae 1
+app/static/icons/iconfont/qrcode.svg
+  s_308f6336602855::t_3a6f5037f8d92c 1
+app/static/icons/iconfont/search-muted.svg
+  s_308f6336602855::t_5f6c26b698f95f 1
+app/static/icons/iconfont/search.svg
+  s_308f6336602855::t_be0f98d98c5515 1
+app/static/icons/iconfont/share-muted.svg
+  s_308f6336602855::t_b54ae5e6311746 1
+app/static/icons/iconfont/share.svg
+  s_308f6336602855::t_141cb268d7dae1 1
+app/static/icons/iconfont/user-muted.svg
+  s_308f6336602855::t_2f386e9bf4b132 1
+app/static/icons/iconfont/user.svg
+  s_308f6336602855::t_4f1da3cd3489ae 1
+app/static/icons/iconfont/wine-bottle-muted.svg
+  s_308f6336602855::t_45944723044ef2 1
+app/static/icons/iconfont/wine-bottle.svg
+  s_308f6336602855::t_c8cba6f9d96d1f 1
+app/static/icons/iconfont/wine-glass-muted.svg
+  s_308f6336602855::t_90e56889f89fab 1
+app/static/icons/iconfont/wine-glass.svg
+  s_308f6336602855::t_1b62c3dd85fa28 1
+app/uni.scss
+  s_308f6336602855::t_fba2c91b556acb 44
+docs/v1/品牌直营小程序商城-实施方案.md
+  s_308f6336602855::t_34c734906357e5 48,50
+docs/v1/本地联调环境与演示数据.md
+  s_308f6336602855::t_19d5b6ca104619 3,10,24,139,143,190,263,367-368
+docs/v2/design-system.md
+  s_308f6336602855::t_d631c5218e71f8 1-71
+docs/v2/wine-catalog-research.md
+  s_308f6336602855::t_d12debb6834837 1-99
+sql/seed-demo-comments.sql
+  s_308f6336602855::t_3afd207d5b2424 1-348
+sql/seed-demo.sql
+  s_308f6336602855::t_bcde13ee5f7e81 4-17,20-31
+sql/seed-demo2-catalog.sql
+  s_308f6336602855::t_9de8b50e154780 1-55
+sql/seed-real-catalog.sql
+  s_308f6336602855::t_6f030589712626 1-59
+tools/data/real-catalog.json
+  s_308f6336602855::t_6e4717e3a05aa8 1-262
+tools/gen_images.py
+  s_308f6336602855::t_8415ffd04e1ccb 1-3,5-34,37,40-157,159-262,264-290,292-380,382-392,394-400,402,404-416,418-419,421-424,426-434,436-442,444-456,458-462,465-585,587-599
+tools/import_demo_comments.py
+  s_308f6336602855::t_84e1a0c05bec65 1-264
+tools/import_real_catalog.py
+  s_308f6336602855::t_17604a1ef395b5 1-742
+tools/v2/multi_width_audit.js
+  s_308f6336602855::t_692d659b03d0d3 9-11,26-27,30-35,39-59,61-62,64-66,68-76,97-100,123-126,131-133,153-160,168-194,203,226-228,243-245,265,272-276,288-291,294,296-303,309-310,312-328,331-341,356-359,362-373,375-382,392-396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0c9ebe5b1bf4d238150bcec078d5c0b4a4d014d7",
+  "prompts": {},
+  "sessions": {
+    "s_308f6336602855": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c0625f20-3b07-4d6d-bc94-c96102df0417",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    },
+    "s_5c4dd577b9a835": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c4f955d9-de0d-4efc-ae1e-f76fe80b2625",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
