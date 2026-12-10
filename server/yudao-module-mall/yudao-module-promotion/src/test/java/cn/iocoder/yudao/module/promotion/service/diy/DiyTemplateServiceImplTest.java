@@ -9,9 +9,12 @@ import cn.iocoder.yudao.module.promotion.dal.dataobject.diy.DiyPageDO;
 import cn.iocoder.yudao.module.promotion.dal.dataobject.diy.DiyTemplateDO;
 import cn.iocoder.yudao.module.promotion.dal.mysql.diy.DiyPageMapper;
 import cn.iocoder.yudao.module.promotion.dal.mysql.diy.DiyTemplateMapper;
+import cn.iocoder.yudao.module.product.api.spu.ProductSpuApi;
+import cn.iocoder.yudao.module.system.api.user.AdminUserApi;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import java.util.List;
@@ -51,6 +54,10 @@ public class DiyTemplateServiceImplTest extends BaseDbUnitTest {
 
     @MockitoSpyBean
     private DiyPageService diyPageService;
+    @MockitoBean
+    private ProductSpuApi productSpuApi;
+    @MockitoBean
+    private AdminUserApi adminUserApi;
 
     @Test
     public void testCreateDiyTemplate_success() {

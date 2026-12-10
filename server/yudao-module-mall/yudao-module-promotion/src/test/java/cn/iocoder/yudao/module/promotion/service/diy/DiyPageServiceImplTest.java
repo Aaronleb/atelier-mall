@@ -7,8 +7,11 @@ import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPagePag
 import cn.iocoder.yudao.module.promotion.controller.admin.diy.vo.page.DiyPageUpdateReqVO;
 import cn.iocoder.yudao.module.promotion.dal.dataobject.diy.DiyPageDO;
 import cn.iocoder.yudao.module.promotion.dal.mysql.diy.DiyPageMapper;
+import cn.iocoder.yudao.module.product.api.spu.ProductSpuApi;
+import cn.iocoder.yudao.module.system.api.user.AdminUserApi;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import jakarta.annotation.Resource;
 
@@ -37,6 +40,11 @@ public class DiyPageServiceImplTest extends BaseDbUnitTest {
 
     @Resource
     private DiyPageMapper diyPageMapper;
+
+    @MockitoBean
+    private ProductSpuApi productSpuApi;
+    @MockitoBean
+    private AdminUserApi adminUserApi;
 
     @Test
     public void testCreateDiyPage_success() {

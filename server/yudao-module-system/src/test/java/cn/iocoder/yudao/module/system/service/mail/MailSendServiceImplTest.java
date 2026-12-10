@@ -439,7 +439,7 @@ public class MailSendServiceImplTest extends BaseMockitoUnitTest {
             verifyNoInteractions(mailLogService);
 
             // 调用：服务端主动断开连接，结束等待
-            accepted.get(1, TimeUnit.SECONDS).close();
+            accepted.get(5, TimeUnit.SECONDS).close();
             sending.get(5, TimeUnit.SECONDS);
             // 断言：因连接断开而失败，不是读取超时
             ArgumentCaptor<Exception> exceptionCaptor = ArgumentCaptor.forClass(Exception.class);

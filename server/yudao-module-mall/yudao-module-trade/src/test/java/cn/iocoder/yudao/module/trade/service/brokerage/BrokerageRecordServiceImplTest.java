@@ -5,6 +5,7 @@ import cn.hutool.core.util.NumberUtil;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.common.util.number.MoneyUtils;
 import cn.iocoder.yudao.framework.test.core.ut.BaseDbUnitTest;
+import cn.iocoder.yudao.module.member.service.ruleconfig.MallRuleConfigService;
 import cn.iocoder.yudao.module.product.api.sku.ProductSkuApi;
 import cn.iocoder.yudao.module.product.api.sku.dto.ProductSkuRespDTO;
 import cn.iocoder.yudao.module.product.api.spu.ProductSpuApi;
@@ -63,6 +64,10 @@ public class BrokerageRecordServiceImplTest extends BaseDbUnitTest {
     private ProductSpuApi productSpuApi;
     @MockitoBean
     private ProductSkuApi productSkuApi;
+    @MockitoBean
+    private TradeCaptainApplyService tradeCaptainApplyService;
+    @MockitoBean
+    private MallRuleConfigService mallRuleConfigService;
 
     @Test
     public void testGetBrokerageRecordPage() {
@@ -115,6 +120,8 @@ public class BrokerageRecordServiceImplTest extends BaseDbUnitTest {
         BrokerageUserDO orderBrokerageUser = new BrokerageUserDO().setId(200L).setBrokerageEnabled(true)
                 .setBrokeragePrice(0);
         when(brokerageUserService.getBrokerageUser(200L)).thenReturn(orderBrokerageUser);
+        when(tradeCaptainApplyService.isApprovedCaptain(200L)).thenReturn(true);
+        when(mallRuleConfigService.isFrozen(TradeCaptainApplyServiceImpl.CAPTAIN_POLICY_KEY)).thenReturn(true);
 
         brokerageRecordService.addBrokerage(100L, 200L, BrokerageRecordBizTypeEnum.ORDER,
                 ListUtil.of(new BrokerageAddReqBO("1", 1000, null, null, 100L, "订单商品")));

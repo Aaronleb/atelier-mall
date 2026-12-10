@@ -13,6 +13,7 @@ import cn.iocoder.yudao.module.trade.dal.mysql.order.TradeOrderMapper;
 import cn.iocoder.yudao.module.trade.enums.order.TradeOrderStatusEnum;
 import cn.iocoder.yudao.module.trade.framework.order.core.utils.TradeOrderLogUtils;
 import cn.iocoder.yudao.module.trade.service.order.handler.TradeOrderHandler;
+import cn.iocoder.yudao.module.trade.service.payreconcile.TradePayReconcileExceptionService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -73,6 +74,8 @@ public class TradeOrderUpdateServiceImplUnitTest extends BaseMockitoUnitTest {
     private TradeOrderHandler tradeOrderHandler;
     @Mock
     private PayOrderApi payOrderApi;
+    @Mock
+    private TradePayReconcileExceptionService payReconcileExceptionService;
 
     private MockedStatic<TradeOrderLogUtils> tradeOrderLogUtilsMockedStatic;
 
@@ -170,7 +173,7 @@ public class TradeOrderUpdateServiceImplUnitTest extends BaseMockitoUnitTest {
                 Arguments.of("支付单未支付", (UnaryOperator<PayOrderRespDTO>) payOrder -> payOrder
                         .setStatus(PayOrderStatusEnum.WAITING.getStatus()), ORDER_UPDATE_PAID_FAIL_PAY_ORDER_STATUS_NOT_SUCCESS),
                 Arguments.of("支付金额不一致", (UnaryOperator<PayOrderRespDTO>) payOrder -> payOrder
-                        .setPrice(ORDER_PAY_PRICE - 1), ORDER_UPDATE_PAID_FAIL_PAY_PRICE_NOT_MATCH),
+                        .setPrice(ORDER_PAY_PRICE - 1), ORDER_PAY_AMOUNT_MISMATCH),
                 Arguments.of("商户订单编号不一致", (UnaryOperator<PayOrderRespDTO>) payOrder -> payOrder
                         .setMerchantOrderId(String.valueOf(ORDER_ID + 1)), ORDER_UPDATE_PAID_FAIL_PAY_ORDER_ID_ERROR));
     }

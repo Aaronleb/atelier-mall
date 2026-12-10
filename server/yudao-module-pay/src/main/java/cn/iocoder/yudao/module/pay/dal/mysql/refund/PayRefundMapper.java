@@ -24,11 +24,13 @@ public interface PayRefundMapper extends BaseMapperX<PayRefundDO> {
         return selectCount(PayRefundDO::getAppId, appId);
     }
 
-    default  PayRefundDO selectByAppIdAndMerchantRefundId(Long appId, String merchantRefundId) {
-        return selectOne(new LambdaQueryWrapperX<PayRefundDO>()
-                .eq(PayRefundDO::getAppId, appId)
-                .eq(PayRefundDO::getMerchantRefundId, merchantRefundId));
-    }
+    /**
+     * 按商户退款编号查询最新退款单，避免锁内重查命中 MyBatis 一级缓存而重复发起退款
+     */
+    @Select("SELECT * FROM pay_refund WHERE app_id = #{appId} AND merchant_refund_id = #{merchantRefundId} AND deleted = 0")
+    @Options(flushCache = Options.FlushCachePolicy.TRUE)
+    PayRefundDO selectByAppIdAndMerchantRefundId(@Param("appId") Long appId,
+                                                 @Param("merchantRefundId") String merchantRefundId);
 
     default Long selectCountByAppIdAndOrderId(Long appId, Long orderId, Integer status) {
         return selectCount(new LambdaQueryWrapperX<PayRefundDO>()

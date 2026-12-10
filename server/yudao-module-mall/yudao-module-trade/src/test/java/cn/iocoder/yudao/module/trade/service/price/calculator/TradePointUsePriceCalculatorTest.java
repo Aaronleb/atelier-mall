@@ -111,7 +111,7 @@ public class TradePointUsePriceCalculatorTest extends BaseMockitoUnitTest {
         assertEquals(promotion01.getTotalPrice(), 350);
         assertEquals(promotion01.getDiscountPrice(), 100);
         assertTrue(promotion01.getMatch());
-        assertEquals(promotion01.getDescription(), "积分抵扣：省 1.00 元");
+        assertEquals(promotion01.getDescription(), "积分抵扣：使用 100 积分，省 1.00 元");
         assertEquals(promotion01.getItems().size(), 2);
         TradePriceCalculateRespBO.PromotionItem promotionItem011 = promotion01.getItems().get(0);
         assertEquals(promotionItem011.getSkuId(), 10L);
@@ -201,7 +201,7 @@ public class TradePointUsePriceCalculatorTest extends BaseMockitoUnitTest {
         assertEquals(promotion01.getTotalPrice(), 350);
         assertEquals(promotion01.getDiscountPrice(), 50);
         assertTrue(promotion01.getMatch());
-        assertEquals(promotion01.getDescription(), "积分抵扣：省 0.50 元");
+        assertEquals(promotion01.getDescription(), "积分抵扣：使用 50 积分，省 0.50 元");
         assertEquals(promotion01.getItems().size(), 2);
         TradePriceCalculateRespBO.PromotionItem promotionItem011 = promotion01.getItems().get(0);
         assertEquals(promotionItem011.getSkuId(), 10L);

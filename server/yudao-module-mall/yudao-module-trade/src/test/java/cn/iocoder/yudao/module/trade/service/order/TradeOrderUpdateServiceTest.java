@@ -35,6 +35,7 @@ import cn.iocoder.yudao.module.trade.service.delivery.DeliveryExpressService;
 import cn.iocoder.yudao.module.trade.service.delivery.DeliveryPickUpStoreService;
 import cn.iocoder.yudao.module.trade.service.message.TradeMessageService;
 import cn.iocoder.yudao.module.trade.service.order.handler.TradeOrderHandler;
+import cn.iocoder.yudao.module.trade.service.payreconcile.TradePayReconcileExceptionService;
 import cn.iocoder.yudao.module.trade.service.price.TradePriceService;
 import cn.iocoder.yudao.module.trade.service.price.bo.TradePriceCalculateRespBO;
 import jakarta.annotation.Resource;
@@ -42,6 +43,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -60,8 +62,7 @@ import static cn.iocoder.yudao.framework.common.util.date.LocalDateTimeUtils.bui
 import static cn.iocoder.yudao.framework.test.core.util.AssertUtils.assertPojoEquals;
 import static cn.iocoder.yudao.framework.test.core.util.AssertUtils.assertServiceException;
 import static cn.iocoder.yudao.framework.test.core.util.RandomUtils.randomPojo;
-import static cn.iocoder.yudao.module.trade.enums.ErrorCodeConstants.ORDER_DELIVERY_FAIL_REFUND_STATUS_NOT_NONE;
-import static cn.iocoder.yudao.module.trade.enums.ErrorCodeConstants.ORDER_DELIVERY_FAIL_STATUS_NOT_UNDELIVERED;
+import static cn.iocoder.yudao.module.trade.enums.ErrorCodeConstants.ORDER_DELIVERY_CONFLICT;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
@@ -115,6 +116,10 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
     private CombinationRecordApi combinationRecordApi;
     @MockitoBean
     private TradeOrderProperties tradeOrderProperties;
+    @MockitoBean
+    private StringRedisTemplate stringRedisTemplate;
+    @MockitoBean
+    private TradePayReconcileExceptionService payReconcileExceptionService;
 
     @BeforeEach
     public void setUp() {
@@ -144,6 +149,7 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
         reqVO.setPointStatus(false);
         reqVO.setDeliveryType(DeliveryTypeEnum.EXPRESS.getType());
         reqVO.setAddressId(10L);
+        reqVO.setAdultConfirmed(true);
         // mock 请求（用户 IP、终端）
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setRemoteAddr(userIp);
@@ -308,7 +314,7 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
                 reqBO.getOrderId().equals(1L) && reqBO.getUserId().equals(order.getUserId())));
     }
 
-    @Test // 已发货的订单，允许修改物流信息
+    @Test // 已发货的订单，禁止重复发货或覆盖物流信息
     public void testDeliveryOrder_delivered() {
         // mock 数据（TradeOrder）
         TradeOrderDO order = randomDeliveryOrder(TradeOrderStatusEnum.DELIVERED.getStatus());
@@ -316,19 +322,12 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
         // 准备参数
         TradeOrderDeliveryReqVO deliveryReqVO = new TradeOrderDeliveryReqVO().setId(1L)
                 .setLogisticsId(20L).setLogisticsNo("200");
-        // mock 方法（物流公司）
-        when(deliveryExpressService.validateDeliveryExpress(eq(20L))).thenReturn(
-                randomPojo(DeliveryExpressDO.class, o -> o.setId(20L)));
 
-        // 调用
-        tradeOrderUpdateService.deliveryOrder(deliveryReqVO);
-        // 断言
-        TradeOrderDO dbOrder = tradeOrderMapper.selectById(1L);
-        assertEquals(TradeOrderStatusEnum.DELIVERED.getStatus(), dbOrder.getStatus());
-        assertEquals(20L, dbOrder.getLogisticsId());
-        assertEquals("200", dbOrder.getLogisticsNo());
-        assertNotNull(dbOrder.getDeliveryTime());
-        verify(tradeOrderHandler).afterDeliveryOrder(argThat(o -> o.getId().equals(1L)));
+        // 调用，并断言冲突
+        assertServiceException(() -> tradeOrderUpdateService.deliveryOrder(deliveryReqVO), ORDER_DELIVERY_CONFLICT);
+        // 断言：订单及物流信息未变更，未执行任何发货副作用
+        assertDeliveryOrderUnchanged(1L, TradeOrderStatusEnum.DELIVERED.getStatus());
+        verifyNoInteractions(tradeOrderHandler, deliveryExpressService, tradeMessageService, socialClientApi);
     }
 
     @Test
@@ -346,7 +345,7 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
 
             // 调用，并断言异常
             assertServiceException(() -> tradeOrderUpdateService.deliveryOrder(deliveryReqVO),
-                    ORDER_DELIVERY_FAIL_STATUS_NOT_UNDELIVERED);
+                    ORDER_DELIVERY_CONFLICT);
             // 断言：订单未变更
             assertDeliveryOrderUnchanged(id, status);
         }
@@ -366,7 +365,7 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
 
         // 调用，并断言异常
         assertServiceException(() -> tradeOrderUpdateService.deliveryOrder(deliveryReqVO),
-                ORDER_DELIVERY_FAIL_REFUND_STATUS_NOT_NONE);
+                ORDER_DELIVERY_CONFLICT);
         // 断言
         assertDeliveryOrderUnchanged(1L, TradeOrderStatusEnum.UNDELIVERED.getStatus());
         verifyNoInteractions(tradeOrderHandler, deliveryExpressService, tradeMessageService, socialClientApi);
@@ -378,9 +377,9 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
                 TradeOrderStatusEnum.CANCELED.getStatus());
     }
 
-    @Test // 读取订单后，订单被并发收货
+    @Test // 读取待发货订单后，订单被并发推进为已完成
     public void testDeliveryOrder_concurrentReceive() {
-        assertDeliveryOrderConcurrentStatusChanged(TradeOrderStatusEnum.DELIVERED.getStatus(),
+        assertDeliveryOrderConcurrentStatusChanged(TradeOrderStatusEnum.UNDELIVERED.getStatus(),
                 TradeOrderStatusEnum.COMPLETED.getStatus());
     }
 
@@ -402,7 +401,7 @@ public class TradeOrderUpdateServiceTest extends BaseDbUnitTest {
 
         // 调用，并断言异常
         assertServiceException(() -> tradeOrderUpdateService.deliveryOrder(deliveryReqVO),
-                ORDER_DELIVERY_FAIL_STATUS_NOT_UNDELIVERED);
+                ORDER_DELIVERY_CONFLICT);
         // 断言：保留并发修改后的状态，物流信息未被覆盖
         assertDeliveryOrderUnchanged(1L, newStatus);
         // 断言：发货后的消息、后置处理都未执行

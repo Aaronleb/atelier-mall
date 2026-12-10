@@ -120,14 +120,17 @@ public class AfterSaleServiceImplUnitTest extends BaseMockitoUnitTest {
 
         // 调用
         afterSaleService.updateAfterSaleRefunded(AFTER_SALE_ID, ORDER_ID, PAY_REFUND_ID);
-        // 断言：售后单状态不变，只记录退款失败日志
+        // 断言：售后单保持待退款，仅保存失败原因并记录日志
         verify(tradeAfterSaleMapper).selectById(AFTER_SALE_ID);
+        verify(tradeAfterSaleMapper).updateById(argThat((AfterSaleDO update) -> Objects.equals(update.getId(), AFTER_SALE_ID)
+                && Objects.equals(update.getRefundFailReason(), "支付渠道返回退款失败")
+                && update.getStatus() == null));
         verifyNoMoreInteractions(tradeAfterSaleMapper);
         verifyNoInteractions(tradeOrderUpdateService);
         afterSaleLogUtilsMockedStatic.verify(() -> AfterSaleLogUtils.setAfterSaleOperateType(
                 AfterSaleOperateTypeEnum.SYSTEM_REFUND_FAIL));
-        afterSaleLogUtilsMockedStatic.verify(() -> AfterSaleLogUtils.setAfterSaleInfo(AFTER_SALE_ID,
-                AfterSaleStatusEnum.WAIT_REFUND.getStatus(), AfterSaleStatusEnum.WAIT_REFUND.getStatus()));
+        afterSaleLogUtilsMockedStatic.verify(() -> AfterSaleLogUtils.setAfterSaleInfo(eq(AFTER_SALE_ID),
+                eq(AfterSaleStatusEnum.WAIT_REFUND.getStatus()), eq(AfterSaleStatusEnum.WAIT_REFUND.getStatus()), anyMap()));
     }
 
     @Test
@@ -135,9 +138,8 @@ public class AfterSaleServiceImplUnitTest extends BaseMockitoUnitTest {
         // mock 数据：已完成的售后单，绑定的退款单与回调一致
         mockAfterSale(AfterSaleStatusEnum.COMPLETE, PAY_REFUND_ID);
 
-        // 调用，并断言异常：重复回调仍是原有的状态错误
-        assertServiceException(() -> afterSaleService.updateAfterSaleRefunded(AFTER_SALE_ID, ORDER_ID, PAY_REFUND_ID),
-                AFTER_SALE_REFUND_FAIL_STATUS_NOT_WAIT_REFUND);
+        // 调用：同一退款单的重复成功回调幂等返回，不重复执行退款联动
+        afterSaleService.updateAfterSaleRefunded(AFTER_SALE_ID, ORDER_ID, PAY_REFUND_ID);
         assertNoSideEffect();
     }
 

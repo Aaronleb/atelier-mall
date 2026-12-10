@@ -73,6 +73,8 @@ public class MemberPointRecordServiceImplTest extends BaseDbUnitTest {
     private PasswordEncoder passwordEncoder;
     @MockitoBean
     private MemberUserProducer memberUserProducer;
+    @MockitoBean
+    private MemberPointBudgetService memberPointBudgetService;
 
     // ========== createPointRecord ==========
 
