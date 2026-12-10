@@ -35,6 +35,7 @@
 | 9 | `v2_09_fix_mojibake.sql` | 乱码修复 | — | 修复历史乱码文案，可重复执行 |
 | 10 | `v2_10_rbac_menu_backfill.sql` | FR-090 RBAC 矩阵回填 | 5300–5699 | 回填 v2_01 执行时尚未创建的 V2 菜单；新增财务结算角色 5107（审核/结算分离） |
 | 11 | `v2_11_demo_seed_repair.sql` | 演示数据修复（仅本地/演示/UAT） | — | 补齐演示会员 2/3；为演示会员初始积分补记流水，修复对账差异 |
+| 12 | `v2_12_demo_menu_link_fix.sql` | 演示装修链接修复（仅本地/演示/UAT） | — | 首页“新品首发”由空结果的搜索页改为商品列表 `/pages/goods/list`；幂等 |
 
 > 注意：`v2_10` 必须在 `v2_03`–`v2_06` 之后执行，否则 V2 业务菜单仍无法授予岗位角色。
 
@@ -55,7 +56,8 @@ for f in \
   sql/v2/v2_08_brand_cleanup.sql \
   sql/v2/v2_09_fix_mojibake.sql \
   sql/v2/v2_10_rbac_menu_backfill.sql \
-  sql/v2/v2_11_demo_seed_repair.sql; do
+  sql/v2/v2_11_demo_seed_repair.sql \
+  sql/v2/v2_12_demo_menu_link_fix.sql; do
   echo ">>> Executing $f"
   mysql -u"${DB_USER}" -p --default-character-set=utf8mb4 "${DB_NAME}" < "$f"
 done
