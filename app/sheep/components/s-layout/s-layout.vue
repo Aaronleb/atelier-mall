@@ -32,8 +32,9 @@
         ></view>
 
         <!-- 顶部导航栏-情况4：装修组件导航栏-沉浸式 -->
+        <!-- 无装修导航单元格时不再渲染透明浮层，避免遮挡页面自定义头部的点击区域 -->
         <s-custom-navbar
-          v-if="navbar === 'custom' && navbarMode === 'inner'"
+          v-if="navbar === 'custom' && navbarMode === 'inner' && customNavVisible"
           :data="navbarStyle"
           :showLeftButton="showLeftButton"
         />
@@ -157,6 +158,16 @@
       return 'normal';
     }
     return 'inner';
+  });
+
+  // 装修导航栏是否需要渲染：无单元格且无左侧按钮时，透明浮层只会挡住页面自定义头部
+  const customNavVisible = computed(() => {
+    const data = props.navbarStyle || {};
+    let cells = data.otherCells || [];
+    // #ifdef MP
+    cells = data.mpCells || [];
+    // #endif
+    return cells.length > 0 || props.showLeftButton;
   });
 
   // 背景1

@@ -65,11 +65,12 @@
                 />
               </template>
             </s-goods-item>
-            <view v-if="!state.editMode" class="sku-edit-row">
-              <button class="ss-reset-button sku-edit-btn" @tap="openSkuEditor(item)">
-                修改规格
-              </button>
-            </view>
+          </view>
+          <!-- 修改规格：独立一行，避免作为 flex 子项挤压商品卡导致按钮/卡片越过屏幕右边缘 -->
+          <view v-if="!state.editMode" class="sku-edit-row">
+            <button class="ss-reset-button sku-edit-btn" @tap="openSkuEditor(item)">
+              修改规格
+            </button>
           </view>
         </view>
       </view>
@@ -475,6 +476,8 @@
   .sku-edit-row {
     display: flex;
     justify-content: flex-end;
+    width: 100%;
+    box-sizing: border-box;
     padding: 0 24rpx 16rpx;
 
     .sku-edit-btn {

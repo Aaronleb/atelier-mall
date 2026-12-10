@@ -1,7 +1,7 @@
 <!-- 装修组件：品牌头部（品牌字标 + 会员入口 + 搜索） -->
 <template>
-  <view class="brand-header">
-    <view class="brand-row">
+  <view class="brand-header" :style="headerStyle">
+    <view class="brand-row" :style="brandRowStyle">
       <view class="brand-lockup">
         <view class="brand-name-row">
           <text class="brand-name">杯间酒里</text>
@@ -36,8 +36,31 @@
 
 <script setup>
   import sheep from '@/sheep';
+  import { computed } from 'vue';
+
   const props = defineProps({
     data: { type: Object, default: () => ({}) },
+  });
+
+  // 沉浸式装修页里，品牌头部就是页面顶部导航：需要自己避开状态栏与微信胶囊按钮
+  const statusBarHeight = Number(sheep.$platform.device.statusBarHeight || 0);
+  const headerStyle = computed(() => {
+    return statusBarHeight > 0 ? { paddingTop: `${statusBarHeight}px` } : {};
+  });
+
+  const brandRowStyle = computed(() => {
+    let paddingRight = 0;
+    // #ifdef MP
+    const capsule = sheep.$platform.capsule || {};
+    const windowWidth = Number(sheep.$platform.device.windowWidth || 0);
+    if (windowWidth > 0 && Number(capsule.left) > 0) {
+      // 页面左右安全边距 --v2-gutter = 32rpx，换算成 px
+      const gutter = (windowWidth / 750) * 32;
+      // 让右侧会员入口停在胶囊按钮左侧，并保留 8px 间距
+      paddingRight = Math.max(0, windowWidth - Number(capsule.left) + 8 - gutter);
+    }
+    // #endif
+    return paddingRight > 0 ? { paddingRight: `${paddingRight}px` } : {};
   });
 </script>
 
