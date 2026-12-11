@@ -140,6 +140,7 @@ import { ChatConversationApi, ChatConversationVO } from '@/api/ai/chat/conversat
 import RoleRepository from '../role/RoleRepository.vue'
 import { Bottom, Top } from '@element-plus/icons-vue'
 import roleAvatarDefaultImg from '@/assets/ai/gpt.svg'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const message = useMessage() // 消息弹窗
 
@@ -366,7 +367,7 @@ const handleRoleRepository = async () => {
 /** 监听选中的对话 */
 const { activeId } = toRefs(props)
 watch(activeId, async (newValue, _oldValue) => {
-  activeConversationId.value = newValue ? parseId(newValue) as number : null
+  activeConversationId.value = newValue ? (parseId(newValue) as number) : null
 })
 
 // 定义 public 方法

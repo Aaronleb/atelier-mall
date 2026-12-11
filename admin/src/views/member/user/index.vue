@@ -361,7 +361,7 @@ const handleUpdateStatus = async (row: UserApi.UserVO) => {
   const targetStatus = row.status === 0 ? 1 : 0
   const actionText = targetStatus === 1 ? '禁用（禁购）' : '解除禁用'
   await message.confirm('确认' + actionText + '会员「' + row.nickname + '」？')
-  await UserApi.updateUserStatus(row.id, targetStatus)
+  await UserApi.updateUserStatus(row.id!, targetStatus)
   message.success(actionText + '成功')
   await getList()
 }

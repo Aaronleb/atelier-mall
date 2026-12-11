@@ -141,7 +141,6 @@ const getTodo = async () => {
     todoLoading.value = false
   }
 }
-
 </script>
 <style lang="scss" scoped>
 .row {
@@ -149,6 +148,7 @@ const getTodo = async () => {
     margin-bottom: 1rem;
   }
 }
+
 .todo-title {
   font-size: 13px;
   color: #909399;
@@ -160,5 +160,4 @@ const getTodo = async () => {
   font-weight: 700;
   color: #16312b;
 }
-
 </style>

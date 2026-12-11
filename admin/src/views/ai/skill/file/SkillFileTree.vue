@@ -72,6 +72,7 @@
 </template>
 <script setup lang="ts">
 import type { AllowDropFunction, AllowDropType, NodeDropType, TreeInstance } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
 import { checkPermi } from '@/utils/permission'
 import { handleTree } from '@/utils/tree'
 import { SkillFileApi, SkillFileVO } from '@/api/ai/skill'

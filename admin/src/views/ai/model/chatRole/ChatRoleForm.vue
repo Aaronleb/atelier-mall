@@ -34,7 +34,7 @@
       </el-form-item>
       <el-form-item label="引用技能" prop="skillIds">
         <el-select v-model="formData.skillIds" placeholder="请选择技能" clearable multiple>
-          <el-option v-for="item in skillList" :key="item.id" :label="item.name" :value="item.id">
+          <el-option v-for="item in skillList" :key="item.id" :label="item.name" :value="item.id!">
             <span>{{ item.name }}</span>
             <span
               class="ml-8px inline-block max-w-360px truncate align-bottom text-12px text-[var(--el-text-color-secondary)]"

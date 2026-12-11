@@ -20,16 +20,19 @@ const createAppI18n = (locale: LocaleType) =>
 export let i18n: ReturnType<typeof createAppI18n>
 
 // 语言包变更会连带重载本模块。保留已安装的实例并写回新文案，避免热更新后界面退回原始 key
-if (import.meta.hot) {
-  const preserved = import.meta.hot.data.i18n as ReturnType<typeof createAppI18n> | undefined
+const hot = import.meta.hot
+if (hot) {
+  const preserved = hot.data.i18n as ReturnType<typeof createAppI18n> | undefined
   if (preserved) {
     i18n = preserved
     for (const [locale, messages] of Object.entries(localeMessages)) {
       i18n.global.setLocaleMessage(locale, messages)
     }
   }
-  import.meta.hot.dispose((data) => {
-    data.i18n = i18n
+  hot.dispose((data) => {
+    if (data) {
+      data.i18n = i18n
+    }
   })
 }
 

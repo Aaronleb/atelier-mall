@@ -88,6 +88,7 @@ import IdeaStep from './IdeaStep.vue'
 import ScriptStep from './ScriptStep.vue'
 import AssetStep from './AssetStep.vue'
 import StoryboardStep from './StoryboardStep.vue'
+import { ElMessageBox } from 'element-plus'
 
 // 画布：点击「画布」时再加载
 const DramaCanvas = defineAsyncComponent(() => import('../canvas/index.vue'))
