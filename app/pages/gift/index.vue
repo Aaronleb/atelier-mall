@@ -1,6 +1,10 @@
 <!-- 礼赠中心（V2 · FR-060 ~ FR-063） -->
 <template>
-  <s-layout :bgStyle="{ color: '#f9f7f5' }" title="杯间礼赠">
+  <view class="v2-page gift-apple-page">
+    <s-layout
+      :bgStyle="{ color: '#f5f5f7', backgroundColor: '#f5f5f7' }"
+      title="杯间礼赠"
+    >
     <view class="v2-page gift-page">
       <view class="hero-card">
         <text class="hero-badge">ATELIER GIFTING</text>
@@ -45,7 +49,8 @@
         </view>
       </view>
     </view>
-  </s-layout>
+    </s-layout>
+  </view>
 </template>
 
 <script setup>
@@ -61,71 +66,121 @@
 <style lang="scss" scoped>
   @import '@/sheep/scss/theme/_v2-tokens.scss';
 
+  /* Apple-inspired gifting skin; navigation and gift rules are unchanged. */
+  .gift-apple-page {
+    --v2-bg-page: #f5f5f7;
+    --v2-bg-card: #ffffff;
+    --v2-bg-subtle: #f5f5f7;
+    --v2-bg-olive-tint: #f5f5f7;
+    --v2-text-primary: #1d1d1f;
+    --v2-text-body: #1d1d1f;
+    --v2-text-secondary: #6e6e73;
+    --v2-text-muted: #6e6e73;
+    --v2-text-faint: #86868b;
+    --v2-text-on-dark: #ffffff;
+    --v2-brand-forest: #263b32;
+    --v2-brand-olive: #263b32;
+    --v2-brand-olive-dark: #263b32;
+    --v2-brand-brass: #86868b;
+    --v2-border-subtle: rgba(0, 0, 0, 0.06);
+    --v2-font-serif: var(--v2-font-sans);
+    --v2-shadow-card: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+
+    background: #f5f5f7;
+    color: #1d1d1f;
+    letter-spacing: 0;
+  }
+
+  .gift-apple-page :deep(.page-app) {
+    background-color: #f5f5f7 !important;
+  }
+
   .gift-page {
-    padding: var(--v2-space-md);
+    padding: 24rpx 28rpx 48rpx;
+    background: #f5f5f7;
   }
 
   .hero-card {
-    padding: 40rpx var(--v2-space-md);
-    border-radius: var(--v2-radius-lg);
-    background: var(--v2-bg-card);
-    border: 1rpx solid var(--v2-border-subtle);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding: 44rpx 32rpx 32rpx;
+    border: 0;
+    border-radius: 32rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
 
     .hero-badge {
+      margin-bottom: 16rpx;
+      color: #86868b;
       font-size: 20rpx;
+      font-weight: 500;
       letter-spacing: 3rpx;
-      color: var(--v2-brand-olive);
-      margin-bottom: 12rpx;
     }
 
     .hero-title {
-      font-size: 40rpx;
+      margin-bottom: 18rpx;
+      color: #1d1d1f;
+      font-family: var(--v2-font-sans);
+      font-size: 44rpx;
       font-weight: 600;
-      margin-bottom: 16rpx;
+      letter-spacing: 0;
+      line-height: 1.25;
     }
 
     .hero-desc {
-      font-size: 26rpx;
-      line-height: 1.6;
-      color: var(--v2-text-secondary);
-      margin-bottom: 28rpx;
+      margin-bottom: 30rpx;
+      color: #6e6e73;
+      font-size: 25rpx;
+      line-height: 1.65;
     }
 
     .hero-btn {
       width: 100%;
+      border: 0;
+      border-radius: 999rpx;
+      background: #263b32;
+      box-shadow: 0 8rpx 20rpx rgba(38, 59, 50, 0.16);
+      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: 0;
+
+      &::after {
+        border: 0;
+      }
     }
   }
 
   .adult-banner {
-    margin-top: var(--v2-space-sm);
-    padding: 18rpx 22rpx;
-    border-radius: var(--v2-radius-md);
-    background: var(--v2-bg-subtle);
     display: flex;
     align-items: flex-start;
-    gap: 12rpx;
+    gap: 14rpx;
+    margin-top: 18rpx;
+    padding: 20rpx 22rpx;
+    border: 0;
+    border-radius: 20rpx;
+    background: #ececef;
 
     .adult-tag {
       flex: none;
+      padding: 4rpx 14rpx;
+      border: 0;
+      border-radius: 999rpx;
+      background: #ffffff;
+      color: #6e6e73;
       font-size: 20rpx;
-      color: var(--v2-status-warning);
-      border: 1rpx solid var(--v2-status-warning);
-      border-radius: var(--v2-radius-pill);
-      padding: 2rpx 12rpx;
+      line-height: 1.4;
     }
 
     .adult-text {
-      font-size: 24rpx;
-      line-height: 1.5;
-      color: var(--v2-text-secondary);
+      color: #6e6e73;
+      font-size: 23rpx;
+      line-height: 1.55;
     }
   }
 
   .section {
-    margin-top: var(--v2-space-lg);
+    margin-top: 36rpx;
   }
 
   .section-head {
@@ -135,64 +190,100 @@
   }
 
   .section-title {
+    color: #1d1d1f;
+    font-family: var(--v2-font-sans);
     font-size: 32rpx;
     font-weight: 600;
+    letter-spacing: 0;
   }
 
   .section-sub {
-    font-size: 22rpx;
-    color: var(--v2-text-muted);
     margin-left: 14rpx;
+    color: #86868b;
+    font-size: 21rpx;
   }
 
   .steps {
     display: flex;
-    padding: 28rpx 16rpx;
-    background: var(--v2-bg-card);
-    border: 1rpx solid var(--v2-border-subtle);
-    border-radius: var(--v2-radius-lg);
+    padding: 32rpx 12rpx;
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
   }
 
   .step {
-    flex: 1;
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
   }
 
   .step-num {
-    width: 48rpx;
-    height: 48rpx;
-    border-radius: 50%;
-    background: var(--v2-bg-olive-tint);
-    color: var(--v2-brand-olive-dark);
-    font-size: 24rpx;
-    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 52rpx;
+    height: 52rpx;
+    border-radius: 50%;
+    background: #f5f5f7;
+    color: #263b32;
+    font-family: var(--v2-font-num);
+    font-size: 24rpx;
+    font-weight: 600;
   }
 
   .step-text {
-    margin-top: 12rpx;
-    font-size: 22rpx;
-    color: var(--v2-text-body);
+    margin-top: 14rpx;
+    color: #1d1d1f;
+    font-size: 21rpx;
+    line-height: 1.45;
     text-align: center;
   }
 
   .rule-card {
-    padding: 24rpx;
-    background: var(--v2-bg-card);
-    border: 1rpx solid var(--v2-border-subtle);
-    border-radius: var(--v2-radius-lg);
     display: flex;
     flex-direction: column;
-    gap: 12rpx;
+    gap: 16rpx;
+    padding: 28rpx;
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
   }
 
   .rule-item {
+    color: #6e6e73;
     font-size: 24rpx;
-    line-height: 1.6;
-    color: var(--v2-text-secondary);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 340px) {
+    .gift-page {
+      padding-right: 20rpx;
+      padding-left: 20rpx;
+    }
+
+    .hero-card {
+      padding: 36rpx 26rpx 28rpx;
+    }
+
+    .hero-title {
+      font-size: 40rpx;
+    }
+
+    .section-sub {
+      display: none;
+    }
+
+    .steps {
+      padding-right: 8rpx;
+      padding-left: 8rpx;
+    }
+
+    .step-text {
+      font-size: 20rpx;
+    }
   }
 </style>

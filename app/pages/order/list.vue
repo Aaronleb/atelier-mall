@@ -1,10 +1,17 @@
 <!-- 订单列表 -->
 <template>
-  <s-layout title="我的订单" :bgStyle="{ color: '#f9f7f5' }">
+  <view class="v2-page order-list-apple-page">
+    <s-layout
+      title="我的订单"
+      :bgStyle="{ color: '#f5f5f7', backgroundColor: '#f5f5f7' }"
+    >
     <su-sticky bgColor="#fff">
       <su-tabs
         :list="tabMaps"
         :scrollable="false"
+        :activeStyle="{ color: '#1d1d1f', fontWeight: 600 }"
+        :inactiveStyle="{ color: '#6e6e73' }"
+        lineColor="#263b32"
         @change="onTabsChange"
         :current="state.currentTab"
       />
@@ -115,7 +122,8 @@
       }"
       @tap="loadMore"
     />
-  </s-layout>
+    </s-layout>
+  </view>
 </template>
 
 <script setup>
@@ -369,6 +377,32 @@
 <style lang="scss" scoped>
   @import '@/sheep/scss/theme/_v2-tokens.scss';
 
+  /* Apple-inspired order list skin; all overrides stay local to this page. */
+  .order-list-apple-page {
+    --v2-bg-page: #f5f5f7;
+    --v2-bg-card: #ffffff;
+    --v2-bg-subtle: #f5f5f7;
+    --v2-bg-olive-tint: #f5f5f7;
+    --v2-text-primary: #1d1d1f;
+    --v2-text-body: #1d1d1f;
+    --v2-text-secondary: #6e6e73;
+    --v2-text-muted: #86868b;
+    --v2-text-inverse: #ffffff;
+    --v2-brand-forest: #263b32;
+    --v2-brand-olive: #263b32;
+    --v2-border-subtle: rgba(0, 0, 0, 0.055);
+    --v2-font-serif: var(--v2-font-sans);
+    --v2-shadow-card: 0 8rpx 28rpx rgba(0, 0, 0, 0.045);
+
+    background: #f5f5f7;
+    color: #1d1d1f;
+    letter-spacing: 0;
+  }
+
+  .order-list-apple-page :deep(.page-app) {
+    background-color: #f5f5f7 !important;
+  }
+
   .score-img {
     width: 36rpx;
     height: 36rpx;
@@ -543,5 +577,120 @@
 
   .info-color {
     color: var(--v2-text-muted);
+  }
+
+  .order-list-apple-page :deep(.u-tabs) {
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+    background: #ffffff;
+  }
+
+  .order-list-apple-page .order-list-card-box {
+    margin: 20rpx 24rpx;
+    border: 0;
+    border-radius: 28rpx;
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .order-list-apple-page .order-card-header {
+    min-height: 92rpx;
+    padding-right: 28rpx;
+    padding-left: 28rpx;
+  }
+
+  .order-list-apple-page .order-no {
+    color: #6e6e73;
+    font-weight: 400;
+  }
+
+  .order-list-apple-page .order-state {
+    font-weight: 600;
+  }
+
+  .order-list-apple-page .order-list-card-box > .border-bottom {
+    border-bottom: 0;
+  }
+
+  .order-list-apple-page :deep(.order-list-card-box .ss-order-card-warp) {
+    padding: 24rpx 28rpx;
+    background: #ffffff;
+  }
+
+  .order-list-apple-page :deep(.order-list-card-box .img-box) {
+    border-radius: 20rpx;
+    background: #f5f5f7;
+  }
+
+  .order-list-apple-page :deep(.order-list-card-box .title-text) {
+    color: #1d1d1f;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .order-list-apple-page :deep(.order-list-card-box .spec-text),
+  .order-list-apple-page :deep(.order-list-card-box .total-text) {
+    color: #86868b;
+  }
+
+  .order-list-apple-page :deep(.order-list-card-box .price-text) {
+    color: #1d1d1f !important;
+  }
+
+  .order-list-apple-page .pay-box {
+    margin-top: 0;
+    padding: 20rpx 28rpx;
+  }
+
+  .order-list-apple-page .pay-box .discounts-title {
+    color: #6e6e73;
+  }
+
+  .order-list-apple-page .pay-box .discounts-money {
+    color: #1d1d1f;
+    font-family: var(--v2-font-sans);
+    font-size: 32rpx;
+    font-weight: 600;
+  }
+
+  .order-list-apple-page .order-card-footer {
+    min-height: 104rpx;
+    padding: 12rpx 20rpx 20rpx;
+  }
+
+  .order-list-apple-page .tool-btn,
+  .order-list-apple-page .delete-btn {
+    min-height: 80rpx;
+    border: 0;
+    border-radius: 999rpx;
+    font-weight: 500;
+  }
+
+  .order-list-apple-page .tool-btn {
+    background: #f5f5f7;
+    color: #1d1d1f;
+  }
+
+  .order-list-apple-page .tool-btn.pay-btn {
+    background: #263b32;
+    box-shadow: 0 6rpx 16rpx rgba(38, 59, 50, 0.14);
+    color: #ffffff;
+  }
+
+  .order-list-apple-page .warning-color,
+  .order-list-apple-page .success-color {
+    color: #263b32;
+  }
+
+  .order-list-apple-page .info-color {
+    color: #86868b;
+  }
+
+  .order-list-apple-page :deep(.empty-visual) {
+    background: #ffffff;
+    box-shadow: var(--v2-shadow-card);
+  }
+
+  .order-list-apple-page :deep(.empty-text) {
+    color: #6e6e73;
   }
 </style>

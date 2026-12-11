@@ -65,6 +65,13 @@ const ROUTES = [
   { key: 'captain', hash: '/pages/commission/index', label: '团长中心' },
   { key: 'orders', hash: '/pages/order/list', label: '订单列表' },
 ];
+if (process.env.UI_AUDIT_ORDER_ID) {
+  ROUTES.push({
+    key: 'order-detail',
+    hash: `/pages/order/detail?id=${encodeURIComponent(process.env.UI_AUDIT_ORDER_ID)}`,
+    label: '订单详情',
+  });
+}
 const routeFilter = new Set(
   (process.env.UI_AUDIT_ROUTES || '')
     .split(',')
