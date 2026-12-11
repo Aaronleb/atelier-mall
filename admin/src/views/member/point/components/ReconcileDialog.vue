@@ -9,9 +9,7 @@
         placeholder="留空则全量核对，或输入会员ID"
         class="!w-240px"
       />
-      <el-button type="primary" :loading="loading" @click="runReconcile">
-        立即执行对账
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="runReconcile"> 立即执行对账 </el-button>
     </div>
 
     <div v-if="report" class="mb-16px">
@@ -26,15 +24,21 @@
         "
       />
       <el-descriptions :column="3" border class="mt-12px">
-        <el-descriptions-item label="核对账户数">{{ report.checkedUserCount }}</el-descriptions-item>
+        <el-descriptions-item label="核对账户数">{{
+          report.checkedUserCount
+        }}</el-descriptions-item>
         <el-descriptions-item label="差异账户数">
           <el-tag :type="report.diffUserCount === 0 ? 'success' : 'danger'">
             {{ report.diffUserCount }}
           </el-tag>
         </el-descriptions-item>
         <el-descriptions-item label="对账时间">{{ report.reconcileTime }}</el-descriptions-item>
-        <el-descriptions-item label="账户余额汇总">{{ report.totalUserPoint }}</el-descriptions-item>
-        <el-descriptions-item label="流水变动汇总">{{ report.totalRecordPoint }}</el-descriptions-item>
+        <el-descriptions-item label="账户余额汇总">{{
+          report.totalUserPoint
+        }}</el-descriptions-item>
+        <el-descriptions-item label="流水变动汇总">{{
+          report.totalRecordPoint
+        }}</el-descriptions-item>
         <el-descriptions-item label="待补扣差额">
           {{ report.pendingDeficitCount }} 笔（共 {{ report.pendingDeficitTotalPoint }} 积分）
         </el-descriptions-item>

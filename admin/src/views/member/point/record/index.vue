@@ -89,15 +89,8 @@
         >
           人工调整积分
         </el-button>
-        <el-button type="success" plain @click="reconcileRef?.open()">
-          对账核查
-        </el-button>
-        <el-button
-          type="success"
-          plain
-          v-hasPermi="['point:record:query']"
-          @click="handleExport"
-        >
+        <el-button type="success" plain @click="reconcileRef?.open()"> 对账核查 </el-button>
+        <el-button type="success" plain v-hasPermi="['point:record:query']" @click="handleExport">
           <Icon icon="ep:download" class="mr-5px" />导出流水
         </el-button>
       </el-form-item>

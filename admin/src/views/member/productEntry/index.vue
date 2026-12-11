@@ -2,10 +2,22 @@
   <ContentWrap>
     <el-form :inline="true" :model="queryParams" class="-mb-15px">
       <el-form-item label="入口名称">
-        <el-input v-model="queryParams.name" class="!w-180px" clearable placeholder="入口名称" @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.name"
+          class="!w-180px"
+          clearable
+          placeholder="入口名称"
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="渠道码">
-        <el-input v-model="queryParams.channelCode" class="!w-180px" clearable placeholder="唯一渠道码" @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.channelCode"
+          class="!w-180px"
+          clearable
+          placeholder="唯一渠道码"
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="状态">
         <el-select v-model="queryParams.status" class="!w-120px" clearable placeholder="全部">
@@ -15,7 +27,9 @@
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
-        <el-button type="primary" @click="openForm()"><Icon icon="ep:plus" class="mr-5px" />新增商品入口</el-button>
+        <el-button type="primary" @click="openForm()"
+          ><Icon icon="ep:plus" class="mr-5px" />新增商品入口</el-button
+        >
         <el-button type="success" plain @click="openStats()">效果统计与导出</el-button>
       </el-form-item>
     </el-form>
@@ -40,12 +54,16 @@
       <el-table-column label="落地路径" min-width="220">
         <template #default="{ row }">
           <span class="text-12px text-gray-500">{{ fullEntryUrl(row.entryPath) }}</span>
-          <el-button link type="primary" class="ml-6px" @click="copyPath(row.entryPath)">复制</el-button>
+          <el-button link type="primary" class="ml-6px" @click="copyPath(row.entryPath)"
+            >复制</el-button
+          >
         </template>
       </el-table-column>
       <el-table-column label="状态" width="90">
         <template #default="{ row }">
-          <el-tag :type="row.status === 0 ? 'success' : 'info'">{{ row.status === 0 ? '启用' : '停用' }}</el-tag>
+          <el-tag :type="row.status === 0 ? 'success' : 'info'">{{
+            row.status === 0 ? '启用' : '停用'
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="240" fixed="right">
@@ -68,10 +86,18 @@
   </ContentWrap>
 
   <!-- 新增/编辑弹窗 -->
-  <el-dialog v-model="formVisible" :title="form.id ? '编辑商品专属入口' : '新增商品专属入口'" width="560px">
+  <el-dialog
+    v-model="formVisible"
+    :title="form.id ? '编辑商品专属入口' : '新增商品专属入口'"
+    width="560px"
+  >
     <el-form label-width="100px">
-      <el-form-item label="入口名称"><el-input v-model="form.name" placeholder="如：线下品鉴会专属商品码" /></el-form-item>
-      <el-form-item label="唯一渠道码"><el-input v-model="form.channelCode" placeholder="留空自动生成，需全局唯一" /></el-form-item>
+      <el-form-item label="入口名称"
+        ><el-input v-model="form.name" placeholder="如：线下品鉴会专属商品码"
+      /></el-form-item>
+      <el-form-item label="唯一渠道码"
+        ><el-input v-model="form.channelCode" placeholder="留空自动生成，需全局唯一"
+      /></el-form-item>
       <el-form-item label="目标 SPU ID">
         <el-input-number v-model="form.spuId" :min="1" class="!w-220px" />
         <div v-if="form.id" class="text-12px text-gray-500 mt-4px">
@@ -84,7 +110,9 @@
           <el-radio :value="1">停用</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item label="备注/原因"><el-input v-model="form.remark" type="textarea" :rows="2" /></el-form-item>
+      <el-form-item label="备注/原因"
+        ><el-input v-model="form.remark" type="textarea" :rows="2"
+      /></el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="formVisible = false">取消</el-button>
@@ -102,7 +130,11 @@
       class="mb-12px"
     />
     <div class="flex items-center justify-between mb-12px text-13px text-gray-500">
-      <span>最近更新时间：{{ statsData.lastUpdatedTime || '-' }}（时区：{{ statsData.timezone || 'Asia/Shanghai' }}）</span>
+      <span
+        >最近更新时间：{{ statsData.lastUpdatedTime || '-' }}（时区：{{
+          statsData.timezone || 'Asia/Shanghai'
+        }}）</span
+      >
       <el-button type="primary" size="small" @click="handleExport">导出 Excel</el-button>
     </div>
     <el-table :data="statsData.list || []" border size="small">
@@ -188,7 +220,10 @@ const formVisible = ref(false)
 const form = reactive<any>({})
 const openForm = (row?: ProductEntryApi.ProductEntryVO) => {
   Object.keys(form).forEach((k) => delete form[k])
-  Object.assign(form, row ? { ...row } : { name: '', channelCode: '', spuId: undefined, status: 0, remark: '' })
+  Object.assign(
+    form,
+    row ? { ...row } : { name: '', channelCode: '', spuId: undefined, status: 0, remark: '' }
+  )
   formVisible.value = true
 }
 
@@ -214,7 +249,9 @@ const submitForm = async () => {
 
 const toggleStatus = async (row: ProductEntryApi.ProductEntryVO) => {
   const next = row.status === 0 ? 1 : 0
-  await ElMessageBox.confirm(`确认${next === 1 ? '停用' : '启用'}入口「${row.name}」？`, '提示', { type: 'warning' })
+  await ElMessageBox.confirm(`确认${next === 1 ? '停用' : '启用'}入口「${row.name}」？`, '提示', {
+    type: 'warning'
+  })
   await ProductEntryApi.updateProductEntryStatus(row.id!, next)
   ElMessage.success('状态已更新')
   await getList()

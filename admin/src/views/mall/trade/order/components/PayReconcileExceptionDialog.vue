@@ -11,12 +11,7 @@
         />
       </el-form-item>
       <el-form-item label="处理状态">
-        <el-select
-          v-model="queryParams.handleStatus"
-          clearable
-          placeholder="全部"
-          class="!w-150px"
-        >
+        <el-select v-model="queryParams.handleStatus" clearable placeholder="全部" class="!w-150px">
           <el-option :value="0" label="待处理" />
           <el-option :value="1" label="已核查处理" />
           <el-option :value="2" label="已忽略" />
@@ -50,7 +45,12 @@
           <el-tag v-else type="info">已忽略</el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="详情说明" prop="detailMessage" min-width="180" show-overflow-tooltip />
+      <el-table-column
+        label="详情说明"
+        prop="detailMessage"
+        min-width="180"
+        show-overflow-tooltip
+      />
       <el-table-column label="操作" width="140" fixed="right">
         <template #default="{ row }">
           <el-button

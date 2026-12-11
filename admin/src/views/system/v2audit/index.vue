@@ -8,7 +8,12 @@
       label-width="76px"
     >
       <el-form-item label="事件类型" prop="eventType">
-        <el-select v-model="queryParams.eventType" placeholder="全部事件" clearable class="!w-180px">
+        <el-select
+          v-model="queryParams.eventType"
+          placeholder="全部事件"
+          clearable
+          class="!w-180px"
+        >
           <el-option label="越权拦截 (ACCESS_DENIED)" value="ACCESS_DENIED" />
           <el-option label="关键操作 (CRITICAL_OP)" value="CRITICAL_OP" />
         </el-select>
@@ -23,7 +28,12 @@
         />
       </el-form-item>
       <el-form-item label="结果状态" prop="resultStatus">
-        <el-select v-model="queryParams.resultStatus" placeholder="全部结果" clearable class="!w-160px">
+        <el-select
+          v-model="queryParams.resultStatus"
+          placeholder="全部结果"
+          clearable
+          class="!w-160px"
+        >
           <el-option label="已拦截 (DENIED)" value="DENIED" />
           <el-option label="成功 (SUCCESS)" value="SUCCESS" />
           <el-option label="失败 (FAILED)" value="FAILED" />

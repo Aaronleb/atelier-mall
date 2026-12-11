@@ -2,7 +2,12 @@
   <ContentWrap>
     <el-form :model="queryParams" :inline="true" label-width="80px" class="-mb-15px">
       <el-form-item label="统计周期" prop="periodType">
-        <el-select v-model="queryParams.periodType" placeholder="全部周期" clearable class="!w-180px">
+        <el-select
+          v-model="queryParams.periodType"
+          placeholder="全部周期"
+          clearable
+          class="!w-180px"
+        >
           <el-option label="按月 (MONTHLY)" value="MONTHLY" />
           <el-option label="按季 (QUARTERLY)" value="QUARTERLY" />
           <el-option label="按年 (YEARLY)" value="YEARLY" />
@@ -10,7 +15,12 @@
         </el-select>
       </el-form-item>
       <el-form-item label="周期标识" prop="periodKey">
-        <el-input v-model="queryParams.periodKey" placeholder="如 2026-12" clearable class="!w-180px" />
+        <el-input
+          v-model="queryParams.periodKey"
+          placeholder="如 2026-12"
+          clearable
+          class="!w-180px"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">搜索</el-button>
@@ -23,9 +33,7 @@
         >
           人工调整积分
         </el-button>
-        <el-button type="success" plain @click="reconcileRef?.open()">
-          对账核查
-        </el-button>
+        <el-button type="success" plain @click="reconcileRef?.open()"> 对账核查 </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -35,9 +43,7 @@
       <el-table-column label="编号" prop="id" width="80" align="center" />
       <el-table-column label="预算名称" prop="budgetName" min-width="180" />
       <el-table-column label="周期" width="150" align="center">
-        <template #default="{ row }">
-          {{ row.periodType }} / {{ row.periodKey }}
-        </template>
+        <template #default="{ row }"> {{ row.periodType }} / {{ row.periodKey }} </template>
       </el-table-column>
       <el-table-column label="使用进度" min-width="200">
         <template #default="{ row }">
@@ -46,7 +52,8 @@
             :status="calcStatus(row)"
           />
           <div class="text-12px text-gray-500 mt-4px">
-            已用 {{ row.usedBudget || 0 }} / 总额 {{ row.totalBudget }}（预警阈值 {{ row.warnThresholdPercent }}%）
+            已用 {{ row.usedBudget || 0 }} / 总额 {{ row.totalBudget }}（预警阈值
+            {{ row.warnThresholdPercent }}%）
           </div>
         </template>
       </el-table-column>
@@ -89,7 +96,11 @@
   </ContentWrap>
 
   <!-- 新增/编辑预算弹窗 -->
-  <Dialog v-model="formVisible" :title="formData.id ? '编辑积分预算' : '新增积分预算'" width="560px">
+  <Dialog
+    v-model="formVisible"
+    :title="formData.id ? '编辑积分预算' : '新增积分预算'"
+    width="560px"
+  >
     <el-form :model="formData" label-width="110px">
       <el-form-item label="预算名称" required>
         <el-input v-model="formData.budgetName" placeholder="例如 2026年12月积分预算" />
@@ -125,7 +136,12 @@
         <el-input-number v-model="formData.totalBudget" :min="1" class="!w-full" />
       </el-form-item>
       <el-form-item label="预警阈值(%)" required>
-        <el-input-number v-model="formData.warnThresholdPercent" :min="1" :max="100" class="!w-full" />
+        <el-input-number
+          v-model="formData.warnThresholdPercent"
+          :min="1"
+          :max="100"
+          class="!w-full"
+        />
       </el-form-item>
       <el-form-item label="超预算策略" required>
         <el-radio-group v-model="formData.exceedPolicy">

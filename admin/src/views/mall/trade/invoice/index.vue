@@ -31,7 +31,9 @@
       <el-table-column label="发票抬头" prop="title" min-width="180" show-overflow-tooltip />
       <el-table-column label="类型" width="90">
         <template #default="{ row }">
-          <el-tag :type="row.type === 2 ? 'warning' : 'info'">{{ row.type === 2 ? '企业' : '个人' }}</el-tag>
+          <el-tag :type="row.type === 2 ? 'warning' : 'info'">{{
+            row.type === 2 ? '企业' : '个人'
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="税号" prop="taxNo" min-width="180" show-overflow-tooltip />
@@ -48,9 +50,15 @@
       <el-table-column label="申请时间" prop="createTime" :formatter="dateFormatter" width="170" />
       <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
-          <el-button v-if="row.status === 0" type="primary" link @click="openIssue(row)">开票</el-button>
-          <el-button v-if="row.status === 0" type="danger" link @click="openReject(row)">驳回</el-button>
-          <el-link v-if="row.fileUrl" type="primary" :href="row.fileUrl" target="_blank">发票文件</el-link>
+          <el-button v-if="row.status === 0" type="primary" link @click="openIssue(row)"
+            >开票</el-button
+          >
+          <el-button v-if="row.status === 0" type="danger" link @click="openReject(row)"
+            >驳回</el-button
+          >
+          <el-link v-if="row.fileUrl" type="primary" :href="row.fileUrl" target="_blank"
+            >发票文件</el-link
+          >
         </template>
       </el-table-column>
     </el-table>
@@ -80,7 +88,12 @@
   <el-dialog v-model="rejectVisible" title="驳回发票申请" width="520px">
     <el-form label-width="90px">
       <el-form-item label="驳回原因">
-        <el-input v-model="rejectForm.remark" type="textarea" :rows="3" placeholder="请填写驳回原因" />
+        <el-input
+          v-model="rejectForm.remark"
+          type="textarea"
+          :rows="3"
+          placeholder="请填写驳回原因"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
@@ -91,93 +104,93 @@
 </template>
 
 <script setup lang="ts">
-  import * as InvoiceApi from '@/api/mall/trade/invoice'
-  import { dateFormatter } from '@/utils/formatTime'
-  import { fenToYuan } from '@/utils'
-  import { ElMessage } from 'element-plus'
+import * as InvoiceApi from '@/api/mall/trade/invoice'
+import { dateFormatter } from '@/utils/formatTime'
+import { fenToYuan } from '@/utils'
+import { ElMessage } from 'element-plus'
 
-  defineOptions({ name: 'TradeInvoice' })
+defineOptions({ name: 'TradeInvoice' })
 
-  const loading = ref(false)
-  const list = ref<InvoiceApi.InvoiceVO[]>([])
-  const total = ref(0)
-  const queryParams = reactive({
-    pageNo: 1,
-    pageSize: 10,
-    orderId: undefined as number | undefined,
-    status: undefined as number | undefined,
-  })
+const loading = ref(false)
+const list = ref<InvoiceApi.InvoiceVO[]>([])
+const total = ref(0)
+const queryParams = reactive({
+  pageNo: 1,
+  pageSize: 10,
+  orderId: undefined as number | undefined,
+  status: undefined as number | undefined
+})
 
-  const getList = async () => {
-    loading.value = true
-    try {
-      const data = await InvoiceApi.getInvoicePage(queryParams)
-      list.value = data.list || []
-      total.value = data.total || 0
-    } finally {
-      loading.value = false
-    }
+const getList = async () => {
+  loading.value = true
+  try {
+    const data = await InvoiceApi.getInvoicePage(queryParams)
+    list.value = data.list || []
+    total.value = data.total || 0
+  } finally {
+    loading.value = false
   }
+}
 
-  const handleQuery = () => {
-    queryParams.pageNo = 1
-    getList()
+const handleQuery = () => {
+  queryParams.pageNo = 1
+  getList()
+}
+
+const resetQuery = () => {
+  queryParams.orderId = undefined
+  queryParams.status = undefined
+  handleQuery()
+}
+
+const submitting = ref(false)
+const issueVisible = ref(false)
+const rejectVisible = ref(false)
+const issueForm = reactive({ id: 0, fileUrl: '', remark: '' })
+const rejectForm = reactive({ id: 0, remark: '' })
+
+const openIssue = (row: InvoiceApi.InvoiceVO) => {
+  issueForm.id = row.id as number
+  issueForm.fileUrl = ''
+  issueForm.remark = ''
+  issueVisible.value = true
+}
+
+const submitIssue = async () => {
+  submitting.value = true
+  try {
+    await InvoiceApi.issueInvoice({ ...issueForm })
+    ElMessage.success('开票成功')
+    issueVisible.value = false
+    await getList()
+  } finally {
+    submitting.value = false
   }
+}
 
-  const resetQuery = () => {
-    queryParams.orderId = undefined
-    queryParams.status = undefined
-    handleQuery()
+const openReject = (row: InvoiceApi.InvoiceVO) => {
+  rejectForm.id = row.id as number
+  rejectForm.remark = ''
+  rejectVisible.value = true
+}
+
+const submitReject = async () => {
+  if (!rejectForm.remark.trim()) {
+    ElMessage.warning('请填写驳回原因')
+    return
   }
-
-  const submitting = ref(false)
-  const issueVisible = ref(false)
-  const rejectVisible = ref(false)
-  const issueForm = reactive({ id: 0, fileUrl: '', remark: '' })
-  const rejectForm = reactive({ id: 0, remark: '' })
-
-  const openIssue = (row: InvoiceApi.InvoiceVO) => {
-    issueForm.id = row.id as number
-    issueForm.fileUrl = ''
-    issueForm.remark = ''
-    issueVisible.value = true
+  submitting.value = true
+  try {
+    await InvoiceApi.rejectInvoice({ ...rejectForm })
+    ElMessage.success('已驳回')
+    rejectVisible.value = false
+    await getList()
+  } finally {
+    submitting.value = false
   }
+}
 
-  const submitIssue = async () => {
-    submitting.value = true
-    try {
-      await InvoiceApi.issueInvoice({ ...issueForm })
-      ElMessage.success('开票成功')
-      issueVisible.value = false
-      await getList()
-    } finally {
-      submitting.value = false
-    }
-  }
-
-  const openReject = (row: InvoiceApi.InvoiceVO) => {
-    rejectForm.id = row.id as number
-    rejectForm.remark = ''
-    rejectVisible.value = true
-  }
-
-  const submitReject = async () => {
-    if (!rejectForm.remark.trim()) {
-      ElMessage.warning('请填写驳回原因')
-      return
-    }
-    submitting.value = true
-    try {
-      await InvoiceApi.rejectInvoice({ ...rejectForm })
-      ElMessage.success('已驳回')
-      rejectVisible.value = false
-      await getList()
-    } finally {
-      submitting.value = false
-    }
-  }
-
-  onMounted(() => {
-    getList()
-  })
+onMounted(() => {
+  getList()
+})
 </script>

@@ -84,8 +84,12 @@
       </div>
     </template>
     <el-descriptions :column="3" border>
-      <el-descriptions-item label="首次来源">{{ archive.sourceName || '未记录' }}</el-descriptions-item>
-      <el-descriptions-item label="注册时间">{{ formatDate(archive.createTime) }}</el-descriptions-item>
+      <el-descriptions-item label="首次来源">{{
+        archive.sourceName || '未记录'
+      }}</el-descriptions-item>
+      <el-descriptions-item label="注册时间">{{
+        formatDate(archive.createTime)
+      }}</el-descriptions-item>
       <el-descriptions-item label="当前积分">{{ archive.point ?? 0 }}</el-descriptions-item>
     </el-descriptions>
     <div class="mt-12px">
@@ -107,16 +111,26 @@
       <div v-for="(answer, index) in archive.answers" :key="index" class="mb-4px text-13px">
         {{ answer.question }}：{{ (answer.options || []).join('、') }}
       </div>
-      <span v-if="!archive.answers || archive.answers.length === 0" class="text-gray-500">未填写</span>
+      <span v-if="!archive.answers || archive.answers.length === 0" class="text-gray-500"
+        >未填写</span
+      >
     </div>
     <div class="mt-12px">
       <div class="font-bold mb-8px">跟进记录</div>
       <div class="flex mb-8px">
-        <el-input v-model="followContent" placeholder="填写跟进内容，如：电话沟通偏好干红" class="!w-420px" />
+        <el-input
+          v-model="followContent"
+          placeholder="填写跟进内容，如：电话沟通偏好干红"
+          class="!w-420px"
+        />
         <el-button type="primary" class="ml-8px" @click="addFollowRecord">添加</el-button>
       </div>
       <el-timeline>
-        <el-timeline-item v-for="item in archive.followList" :key="item.id" :timestamp="formatDate(item.createTime)">
+        <el-timeline-item
+          v-for="item in archive.followList"
+          :key="item.id"
+          :timestamp="formatDate(item.createTime)"
+        >
           {{ item.content }}
         </el-timeline-item>
       </el-timeline>
@@ -258,7 +272,7 @@ const openProfileDialog = async () => {
   try {
     const [questions, answers] = await Promise.all([
       ProfileApi.getQuestionList(),
-      ProfileApi.getMemberProfileAnswers(id),
+      ProfileApi.getMemberProfileAnswers(id)
     ])
     profileQuestions.value = questions || []
     const nextAnswers: Record<number, any> = {}

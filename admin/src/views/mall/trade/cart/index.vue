@@ -31,12 +31,8 @@
         />
       </el-form-item>
       <el-form-item>
-        <el-button @click="handleQuery">
-          <Icon icon="ep:search" class="mr-5px" />查询
-        </el-button>
-        <el-button @click="resetQuery">
-          <Icon icon="ep:refresh" class="mr-5px" />重置
-        </el-button>
+        <el-button @click="handleQuery"> <Icon icon="ep:search" class="mr-5px" />查询 </el-button>
+        <el-button @click="resetQuery"> <Icon icon="ep:refresh" class="mr-5px" />重置 </el-button>
       </el-form-item>
     </el-form>
   </ContentWrap>
@@ -64,7 +60,9 @@
       <el-table-column label="数量" prop="count" width="90" align="center" />
       <el-table-column label="选中" width="90" align="center">
         <template #default="{ row }">
-          <el-tag :type="row.selected ? 'success' : 'info'">{{ row.selected ? '是' : '否' }}</el-tag>
+          <el-tag :type="row.selected ? 'success' : 'info'">{{
+            row.selected ? '是' : '否'
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="加入时间" prop="createTime" width="170" :formatter="dateFormatter" />
@@ -79,44 +77,44 @@
 </template>
 
 <script setup lang="ts">
-  import { dateFormatter } from '@/utils/formatTime'
-  import * as CartApi from '@/api/mall/trade/cart'
+import { dateFormatter } from '@/utils/formatTime'
+import * as CartApi from '@/api/mall/trade/cart'
 
-  defineOptions({ name: 'TradeCartQuery' })
+defineOptions({ name: 'TradeCartQuery' })
 
-  const loading = ref(false)
-  const list = ref<CartApi.CartVO[]>([])
-  const total = ref(0)
-  const queryParams = reactive({
-    pageNo: 1,
-    pageSize: 10,
-    userId: undefined as number | undefined,
-    spuId: undefined as number | undefined,
-    createTime: undefined as string[] | undefined,
-  })
+const loading = ref(false)
+const list = ref<CartApi.CartVO[]>([])
+const total = ref(0)
+const queryParams = reactive({
+  pageNo: 1,
+  pageSize: 10,
+  userId: undefined as number | undefined,
+  spuId: undefined as number | undefined,
+  createTime: undefined as string[] | undefined
+})
 
-  const getList = async () => {
-    loading.value = true
-    try {
-      const data = await CartApi.getCartPage(queryParams)
-      list.value = data.list || []
-      total.value = data.total || 0
-    } finally {
-      loading.value = false
-    }
+const getList = async () => {
+  loading.value = true
+  try {
+    const data = await CartApi.getCartPage(queryParams)
+    list.value = data.list || []
+    total.value = data.total || 0
+  } finally {
+    loading.value = false
   }
+}
 
-  const handleQuery = () => {
-    queryParams.pageNo = 1
-    getList()
-  }
+const handleQuery = () => {
+  queryParams.pageNo = 1
+  getList()
+}
 
-  const resetQuery = () => {
-    queryParams.userId = undefined
-    queryParams.spuId = undefined
-    queryParams.createTime = undefined
-    handleQuery()
-  }
+const resetQuery = () => {
+  queryParams.userId = undefined
+  queryParams.spuId = undefined
+  queryParams.createTime = undefined
+  handleQuery()
+}
 
-  onMounted(getList)
+onMounted(getList)
 </script>

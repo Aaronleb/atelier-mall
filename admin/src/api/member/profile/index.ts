@@ -49,6 +49,6 @@ export const updateMemberProfileAnswers = async (userId: number, answers: any[])
   return await request.put({
     url: '/member/profile/answer/update',
     params: { userId },
-    data: { answers },
+    data: { answers }
   })
 }

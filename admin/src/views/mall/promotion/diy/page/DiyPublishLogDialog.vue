@@ -1,7 +1,13 @@
 <template>
   <Dialog v-model="dialogVisible" :title="dialogTitle" width="960px">
     <el-table v-loading="loading" :data="list" :stripe="true" :show-overflow-tooltip="true">
-      <el-table-column label="时间" align="center" prop="createTime" :formatter="dateFormatter" width="165px" />
+      <el-table-column
+        label="时间"
+        align="center"
+        prop="createTime"
+        :formatter="dateFormatter"
+        width="165px"
+      />
       <el-table-column label="动作" align="center" prop="actionType" width="100px">
         <template #default="scope">
           <el-tag :type="scope.row.actionType === 'PUBLISH' ? 'primary' : 'info'">

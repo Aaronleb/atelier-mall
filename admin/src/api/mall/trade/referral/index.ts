@@ -31,7 +31,11 @@ export const exportReferralExcel = async (params: any) => {
   return await request.download({ url: '/trade/referral/export-excel', params })
 }
 
-export const rebindReferral = async (data: { id: number; newReferrerUserId: number; reason: string }) => {
+export const rebindReferral = async (data: {
+  id: number
+  newReferrerUserId: number
+  reason: string
+}) => {
   return await request.put({ url: '/trade/referral/rebind', data })
 }
 

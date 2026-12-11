@@ -1,11 +1,29 @@
 <template>
   <ContentWrap>
-    <el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="88px" class="-mb-15px">
+    <el-form
+      :model="queryParams"
+      ref="queryFormRef"
+      :inline="true"
+      label-width="88px"
+      class="-mb-15px"
+    >
       <el-form-item label="推荐人ID" prop="referrerUserId">
-        <el-input v-model="queryParams.referrerUserId" placeholder="请输入推荐人ID" clearable class="!w-200px" @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.referrerUserId"
+          placeholder="请输入推荐人ID"
+          clearable
+          class="!w-200px"
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="被推荐人ID" prop="inviteeUserId">
-        <el-input v-model="queryParams.inviteeUserId" placeholder="请输入被推荐人ID" clearable class="!w-200px" @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.inviteeUserId"
+          placeholder="请输入被推荐人ID"
+          clearable
+          class="!w-200px"
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="全部状态" clearable class="!w-200px">
@@ -16,12 +34,22 @@
         </el-select>
       </el-form-item>
       <el-form-item label="推荐入口码" prop="entryCode">
-        <el-input v-model="queryParams.entryCode" placeholder="例如 REF1001" clearable class="!w-180px" />
+        <el-input
+          v-model="queryParams.entryCode"
+          placeholder="例如 REF1001"
+          clearable
+          class="!w-180px"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery"><Icon icon="ep:search" class="mr-5px" />搜索</el-button>
         <el-button @click="resetQuery"><Icon icon="ep:refresh" class="mr-5px" />重置</el-button>
-        <el-button type="success" plain @click="handleExport" v-hasPermi="['trade:referral:export']">
+        <el-button
+          type="success"
+          plain
+          @click="handleExport"
+          v-hasPermi="['trade:referral:export']"
+        >
           <Icon icon="ep:download" class="mr-5px" />导出 Excel
         </el-button>
       </el-form-item>
@@ -52,7 +80,9 @@
       <el-table-column label="有效首购订单" min-width="130">
         <template #default="{ row }">
           <div v-if="row.firstOrderId">订单 #{{ row.firstOrderId }}</div>
-          <div v-if="row.firstOrderPayPrice" class="text-xs text-gray-500">实付 ￥{{ (row.firstOrderPayPrice / 100).toFixed(2) }}</div>
+          <div v-if="row.firstOrderPayPrice" class="text-xs text-gray-500"
+            >实付 ￥{{ (row.firstOrderPayPrice / 100).toFixed(2) }}</div
+          >
           <span v-else>-</span>
         </template>
       </el-table-column>
@@ -62,16 +92,24 @@
       <el-table-column label="建立时间" prop="createTime" :formatter="dateFormatter" width="170" />
       <el-table-column label="操作" width="160" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" @click="openRebind(row)" v-hasPermi="['trade:referral:rebind']">
+          <el-button
+            link
+            type="primary"
+            @click="openRebind(row)"
+            v-hasPermi="['trade:referral:rebind']"
+          >
             异常改绑
           </el-button>
-          <el-button link type="info" @click="openAuditDrawer(row)">
-            改绑审计
-          </el-button>
+          <el-button link type="info" @click="openAuditDrawer(row)"> 改绑审计 </el-button>
         </template>
       </el-table-column>
     </el-table>
-    <Pagination :total="total" v-model:page="queryParams.pageNo" v-model:limit="queryParams.pageSize" @pagination="getList" />
+    <Pagination
+      :total="total"
+      v-model:page="queryParams.pageNo"
+      v-model:limit="queryParams.pageSize"
+      @pagination="getList"
+    />
   </ContentWrap>
 
   <!-- 异常改绑弹窗 -->
@@ -83,12 +121,19 @@
         <el-input-number v-model="rebindDialog.form.newReferrerUserId" :min="1" class="!w-full" />
       </el-form-item>
       <el-form-item label="改绑原因" required>
-        <el-input v-model="rebindDialog.form.reason" type="textarea" :rows="3" placeholder="请输入改绑原因（必填，永久留痕）" />
+        <el-input
+          v-model="rebindDialog.form.reason"
+          type="textarea"
+          :rows="3"
+          placeholder="请输入改绑原因（必填，永久留痕）"
+        />
       </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="rebindDialog.visible = false">取消</el-button>
-      <el-button type="primary" :loading="rebindDialog.loading" @click="submitRebind">确认改绑</el-button>
+      <el-button type="primary" :loading="rebindDialog.loading" @click="submitRebind"
+        >确认改绑</el-button
+      >
     </template>
   </el-dialog>
 
@@ -198,7 +243,11 @@ const openAuditDrawer = async (row: ReferralApi.TradeReferralVO) => {
   auditDrawer.visible = true
   auditDrawer.loading = true
   try {
-    const data = await ReferralApi.getReferralAuditPage({ pageNo: 1, pageSize: 50, referralId: row.id })
+    const data = await ReferralApi.getReferralAuditPage({
+      pageNo: 1,
+      pageSize: 50,
+      referralId: row.id
+    })
     auditDrawer.list = data.list || []
   } finally {
     auditDrawer.loading = false

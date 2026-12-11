@@ -2,18 +2,24 @@
   <ContentWrap>
     <el-form :model="queryParams" :inline="true" label-width="80px" class="-mb-15px">
       <el-form-item label="场景代码" prop="sceneCode">
-        <el-input v-model="queryParams.sceneCode" placeholder="输入场景代码" clearable class="!w-200px" />
+        <el-input
+          v-model="queryParams.sceneCode"
+          placeholder="输入场景代码"
+          clearable
+          class="!w-200px"
+        />
       </el-form-item>
       <el-form-item label="场景名称" prop="sceneName">
-        <el-input v-model="queryParams.sceneName" placeholder="输入场景名称" clearable class="!w-200px" />
+        <el-input
+          v-model="queryParams.sceneName"
+          placeholder="输入场景名称"
+          clearable
+          class="!w-200px"
+        />
       </el-form-item>
       <el-form-item>
         <el-button @click="handleQuery">搜索</el-button>
-        <el-button
-          type="primary"
-          v-hasPermi="['member:point-rule:manage']"
-          @click="openForm()"
-        >
+        <el-button type="primary" v-hasPermi="['member:point-rule:manage']" @click="openForm()">
           新增奖励规则
         </el-button>
       </el-form-item>
@@ -45,13 +51,28 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="变更审计说明" prop="changeAuditRemark" min-width="180" show-overflow-tooltip />
+      <el-table-column
+        label="变更审计说明"
+        prop="changeAuditRemark"
+        min-width="180"
+        show-overflow-tooltip
+      />
       <el-table-column label="操作" width="160" align="center" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" v-hasPermi="['member:point-rule:manage']" @click="openForm(row)">
+          <el-button
+            link
+            type="primary"
+            v-hasPermi="['member:point-rule:manage']"
+            @click="openForm(row)"
+          >
             编辑
           </el-button>
-          <el-button link type="warning" v-hasPermi="['member:point-rule:manage']" @click="toggleStatus(row)">
+          <el-button
+            link
+            type="warning"
+            v-hasPermi="['member:point-rule:manage']"
+            @click="toggleStatus(row)"
+          >
             {{ row.status === 0 ? '停用' : '启用' }}
           </el-button>
         </template>
@@ -65,10 +86,18 @@
     />
   </ContentWrap>
 
-  <Dialog v-model="formVisible" :title="formData.id ? '编辑奖励规则' : '新增奖励规则'" width="540px">
+  <Dialog
+    v-model="formVisible"
+    :title="formData.id ? '编辑奖励规则' : '新增奖励规则'"
+    width="540px"
+  >
     <el-form :model="formData" label-width="110px">
       <el-form-item label="场景代码" required>
-        <el-input v-model="formData.sceneCode" :disabled="Boolean(formData.id)" placeholder="如 TASK_PROFILE_COMPLETE" />
+        <el-input
+          v-model="formData.sceneCode"
+          :disabled="Boolean(formData.id)"
+          placeholder="如 TASK_PROFILE_COMPLETE"
+        />
       </el-form-item>
       <el-form-item label="场景名称" required>
         <el-input v-model="formData.sceneName" placeholder="如 完善会员档案奖励" />
@@ -101,7 +130,12 @@
         />
       </el-form-item>
       <el-form-item label="变更审计说明">
-        <el-input v-model="formData.changeAuditRemark" type="textarea" :rows="2" placeholder="记录本次规则变更原因" />
+        <el-input
+          v-model="formData.changeAuditRemark"
+          type="textarea"
+          :rows="2"
+          placeholder="记录本次规则变更原因"
+        />
       </el-form-item>
     </el-form>
     <template #footer>

@@ -176,7 +176,7 @@ const groups = ref<any[]>([])
 const newGroupName = ref('')
 
 const sourceTypeText = (type: number) =>
-  ({ 1: '自报', 2: '人工', 3: '订单行为', 4: '获客' } as any)[type] || '-'
+  (({ 1: '自报', 2: '人工', 3: '订单行为', 4: '获客' }) as any)[type] || '-'
 
 const loadGroups = async () => {
   groups.value = (await TagApi.getTagGroupList()) || []
@@ -190,7 +190,12 @@ const createGroup = async () => {
     message.warning('请填写标签组名称')
     return
   }
-  await TagApi.createTagGroup({ name: newGroupName.value.trim(), sourceType: 2, sort: 0, status: 0 })
+  await TagApi.createTagGroup({
+    name: newGroupName.value.trim(),
+    sourceType: 2,
+    sort: 0,
+    status: 0
+  })
   message.success('创建成功')
   newGroupName.value = ''
   await loadGroups()

@@ -185,7 +185,10 @@
             回执：{{ scope.row.settleReceiptNo }}
           </div>
           <!-- 提现/结算失败原因 -->
-          <div v-if="scope.row.settleFailReason || scope.row.transferErrorMsg" class="text-xs text-red-500">
+          <div
+            v-if="scope.row.settleFailReason || scope.row.transferErrorMsg"
+            class="text-xs text-red-500"
+          >
             失败原因：{{ scope.row.settleFailReason || scope.row.transferErrorMsg }}
             <span v-if="scope.row.balanceRestored">（余额已恢复）</span>
           </div>
@@ -260,27 +263,45 @@
   <BrokerageWithdrawRejectForm ref="formRef" @success="getList" />
 
   <!-- 财务结算弹窗（审核与结算分离） -->
-  <el-dialog v-model="settleDialog.visible" :title="settleDialog.mode === 'success' ? '财务确认打款成功' : '记录结算失败'" width="460px">
+  <el-dialog
+    v-model="settleDialog.visible"
+    :title="settleDialog.mode === 'success' ? '财务确认打款成功' : '记录结算失败'"
+    width="460px"
+  >
     <el-form label-width="110px">
       <el-form-item label="提现单号">#{{ settleDialog.id }}</el-form-item>
       <el-form-item label="财务结算批次">
         <el-input v-model="settleDialog.settleBatchNo" placeholder="如 BATCH-20261209-01" />
       </el-form-item>
       <el-form-item v-if="settleDialog.mode === 'success'" label="打款回执单号" required>
-        <el-input v-model="settleDialog.settleReceiptNo" placeholder="必填，第三方真实转账回执单号" />
+        <el-input
+          v-model="settleDialog.settleReceiptNo"
+          placeholder="必填，第三方真实转账回执单号"
+        />
       </el-form-item>
       <template v-else>
         <el-form-item label="失败原因" required>
-          <el-input v-model="settleDialog.failReason" type="textarea" :rows="3" placeholder="请输入打款失败原因" />
+          <el-input
+            v-model="settleDialog.failReason"
+            type="textarea"
+            :rows="3"
+            placeholder="请输入打款失败原因"
+          />
         </el-form-item>
         <el-form-item label="恢复可提余额">
-          <el-switch v-model="settleDialog.restoreBalance" active-text="恢复余额" inactive-text="保持冻结" />
+          <el-switch
+            v-model="settleDialog.restoreBalance"
+            active-text="恢复余额"
+            inactive-text="保持冻结"
+          />
         </el-form-item>
       </template>
     </el-form>
     <template #footer>
       <el-button @click="settleDialog.visible = false">取消</el-button>
-      <el-button type="primary" :loading="settleDialog.loading" @click="submitSettle">确认提交</el-button>
+      <el-button type="primary" :loading="settleDialog.loading" @click="submitSettle"
+        >确认提交</el-button
+      >
     </template>
   </el-dialog>
 </template>

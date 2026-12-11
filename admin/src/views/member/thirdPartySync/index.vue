@@ -8,12 +8,21 @@
     />
     <el-form :inline="true" :model="queryParams" class="-mb-15px">
       <el-form-item label="会员编号">
-        <el-input v-model="queryParams.userId" class="!w-160px" clearable placeholder="会员 ID" @keyup.enter="handleQuery" />
+        <el-input
+          v-model="queryParams.userId"
+          class="!w-160px"
+          clearable
+          placeholder="会员 ID"
+          @keyup.enter="handleQuery"
+        />
       </el-form-item>
       <el-form-item label="同步状态">
         <el-select v-model="queryParams.syncStatus" class="!w-210px" clearable placeholder="全部">
           <el-option label="同步成功 (SUCCESS)" value="SUCCESS" />
-          <el-option label="未配置外部平台 (EXTERNAL_NOT_CONFIGURED)" value="EXTERNAL_NOT_CONFIGURED" />
+          <el-option
+            label="未配置外部平台 (EXTERNAL_NOT_CONFIGURED)"
+            value="EXTERNAL_NOT_CONFIGURED"
+          />
           <el-option label="可重试失败 (RETRYABLE_FAILED)" value="RETRYABLE_FAILED" />
           <el-option label="不可重试失败 (NON_RETRYABLE_FAILED)" value="NON_RETRYABLE_FAILED" />
         </el-select>
@@ -44,17 +53,22 @@
         </template>
       </el-table-column>
       <el-table-column label="重试次数" prop="retryCount" width="90" />
-      <el-table-column label="字段摘要" prop="payloadSummary" min-width="180" show-overflow-tooltip />
+      <el-table-column
+        label="字段摘要"
+        prop="payloadSummary"
+        min-width="180"
+        show-overflow-tooltip
+      />
       <el-table-column label="异常原因" prop="errorMsg" min-width="220" show-overflow-tooltip />
-      <el-table-column label="最近同步时间" prop="lastSyncTime" width="170" :formatter="dateFormatter" />
+      <el-table-column
+        label="最近同步时间"
+        prop="lastSyncTime"
+        width="170"
+        :formatter="dateFormatter"
+      />
       <el-table-column label="操作" width="140" fixed="right">
         <template #default="{ row }">
-          <el-button
-            v-if="row.retryable"
-            type="primary"
-            link
-            @click="handleRetry(row)"
-          >
+          <el-button v-if="row.retryable" type="primary" link @click="handleRetry(row)">
             手工重试
           </el-button>
           <el-button type="warning" link @click="handleResync(row.userId)">补同步</el-button>
@@ -125,12 +139,16 @@ const handleResync = async (userId: number) => {
 }
 
 const openResyncDialog = async () => {
-  const { value } = await ElMessageBox.prompt('请输入需要手工补同步的会员编号 (userId)', '手工补同步', {
-    confirmButtonText: '确认补同步',
-    cancelButtonText: '取消',
-    inputPattern: /^\d+$/,
-    inputErrorMessage: '请输入有效的数字会员编号'
-  })
+  const { value } = await ElMessageBox.prompt(
+    '请输入需要手工补同步的会员编号 (userId)',
+    '手工补同步',
+    {
+      confirmButtonText: '确认补同步',
+      cancelButtonText: '取消',
+      inputPattern: /^\d+$/,
+      inputErrorMessage: '请输入有效的数字会员编号'
+    }
+  )
   await SyncApi.manualResyncUser(Number(value))
   ElMessage.success('补同步任务已执行')
   await getList()

@@ -8,7 +8,9 @@
     />
     <el-form :inline="true" class="-mb-15px">
       <el-form-item>
-        <el-button type="primary" @click="openForm()"><Icon icon="ep:plus" class="mr-5px" />新增资料字段</el-button>
+        <el-button type="primary" @click="openForm()"
+          ><Icon icon="ep:plus" class="mr-5px" />新增资料字段</el-button
+        >
         <el-button @click="getList"><Icon icon="ep:refresh" class="mr-5px" />刷新</el-button>
       </el-form-item>
     </el-form>
@@ -25,7 +27,9 @@
       </el-table-column>
       <el-table-column label="必填" width="70">
         <template #default="{ row }">
-          <el-tag :type="row.required ? 'danger' : 'info'" size="small">{{ row.required ? '是' : '否' }}</el-tag>
+          <el-tag :type="row.required ? 'danger' : 'info'" size="small">{{
+            row.required ? '是' : '否'
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="第三方同步" width="140">
@@ -48,7 +52,9 @@
       </el-table-column>
       <el-table-column label="状态" width="80">
         <template #default="{ row }">
-          <el-tag :type="row.status === 0 ? 'success' : 'info'">{{ row.status === 0 ? '启用' : '停用' }}</el-tag>
+          <el-tag :type="row.status === 0 ? 'success' : 'info'">{{
+            row.status === 0 ? '启用' : '停用'
+          }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="140" fixed="right">
@@ -69,9 +75,16 @@
 
   <el-dialog v-model="formVisible" :title="form.id ? '编辑资料字段' : '新增资料字段'" width="640px">
     <el-form label-width="115px">
-      <el-form-item label="字段名称"><el-input v-model="form.title" placeholder="如：口味偏好" /></el-form-item>
+      <el-form-item label="字段名称"
+        ><el-input v-model="form.title" placeholder="如：口味偏好"
+      /></el-form-item>
       <el-form-item label="用途说明">
-        <el-input v-model="form.purpose" type="textarea" :rows="2" placeholder="向会员说明填写目的与使用范围" />
+        <el-input
+          v-model="form.purpose"
+          type="textarea"
+          :rows="2"
+          placeholder="向会员说明填写目的与使用范围"
+        />
       </el-form-item>
       <el-form-item label="采集入口">
         <el-select v-model="form.collectEntry" class="!w-220px">
@@ -95,9 +108,14 @@
         <el-switch v-model="form.allowThirdPartySync" />
       </el-form-item>
       <el-form-item v-if="form.allowThirdPartySync" label="第三方映射键">
-        <el-input v-model="form.thirdPartyFieldKey" placeholder="如：taste_preference（未配置将标记映射待完善）" />
+        <el-input
+          v-model="form.thirdPartyFieldKey"
+          placeholder="如：taste_preference（未配置将标记映射待完善）"
+        />
       </el-form-item>
-      <el-form-item label="排序"><el-input-number v-model="form.sort" :min="0" class="!w-160px" /></el-form-item>
+      <el-form-item label="排序"
+        ><el-input-number v-model="form.sort" :min="0" class="!w-160px"
+      /></el-form-item>
       <el-form-item label="状态">
         <el-radio-group v-model="form.status">
           <el-radio :value="0">启用</el-radio>
@@ -106,7 +124,11 @@
       </el-form-item>
       <el-form-item label="选项">
         <div class="w-full">
-          <div v-for="(option, index) in form.options" :key="index" class="flex items-center mb-8px">
+          <div
+            v-for="(option, index) in form.options"
+            :key="index"
+            class="flex items-center mb-8px"
+          >
             <el-input v-model="option.label" placeholder="选项文案" class="!w-320px" />
             <el-button
               v-if="!option.id || (form.answerCount || 0) === 0"
@@ -118,7 +140,10 @@
               删除
             </el-button>
           </div>
-          <el-button size="small" @click="form.options.push({ label: '', sort: form.options.length + 1, status: 0 })">
+          <el-button
+            size="small"
+            @click="form.options.push({ label: '', sort: form.options.length + 1, status: 0 })"
+          >
             + 添加选项
           </el-button>
           <div class="text-12px text-gray-500 mt-8px">

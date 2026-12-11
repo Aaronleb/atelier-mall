@@ -46,7 +46,9 @@
       <el-descriptions-item label="退款金额: ">
         <span>{{ fenToYuan(formData.refundPrice!) }} 元</span>
         <el-tag
-          v-if="formData.orderItem && (formData.refundPrice || 0) < (formData.orderItem.payPrice || 0)"
+          v-if="
+            formData.orderItem && (formData.refundPrice || 0) < (formData.orderItem.payPrice || 0)
+          "
           class="ml-8px"
           size="small"
           type="warning"
@@ -93,7 +95,9 @@
         <el-button v-if="formData.status === 30" type="primary" @click="refuse">拒绝收货</el-button>
         <el-button v-if="formData.status === 40" type="primary" @click="refund">确认退款</el-button>
         <el-button
-          v-if="formData.status === 40 && (formData.payRefundId || (formData as any).refundFailReason)"
+          v-if="
+            formData.status === 40 && (formData.payRefundId || (formData as any).refundFailReason)
+          "
           type="warning"
           @click="retryRefund"
         >

@@ -170,7 +170,13 @@
           </template>
         </el-table-column>
         <el-table-column align="center" label="领取截止时间" prop="expireTime" width="170" />
-        <el-table-column align="center" label="备注/审计说明" min-width="160" prop="remark" show-overflow-tooltip />
+        <el-table-column
+          align="center"
+          label="备注/审计说明"
+          min-width="160"
+          prop="remark"
+          show-overflow-tooltip
+        />
         <el-table-column align="center" fixed="right" label="操作" width="180">
           <template #default="{ row }">
             <el-button

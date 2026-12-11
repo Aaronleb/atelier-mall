@@ -54,9 +54,7 @@
     </el-form>
     <template #footer>
       <el-button @click="dialogVisible = false">取 消</el-button>
-      <el-button type="primary" :loading="submitting" @click="handleSubmit">
-        确认提交
-      </el-button>
+      <el-button type="primary" :loading="submitting" @click="handleSubmit"> 确认提交 </el-button>
     </template>
   </Dialog>
 </template>
@@ -115,7 +113,8 @@ const handleSubmit = async () => {
   if (!valid || !formData.userId) return
 
   const signedPoint = formData.direction === 'ADD' ? formData.amount : -formData.amount
-  const actionLabel = signedPoint > 0 ? `增加 ${formData.amount} 积分` : `扣减 ${formData.amount} 积分`
+  const actionLabel =
+    signedPoint > 0 ? `增加 ${formData.amount} 积分` : `扣减 ${formData.amount} 积分`
 
   try {
     await ElMessageBox.confirm(
