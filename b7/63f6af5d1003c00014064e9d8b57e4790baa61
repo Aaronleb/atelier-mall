@@ -1,0 +1,19 @@
+app/pages/index/user.vue
+  s_a559f5c16e346a::t_b9d639a2630d43 3-11,107-108,186-281,283,287,299-300,302,304,309,311,320,325-328,339,358,380-383,399,401-404,411-412,414,416-417,426-428,430,435,445-450,462-464,466,468,472,484-487,489-516,525-534
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b763f6af5d1003c00014064e9d8b57e4790baa61",
+  "prompts": {},
+  "sessions": {
+    "s_a559f5c16e346a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "94779859-f7c6-4b08-a78f-771f3e5b8e4b",
+        "model": "headless"
+      },
+      "human_author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
