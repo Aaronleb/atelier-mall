@@ -1,0 +1,54 @@
+admin/src/components/DocAlert/index.vue
+  h_6d5d227c7546e9 1-3
+admin/src/components/InputWithColor/index.vue
+  h_6d5d227c7546e9 19-20
+admin/src/components/MarkdownEditor/index.vue
+  h_6d5d227c7546e9 133-134
+admin/src/plugins/vueI18n/index.ts
+  h_6d5d227c7546e9 23-25,32-35
+admin/src/views/ai/asr/index/index.vue
+  h_6d5d227c7546e9 32-37,39,41-43,145-147
+admin/src/views/ai/chat/index/components/conversation/ConversationList.vue
+  h_6d5d227c7546e9 143,370
+admin/src/views/ai/drama/project/form/index.vue
+  h_6d5d227c7546e9 91
+admin/src/views/ai/drama/project/form/useScriptCreate.ts
+  h_6d5d227c7546e9 3,26-27,152-157
+admin/src/views/ai/model/chatRole/ChatRoleForm.vue
+  h_6d5d227c7546e9 37
+admin/src/views/ai/skill/file/SkillFileTree.vue
+  h_6d5d227c7546e9 75
+admin/src/views/ai1/skill/file/SkillFileTree.vue
+  h_6d5d227c7546e9 75
+admin/src/views/bpm/oa/leave/index.vue
+  h_6d5d227c7546e9 170
+admin/src/views/iot/alert/record/index.vue
+  h_6d5d227c7546e9 197
+admin/src/views/mall/home/index.vue
+  h_6d5d227c7546e9 151,163
+admin/src/views/member/dashboard/index.vue
+  h_6d5d227c7546e9 4-27,46-50,53-57,65-76,80-90
+admin/src/views/member/filter/index.vue
+  h_6d5d227c7546e9 10-16,27-33,38-43,46-48,59-61,71-76,81-85,87,89-94,96-103,105-109,111-118,120-124,126-135,137,139-141,143-146,148-152
+admin/src/views/member/ruleConfig/index.vue
+  h_6d5d227c7546e9 12-17,22-23,53,86,90-92,100-105,116-139,141-164,166,168-172,174-181,183-187,189-190,192-216
+admin/src/views/member/user/index.vue
+  h_6d5d227c7546e9 364
+admin/src/views/mes/wm/barcode/components/PrinterLabel.vue
+  h_6d5d227c7546e9 7-8
+admin/src/views/mes/wm/barcode/config/BarcodeConfigForm.vue
+  h_6d5d227c7546e9 89
+admin/src/views/mes/wm/warehouse/location/LocationForm.vue
+  h_6d5d227c7546e9 119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6a943523f61fb1a3a1e6b113baaf694c1361fbfb",
+  "prompts": {},
+  "humans": {
+    "h_6d5d227c7546e9": {
+      "author": "ext.lierbao1 <ext.lierbao1@jd.com>"
+    }
+  }
+}
